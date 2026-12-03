@@ -16,7 +16,8 @@ The agent may use the browser, the page's console and network traffic, and the b
 | Memory across runs (`--memory warm`) | Done |
 | Scripted crawler baseline (`baselines/crawler.ts`) | Done |
 | Second app | Planned |
-| HTML run viewer, Docker one-command run | Planned |
+| Run viewer, QA summary, charts (`npm run report`, `npm run charts`) | Done |
+| Docker one-command run | Planned |
 
 ## Architecture
 
@@ -126,7 +127,11 @@ npm run eval -- --plan eval/plan.json            # reset + run + journey check f
 npm run validate-replays [-- --clean-check]      # replay every finding on its run's snapshot (and on clean)
 npm run triage -- --key <answer-key folder>      # blank verdict files per run, written next to the key
 npm run score -- --key <answer-key folder>       # metrics per run and per group -> eval/score.json
+npm run charts                                   # eval/recall_vs_cost.svg and eval/learning_curve.svg
+npm run report -- runs/eval                      # per run: index.html (viewer) + summary.html (one-page QA summary)
 ```
+
+`index.html` shows a run's findings with evidence linked to trace steps, journey and page coverage, cost by phase and by model, what memory learned, the agent's closing summary, and every step with its intent, result, errors and screenshot. `summary.html` is the one-page summary for a QA lead: top findings, coverage, cost and what to test next.
 
 A plan lists runs as `{ "id": "eval/cold_1", "config": "agent" | "naive", "snapshot": "v1", "args": [] }`; the name before `_<n>` is the group. The answer key folder must be outside the repo and contain the key as `bugs.json` (an array of `{ "id", "snapshots": ["v1", ...] }`) or as a Markdown table with an `ID` column and one column per snapshot (`v1`, `v2`; `x` or ✓ = active, blank or `fixed` = not); only those columns are read; the scorer refuses paths inside the repo. Scoring rules: [docs/decisions.md, D3](docs/decisions.md#d3-how-runs-are-scored-2026-12-03).
 
