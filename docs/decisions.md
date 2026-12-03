@@ -191,3 +191,13 @@ New quotation 19,329 → 11,782 characters (61%), customer list 6,083 → 3,945 
 
 ### Trade-offs accepted
 A bare wrapper's ref can no longer be clicked by the agent; such elements have nothing to click or read by definition.
+
+### D7 revised (2026-12-03): the harness, not the agent, decides when the run is over
+The first version of the coverage rule was bypassed in both test runs (`probe_cold_3`, `probe_warm_3`): the cold agent called `finish` with the "not attempted" list empty while its summary said it had not tested J1-J3, and the warm agent, refused twice, replied with plain text, which ends a Vercel AI SDK loop. Research on premature completion points the same way: the completion judgment should be made by the harness, and the model's stated reason for stopping is often not the real one (see the sources in the plan discussion: Anthropic's harness-design write-ups, Claude Code Stop hooks, the "premature completion" pattern).
+
+Changes:
+- **Journeys come from the brief.** The harness reads the journey ids (J1, J2, J3) from `target/brief.md`. `finish` takes a status per journey: `completed`, or `blocked` with a reason. Any journey not accounted for counts as not attempted, so an empty list is refused.
+- **Stop-hook continuation.** If the model replies without a tool call before `finish` is accepted, the harness appends "You replied without using a tool, but the run is not over…" and continues the conversation, at most 3 times per run, for every configuration. Each continuation is a `harness_continue` trace line. Sonnet 5.5 rejects forced tool choice, so the SDK's `toolChoice: 'required'` pattern is not available.
+- **Commitment up front.** A `test_plan` tool records the agent's plan; our agent's instructions ask it to start with one, and a refused `finish` repeats the plan back to it.
+
+Trade-off: the journey status is still self-reported; the harness's API-based journey check (`journeys.json`) shows whether the claims hold.
