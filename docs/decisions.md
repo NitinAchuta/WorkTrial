@@ -230,3 +230,13 @@ Trade-offs: it only finds pages reachable by links (ERPNext's search bar and but
 
 ### Settling after actions (affects every configuration)
 `settle()` used Playwright's "networkidle" load state, which is reached once per page load, so after a click it returned immediately: snapshots could be taken before a save had responded (the agent often took an extra snapshot "to check whether it saved"), and the crawler attributed a save's server error to the next page. It now counts requests in flight per page and waits until none has been open for 0.5 s (up to 5 s), ignoring long-lived live-update connections (socket.io, event streams). On real ERPNext actions settle in 0.6-1.3 s.
+
+## D11. No typed API URLs: the agent tests through the app's pages (2026-12-03)
+
+**What happened.** In the v1 evaluation the agent sometimes typed the app's REST API into the address bar: 11 navigations in 4 of 7 agent runs. Two kinds: reading database tables as JSON (cold_1 only: stock bins, stock ledger, stock entries, order status; its finding F-006 relies on this), and calling server actions by URL (`make_delivery_note`, `make_sales_invoice`; warmup_0, cold_1, cold_2, cold_3). No warm run after the warm-up did it, and memory never recorded it as a tip.
+
+**Options.** (a) Allow and document it: a browser URL is technically black-box. (b) Block `/api/...` in typed URLs (navigate, new_tab).
+
+**Decision: (b).** The black-box rule exists so the agent tests like a real user, and no user types REST endpoints. Findings reached that way have reproduction steps a user can't follow, and calling server methods directly skips the UI checks that are part of what's under test. The block is in `checkUserUrl` (`agent/tools.ts`) and applies to every target (OpenProject has `/api/v3`). The app's own pages still call their API in the background; only typed URLs are refused, with an error telling the agent to use the app's screens. It's also stated in the navigate tool's description.
+
+**Effect on results.** The v1 runs predate this rule. They stay as recorded, with this caveat in the write-up: F-006 in cold_1 was found through the API. Its triage verdict (is the behaviour a real defect?) is separate from how it was found. All later runs (v2, second app) use the rule.

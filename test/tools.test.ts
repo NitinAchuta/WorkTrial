@@ -56,6 +56,15 @@ test("new_tab and switch_tab keep the same login and list the tabs", async () =>
   assert.match(await d.call("switch_tab", { tab: 3 }), /No tab 3/);
 });
 
+test("typed URLs may not reach the app's API, in navigate or a new tab", async () => {
+  for (const [tool, path] of [["navigate", "/api/resource/Bin?fields=[\"actual_qty\"]"], ["new_tab", "/api/method/make_delivery_note"], ["navigate", "/API/v3/projects"]] as const) {
+    assert.match(await d.call(tool, { path }), /API endpoints \(\/api\/\.\.\.\) are not allowed/);
+    assert.equal(d.rec.current!.outcome, "action_error");
+  }
+  assert.match(await d.call("navigate", { path: "/apiary" }), /Navigated to \/apiary/, "only the /api/ path itself is blocked");
+  // The app's own pages may still call its API in the background (the Save button above does).
+});
+
 test("slow pages and slow requests are reported and recorded", async () => {
   const out = await d.call("navigate", { path: "/report" });
   assert.match(out, /Took \d+\.\d s to finish loading/);
