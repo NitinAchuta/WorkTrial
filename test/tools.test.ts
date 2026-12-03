@@ -64,7 +64,9 @@ test("slow pages and slow requests are reported and recorded", async () => {
 });
 
 test("finish is nudged once when most of the budget is left, then accepted", async () => {
-  assert.match(await d.call("finish", { summary: "done" }), /Not finished yet: you still have \$3\.00 and 25 minutes left/);
+  const nudge = await d.call("finish", { summary: "done" });
+  assert.match(nudge, /Not finished yet\. Continue testing what you have not covered/);
+  assert.doesNotMatch(nudge, /\$|budget|cost/i, "the nudge must not mention money");
   assert.equal(d.gate.accepted, false);
   assert.equal(d.rec.current!.outcome, "finish_nudged");
   assert.match(await d.call("finish", { summary: "done" }), /Run finished/);

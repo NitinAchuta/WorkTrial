@@ -51,6 +51,18 @@ cp .env.example .env              # then add ANTHROPIC_API_KEY
 
 `.env` holds the ERPNext URL, the three test accounts, the API key and `FRAPPE_DOCKER_DIR` (path to your frappe_docker checkout, used by the reset).
 
+### Fix frappe_docker's real-time connection (once)
+Out of the box, `pwd.yml` logs `Error connecting to socket.io: Invalid origin` on every page when browsing via `localhost:8080`: its nginx template rewrites the socket.io `Origin` to the internal site name, and the realtime server then calls back to the browser's origin, which it cannot reach. That noise would show up as a console error in every run of every configuration, so it is fixed before evaluating:
+
+1. Copy `infra/frappe-nginx.conf.template` (one line changed: `Origin` is set from `$host`) into your frappe_docker folder and mount it in `pwd.yml` under the `frontend` service's `volumes`:
+   `- ./frappe-nginx.conf.template:/templates/nginx/frappe.conf.template:ro`
+2. Tell the realtime server where the app is, then restart it:
+   `docker compose -f pwd.yml exec backend bench set-config -g webserver_host frontend`
+   `docker compose -f pwd.yml exec backend bench set-config -g -p webserver_port 8080`
+   `docker compose -f pwd.yml up -d --no-deps frontend && docker compose -f pwd.yml restart websocket`
+
+Both changes live outside the database, so snapshot restores keep them.
+
 ### Build the clean baseline (once, on a freshly installed site)
 
 ```bash
@@ -135,7 +147,6 @@ A plan lists runs as `{ "id": "eval/cold_1", "config": "agent" | "naive", "snaps
 
 ## Known limits
 
-- **socket.io console error on every page** (`Invalid origin`): caused by frappe_docker's single-site nginx config, which rewrites the WebSocket `Origin`. It only affects live updates, not any journey, and is treated as known environment noise.
 - **Cost per step is about $0.024–0.027** on Sonnet 5.5, mostly from writing each new ~6k-token ERPNext snapshot to the cache. Shrinking snapshots is the next cost lever.
 - **Milestone 1 runs stop before Submit at a $0.60 budget.** The agent reliably fills in and saves the quotation.
 - **Only tested on Windows 11** with Docker Desktop.
@@ -149,5 +160,6 @@ baselines/   naive agent and scripted crawler (planned)
 target/      brief.md (agent input) and brief.tex (printable)
 docs/        decisions.md: design decisions with the options compared and trade-offs; plan.md: remaining work
 test/        offline test suite (npm test) with fake local apps
+infra/       frappe_docker nginx template with the socket.io Origin fix
 runs/        evaluation runs (committed); runs/dev/ for test runs (ignored)
 ```

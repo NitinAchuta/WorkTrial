@@ -1,0 +1,29 @@
+{
+  "finding_id": "F-001",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    }
+  ],
+  "check": {
+    "kind": "no_console_error",
+    "contains": "get_value"
+  },
+  "unreplayable_steps": []
+}

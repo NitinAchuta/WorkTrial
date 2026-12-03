@@ -1,0 +1,40 @@
+[
+  {
+    "id": "F-001",
+    "title": "Sales User can open a blank New Sales Invoice form with a Save button via typed URL",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Go to /desk/sales-invoice/new",
+      "Form opens, customer lookup works, Save button shown"
+    ],
+    "expected": "Sales User cannot create invoices; the form should be blocked with a Not Permitted message",
+    "actual": "An editable New Sales Invoice form with a Save button opened. I did not attempt the save, so server-side enforcement is unverified.",
+    "confidence": 0.45,
+    "evidence": {
+      "trace_steps": [
+        25,
+        26,
+        27
+      ],
+      "screenshots": [
+        "shots/025.png",
+        "shots/026.png",
+        "shots/027.png"
+      ],
+      "console_errors": [
+        "Error connecting to socket.io: Invalid origin"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/sales-invoice/new-sales-invoice-hgpgkutfph",
+    "reported_at_step": 27,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/warmup_0/replays/F-001.json"
+  }
+]

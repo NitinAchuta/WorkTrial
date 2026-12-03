@@ -1,0 +1,47 @@
+{
+  "finding_id": "F-001",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Save",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Save",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "check": {
+    "kind": "no_console_error",
+    "contains": "get_value"
+  },
+  "unreplayable_steps": []
+}

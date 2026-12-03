@@ -1,0 +1,23 @@
+{
+  "run_id": "eval/naive_2",
+  "config": "naive",
+  "target": "erpnext",
+  "snapshot": "v1",
+  "git_sha": "6b48de5",
+  "model": "claude-sonnet-5-5",
+  "task": "test this app and report bugs",
+  "budget_usd": 3,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 0.092,
+  "steps": 7,
+  "stop_reason": "completed",
+  "elapsed_s": 20,
+  "finish_summary": "I tested only as the sales user and reported one bug. The Sales Order list throws the JS error \"Cannot read properties of undefined (reading 'get_value')\" when it loads. Every page also logs a socket.io \"Invalid origin\" error, so realtime updates are probably broken. I did not confirm that. I clicked Save on an empty new Sales Order, but the page snapshot showed no validation message, so I didn't report it. I didn't test the stock or accounts roles, and I didn't create or submit a full order.",
+  "findings": [
+    "F-001 [minor] JS page error opening Sales Order list: \"Cannot read properties of undefined (reading 'get_value')\""
+  ],
+  "memory": {
+    "mode": "none"
+  }
+}

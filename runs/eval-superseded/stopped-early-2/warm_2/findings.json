@@ -1,0 +1,38 @@
+[
+  {
+    "id": "F-001",
+    "title": "Sales User can open editable New Sales Invoice form via typed URL",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Navigate to /desk/sales-invoice/new",
+      "Observe a full blank New Sales Invoice form with Save button and editable fields"
+    ],
+    "expected": "Access denied / no permission; Sales User must not be able to create invoices",
+    "actual": "Form renders with Save button, Accounts sidebar and editable fields",
+    "confidence": 0.7,
+    "evidence": {
+      "trace_steps": [
+        2,
+        4
+      ],
+      "screenshots": [
+        "shots/002.png",
+        "shots/004.png"
+      ],
+      "console_errors": [
+        "Error connecting to socket.io: Invalid origin"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/sales-invoice/new-sales-invoice-jxupxpkera",
+    "reported_at_step": 4,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/warm_2/replays/F-001.json"
+  }
+]
