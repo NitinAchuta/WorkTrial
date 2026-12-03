@@ -42,6 +42,7 @@ for (const run of todo) {
     throw new Error(`Reset to ${run.snapshot} failed; stopping so later runs don't start from the wrong state.`);
   }
 
+  console.log("Counting journey milestones, then starting the agent...");
   const before = await countMilestones();
   const agent = sh("npx", [
     "tsx", "agent/run.ts", "--run-id", run.id, "--config", run.config, "--snapshot", run.snapshot,
