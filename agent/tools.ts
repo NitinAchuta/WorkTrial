@@ -371,20 +371,37 @@ export function buildTools(
       },
     }),
     finish: tool({
-      description: "Call when the task is complete (or cannot be completed). Summarise what you did and what you observed.",
-      inputSchema: z.object({ ...base, summary: z.string() }),
+      description:
+        "Call when the task is complete (or cannot be completed). Summarise what you did and what you observed, and list honestly which key journeys you worked through and which you have not attempted.",
+      inputSchema: z.object({
+        ...base,
+        summary: z.string(),
+        journeys_completed: z.array(z.string()).default([]).describe("Key journeys from the brief you worked through (e.g. J1). Empty if there are none."),
+        journeys_not_attempted: z
+          .array(z.string())
+          .default([])
+          .describe("Key journeys from the brief you have not attempted yet. Finishing is refused while any remain and there is still time."),
+      }),
       execute: async (i) => {
-        // One nudge per run, same rule for every configuration (decision D4): finishing with
-        // most of the budget and time unused gets a reminder; a second finish is always accepted.
         const left = remaining();
-        const nudge = !gate.nudged && left.budgetShare > NUDGE_SHARE && left.timeShare > NUDGE_SHARE;
+        const plenty = left.budgetShare > NUDGE_SHARE && left.timeShare > NUDGE_SHARE;
+        const completed = i.journeys_completed ?? [];
+        const notAttempted = i.journeys_not_attempted ?? [];
+        // Coverage rule (decision D7): while journeys remain unattempted and there is plenty of
+        // time left, finish is refused every time. Without a brief there are no journeys, so this never applies.
+        const refuse = plenty && notAttempted.length > 0;
+        // One nudge per run, same rule for every configuration (decision D4).
+        const nudge = !refuse && plenty && !gate.nudged;
         if (nudge) gate.nudged = true;
-        else gate.accepted = true;
-        const message = nudge
-          ? "Not finished yet. Continue testing what you have not covered, or call finish again to confirm you are done."
-          : "Run finished.";
-        const out = await act(i, { type: "finish", target: null, value: i.summary }, async () => message, nudge);
-        if (rec.current) rec.current.outcome = nudge ? "finish_nudged" : "finished";
+        if (!refuse && !nudge) gate.accepted = true;
+        const message = refuse
+          ? `Not finished: ${notAttempted.join(", ")} not attempted yet. Continue with ${notAttempted[0]}.`
+          : nudge
+            ? "Not finished yet. Continue testing what you have not covered, or call finish again to confirm you are done."
+            : "Run finished.";
+        const covered = `completed: ${completed.join(", ") || "none"}; not attempted: ${notAttempted.join(", ") || "none"}`;
+        const out = await act(i, { type: "finish", target: covered, value: i.summary }, async () => message, refuse || nudge);
+        if (rec.current) rec.current.outcome = refuse ? "finish_refused" : nudge ? "finish_nudged" : "finished";
         return out;
       },
     }),

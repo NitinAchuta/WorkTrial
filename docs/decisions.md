@@ -158,3 +158,36 @@ The agent now overspends on low-value actions (e.g. re-reading the same page) in
 
 ### D6 revised (2026-12-03): no budget or money wording at all
 The second batch (`runs/eval-superseded/stopped-early-2/`) still stopped early: cold at ~$1 of $3 citing page size, warm after re-checking one remembered defect. Mentioning the budget may itself keep cost on the model's mind, so **all budget and money wording was removed** from what the model sees: the budget paragraph in our agent's instructions is reduced to "Keep testing until you have covered the key journeys as each role and tried what real users do, or until the run is stopped for you", and the finish nudge no longer quotes dollars or minutes. A test guards that the nudge never mentions money. The "to save cost" removal and the 0.6 s autocomplete wait stay.
+
+## D7. Finishing is refused while journeys remain unattempted (2026-12-03)
+
+### Problem
+Five test runs across three prompt wordings (budget paragraph, no budget wording, "find all the bugs, journeys as a guide") all ended voluntarily after 5-35 steps with 0 of 9 journey milestones, while the agent's own summary said it had not done the journeys. Prompt wording shifts how far it gets but has never stopped it quitting.
+
+### Options considered
+| | Option | For | Against |
+|---|---|---|---|
+| A | More prompt wording | Simple | Tried three times; the agent agrees and stops anyway |
+| B | **Coverage rule in `finish`** | Enforced, not requested; the agent states what it covered, which is useful in the trace | Relies on the agent's own report of which journeys it attempted |
+| C | Remove `finish` entirely (run to budget) | Guaranteed spend | An agent that really is done can't stop; penalises cost-effectiveness |
+
+### Decision
+**B.** `finish` takes `journeys_completed` and `journeys_not_attempted`. While any journey is unattempted and more than 25% of both budget and time remain, `finish` is refused **every time** ("Not finished: J2, J3 not attempted yet. Continue with J2."), logged as `finish_refused`. With low budget or time it is always accepted, so it cannot get stuck. The D4 single nudge still applies after that.
+
+### Trade-offs accepted
+- The rule depends on the agent's honest self-report. So far it has been candid ("I did not run J1-J3"); if it starts claiming coverage it did not do, the journey checker in the harness (API-based) will show the discrepancy.
+- The naive baseline gets the same tool, but with no brief it has no journey list, so in practice only the D4 nudge applies to it.
+
+## D8. Compact page snapshots (2026-12-03)
+
+### Problem
+The agent repeatedly gave "page snapshots were very large" as its reason to stop. ERPNext's new-quotation page was 19,329 characters, which also exceeded the 15,000-character cap, so the bottom of the form (totals, taxes) was cut off.
+
+### Decision
+Before a snapshot is shown to the model, **bare wrapper lines** (a `generic` with no name, text, state or click cursor: pure nesting) are dropped and their children re-indented. Every line with text, a name, a state or a click cursor keeps its ref. The full snapshot is still used to build stable locators for replays.
+
+### Result
+New quotation 19,329 → 11,782 characters (61%), customer list 6,083 → 3,945 (65%), with 0 meaningful lines lost (checked line by line). The quotation form now fits under the cap, so totals are visible.
+
+### Trade-offs accepted
+A bare wrapper's ref can no longer be clicked by the agent; such elements have nothing to click or read by definition.
