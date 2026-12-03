@@ -8,7 +8,11 @@
     "typecheck": "tsc",
     "setup-baseline": "tsx harness/setup-baseline.ts",
     "reset": "tsx harness/reset.ts",
-    "replay": "tsx agent/replay.ts"
+    "replay": "tsx agent/replay.ts",
+    "eval": "tsx harness/eval.ts",
+    "triage": "tsx harness/triage.ts",
+    "validate-replays": "tsx harness/validate-replays.ts",
+    "score": "tsx harness/score.ts"
   },
   "repository": {
     "type": "git",

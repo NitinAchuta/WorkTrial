@@ -1,0 +1,5 @@
+{
+  "runs": [
+    { "id": "dev/smoke_naive_2", "config": "naive", "snapshot": "v1" }
+  ]
+}

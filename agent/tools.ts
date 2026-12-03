@@ -69,7 +69,25 @@ export function explainActionError(e: unknown): string {
   return `ERROR: ${first}`;
 }
 
-export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir: string, findings: FindingStore) {
+// Share of budget and time that must remain for a finish call to be nudged.
+const NUDGE_SHARE = 0.25;
+
+// Whether the run has used its one finish nudge, and whether finish was accepted (which ends the run).
+export class FinishGate {
+  nudged = false;
+  accepted = false;
+}
+
+export type Remaining = { usd: number; minutes: number; budgetShare: number; timeShare: number };
+
+export function buildTools(
+  browser: BrowserSessions,
+  rec: StepRecorder,
+  shotsDir: string,
+  findings: FindingStore,
+  gate: FinishGate,
+  remaining: () => Remaining,
+) {
   async function act(
     input: { phase: string; intent: string },
     action: StepRecord["action"],
@@ -297,7 +315,20 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
     finish: tool({
       description: "Call when the task is complete (or cannot be completed). Summarise what you did and what you observed.",
       inputSchema: z.object({ ...base, summary: z.string() }),
-      execute: async (i) => act(i, { type: "finish", target: null, value: i.summary }, async () => "Run finished.", false),
+      execute: async (i) => {
+        // One nudge per run, same rule for every configuration (decision D4): finishing with
+        // most of the budget and time unused gets a reminder; a second finish is always accepted.
+        const left = remaining();
+        const nudge = !gate.nudged && left.budgetShare > NUDGE_SHARE && left.timeShare > NUDGE_SHARE;
+        if (nudge) gate.nudged = true;
+        else gate.accepted = true;
+        const message = nudge
+          ? `Not finished yet: you still have $${left.usd.toFixed(2)} and ${Math.round(left.minutes)} minutes left. Continue testing, or call finish again to confirm you are done.`
+          : "Run finished.";
+        const out = await act(i, { type: "finish", target: null, value: i.summary }, async () => message, nudge);
+        if (rec.current) rec.current.outcome = nudge ? "finish_nudged" : "finished";
+        return out;
+      },
     }),
   };
 }

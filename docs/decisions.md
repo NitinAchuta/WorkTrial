@@ -66,3 +66,46 @@ Before this, tool descriptions were made app-neutral: the ERPNext link-field hin
 
 ### Revisit if
 The naive baseline turns out stronger than our cold agent on some metric: report it as found, and check whether a shared tool description is doing the work.
+
+## D3. How runs are scored (2026-12-03)
+
+### Problem
+The spec asks for recall, precision, replay share, journey coverage, cost per run, cost per valid finding and wall-clock time per configuration (mean and range over ≥3 runs), with every finding triaged by hand, while the ground truth must never be readable by the agent.
+
+### Decision
+- **Hand triage is the source of truth.** `npm run triage -- --key <folder>` writes one file per run *in the answer-key folder* with a blank verdict per finding: `seeded:<bug id>`, `valid-unseeded`, `false-positive` or `duplicate-of:<F-id>`. The scorer refuses key/triage paths inside the repo, and the committed `eval/score.json` contains bug ids only, never descriptions.
+- **Recall** = distinct seeded bugs found ÷ bugs active in the run's snapshot (the key's `snapshots` list per bug). A second finding of the same seeded bug counts as a duplicate, not as extra recall.
+- **Precision** = (unique seeded + valid-unseeded) ÷ all findings; duplicates and false positives count against it.
+- **Replay share** = findings whose replay exits 1 on the run's snapshot ÷ all findings (only reported once every finding has been replayed). **Defect-specific share** (seeded findings whose replay also exits 0 on clean) is reported separately with `--clean-check`.
+- **Journey coverage** = share of J1–J3 milestones reached, counted through the API as new documents by each role user before vs after the run, so documents already in a snapshot are never credited.
+- **Groups** come from run names (`eval/cold_1..3` → "cold"), so a plan can define any comparison without code changes.
+
+### Trade-offs accepted
+- Hand triage is slow (~2 h for the full evaluation) but is what the spec asks for and avoids a model grading itself. A model-suggested triage was cut for scope.
+- Replay share counts a replay of a false positive that "reproduces" the reported behaviour; that is why defect-specific share is reported alongside it for seeded bugs.
+- Journey coverage is an ERPNext-specific checker in the harness (the agent stays app-neutral); the second app needs its own.
+
+### Revisit if
+Triage verdicts turn out inconsistent between runs → add a short written rubric for each verdict before final triage.
+
+## D4. Finishing early: one nudge for every configuration (2026-12-03)
+
+### Problem
+The first naive-baseline smoke run reported one finding and called `finish` after 5 steps, 23 seconds and $0.06 of its $3 budget. With only "test this app and report bugs", the model treated one reported bug as the task being done. Left alone, the baseline looks like a strawman; forcing every run to spend its whole budget would hide whether an agent can stop when it is genuinely done.
+
+### Options considered
+| | Option | For | Against |
+|---|---|---|---|
+| A | Leave it: agents finish whenever they choose | Literal spec baseline | The naive baseline quits after one bug; comparison is easy to dismiss as unfair |
+| B | Remove `finish`: every run continues until budget or time runs out | Equal spend across configurations | Penalises stopping when done, which matters for cost-effectiveness |
+| C | **One nudge for every configuration**: the first `finish` with more than 25% of both budget and time left is answered with "you still have $X and N minutes left; continue testing, or call finish again to confirm" | Same rule for all configurations, adds no knowledge about the app, and the agent can still end early by confirming | Slightly changes the "one prompt" baseline: it receives one generic reminder |
+
+### Decision
+**C.** The run now stops when `finish` is *accepted*, not when it is called. A nudged finish is logged with outcome `finish_nudged`.
+
+### Trade-offs accepted
+- The naive baseline gets one extra, generic message beyond its single prompt. It carries no testing strategy and no app knowledge, and our agent gets exactly the same message under the same rule.
+- The 25% threshold is a judgment call: low enough not to fire when an agent finishes near the end, high enough to catch quitting almost immediately.
+
+### Revisit if
+Agents routinely confirm `finish` right after the nudge (the nudge then changes nothing and can go), or if they start ignoring real completion to keep spending (raise the threshold or drop the nudge).

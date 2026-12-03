@@ -11,3 +11,6 @@ runs/dev/
 *.fdb_latexmk
 *.synctex.gz
 target/*.pdf
+
+# Runner progress per plan
+eval/*.state.json

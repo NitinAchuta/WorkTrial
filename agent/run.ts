@@ -1,4 +1,4 @@
-import { generateText, hasToolCall, isStepCount } from "ai";
+import { generateText, isStepCount } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -8,7 +8,7 @@ import { MODEL_ID } from "./config.js";
 import { BrowserSessions } from "./browser.js";
 import { costUsd, tokenBreakdown } from "./pricing.js";
 import { Trace } from "./trace.js";
-import { StepRecorder, buildTools } from "./tools.js";
+import { FinishGate, StepRecorder, buildTools } from "./tools.js";
 import { FindingStore } from "./findings.js";
 
 const { values: args } = parseArgs({
@@ -98,13 +98,19 @@ let spent = 0;
 let maxStepCost = 0;
 let stopReason = "completed";
 let finishSummary: string | null = null;
+const gate = new FinishGate();
+const remaining = () => {
+  const usd = BUDGET_USD - spent;
+  const minutes = (TIME_CAP_MS - (Date.now() - startedAt)) / 60_000;
+  return { usd, minutes, budgetShare: usd / BUDGET_USD, timeShare: (minutes * 60_000) / TIME_CAP_MS };
+};
 
 // Stop *before* a step that could push spending into the reserve.
 // The next step is estimated as the costliest step so far, plus a margin
 // (steps get pricier as the conversation grows).
 const budgetExhausted = () => {
-  const remaining = BUDGET_USD - spent;
-  if (remaining - RESERVE_USD < maxStepCost * 1.2) {
+  const left = BUDGET_USD - spent;
+  if (left - RESERVE_USD < maxStepCost * 1.2) {
     stopReason = "budget";
     return true;
   }
@@ -124,9 +130,10 @@ try {
     model: anthropic(MODEL_ID),
     system: SYSTEM,
     prompt: TASK,
-    tools: buildTools(browser, rec, trace.shotsDir, findings),
+    tools: buildTools(browser, rec, trace.shotsDir, findings, gate, remaining),
     maxOutputTokens: 8_000,
-    stopWhen: [isStepCount(MAX_STEPS), hasToolCall("finish"), budgetExhausted, timeUp],
+    // Stop when finish is *accepted* (a nudged finish lets the run continue).
+    stopWhen: [isStepCount(MAX_STEPS), () => gate.accepted, budgetExhausted, timeUp],
     // Hard backstop in case a single step hangs past the time cap.
     abortSignal: AbortSignal.timeout(TIME_CAP_MS + 120_000),
     providerOptions: {
@@ -165,7 +172,7 @@ try {
       maxStepCost = Math.max(maxStepCost, cost);
       const t = tokenBreakdown(step.usage);
       const done = rec.take();
-      if (done?.action.type === "finish") finishSummary = done.action.value;
+      if (done?.outcome === "finished") finishSummary = done.action.value;
 
       trace.write({
         run_id: runId,
@@ -187,7 +194,7 @@ try {
           latency_ms: (rec.modelDoneAt ?? Date.now()) - rec.stepStartedAt,
         },
         budget_remaining_usd: Number((BUDGET_USD - spent).toFixed(4)),
-        outcome: done?.action.type === "finish" ? "finished" : (done?.outcome ?? "no_action"),
+        outcome: done?.outcome ?? "no_action",
         finding_ids: done?.finding_ids ?? [],
       });
       console.log(
@@ -221,4 +228,6 @@ try {
   });
   await browser.close();
   console.log(`\nRun ${runId}: ${stopReason}, ${rec.step} steps, $${spent.toFixed(4)} of $${BUDGET_USD}. Output in ${trace.dir}`);
+  // Budget, time and step stops are normal endings; a crash (e.g. API error) is not a valid run.
+  if (stopReason.startsWith("error")) process.exitCode = 3;
 }
