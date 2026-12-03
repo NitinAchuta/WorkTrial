@@ -13,7 +13,8 @@ The agent may use the browser, the page's console and network traffic, and the b
 | Agent loop, browser tools, structured trace, budget/time/step stops | Done |
 | Finding reports + replay scripts | Done (`report_finding`, `npm run replay`) |
 | Naive baseline (`--config naive`) and scoring harness | Done |
-| Memory, scripted crawler, second app | Planned |
+| Memory across runs (`--memory warm`) | Done |
+| Scripted crawler, second app | Planned |
 | HTML run viewer, Docker one-command run | Planned |
 
 ## Architecture
@@ -85,6 +86,9 @@ npm run agent -- --run-id dev/my_run --budget 0.60 --minutes 10
 | `--task` | Milestone 1 task | What to do (the brief is always included) |
 | `--headed` | off | Show the browser window, slowed down, for watching locally |
 | `--overwrite` | off | Replace an existing run folder (refused otherwise) |
+| `--config` | `agent` | `agent`, or `naive` (the spec's one-prompt baseline) |
+| `--memory` | `cold` | `cold` = no memory; `warm` = read `memory/` and update it after the run ([D5](docs/decisions.md#d5-memory-across-runs-2026-12-03)) |
+| `--snapshot` | `unknown` | Which database snapshot the app was reset to (recorded for scoring) |
 
 ## Output
 

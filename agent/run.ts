@@ -1,6 +1,6 @@
 import { generateText, isStepCount } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { execSync } from "node:child_process";
 import { parseArgs } from "node:util";
@@ -10,6 +10,8 @@ import { costUsd, tokenBreakdown } from "./pricing.js";
 import { Trace } from "./trace.js";
 import { FinishGate, StepRecorder, buildTools } from "./tools.js";
 import { FindingStore } from "./findings.js";
+import { MemoryStore, cloneStore, diffMemory } from "./memory.js";
+import { reflect } from "./reflect.js";
 
 const { values: args } = parseArgs({
   options: {
@@ -26,6 +28,10 @@ const { values: args } = parseArgs({
     task: { type: "string" },
     headed: { type: "boolean", default: false },
     overwrite: { type: "boolean", default: false },
+    // cold = no memory read or written (default, so test runs never touch evaluation memory);
+    // warm = read memory before the run and update it after. The naive baseline never uses memory.
+    memory: { type: "string", default: "cold" },
+    "memory-dir": { type: "string", default: "memory" },
   },
 });
 
@@ -47,6 +53,11 @@ const CONFIG = args.config;
 if (CONFIG !== "agent" && CONFIG !== "naive") throw new Error(`--config must be "agent" or "naive", got "${CONFIG}"`);
 if (args.target !== "erpnext") throw new Error(`Only --target erpnext is set up so far`);
 if (CONFIG === "naive" && args.task) throw new Error("The naive baseline always uses the spec's single prompt; --task is not allowed");
+if (args.memory !== "cold" && args.memory !== "warm") throw new Error(`--memory must be "cold" or "warm", got "${args.memory}"`);
+if (CONFIG === "naive" && args.memory === "warm") throw new Error("The naive baseline retains nothing; --memory warm is not allowed");
+const MEMORY_MODE = CONFIG === "naive" ? "none" : args.memory;
+const memory = MEMORY_MODE === "warm" ? new MemoryStore(args["memory-dir"]!, args.target!) : null;
+const memoryBefore = memory ? cloneStore(memory) : null;
 
 const NAIVE_PROMPT = "test this app and report bugs";
 const TASK =
@@ -77,7 +88,9 @@ Reporting defects:
 <product_brief>
 ${brief}
 </product_brief>`;
-const SYSTEM = CONFIG === "agent" ? AGENT_SYSTEM : undefined;
+// Memory is fixed for the whole run, so it stays part of the cached prompt prefix.
+const MEMORY_BLOCK = memory?.render() ? `\n\n<memory>\n${memory.render()}\n</memory>` : "";
+const SYSTEM = CONFIG === "agent" ? AGENT_SYSTEM + MEMORY_BLOCK : undefined;
 
 // Exact code version of this run; "-dirty" if there were uncommitted changes.
 const GIT_SHA = (() => {
@@ -91,6 +104,7 @@ const GIT_SHA = (() => {
 
 const trace = new Trace(runId);
 const findings = new FindingStore(trace.dir);
+memory?.snapshot(join(trace.dir, "memory_before"));
 const browser = new BrowserSessions();
 const rec = new StepRecorder();
 const startedAt = Date.now();
@@ -207,6 +221,57 @@ try {
   stopReason = `error: ${(e as Error).message.split("\n")[0]}`;
   console.error(e);
 } finally {
+  // Warm runs update memory from what this run showed (one model call, edits checked against the trace).
+  let memorySummary: Record<string, unknown> = { mode: MEMORY_MODE };
+  if (memory && memoryBefore && !stopReason.startsWith("error")) {
+    try {
+      const r = await reflect({ modelId: MODEL_ID, store: memory, runId, traceFile: join(trace.dir, "trace.jsonl"), findings: findings.findings });
+      const stats = memory.apply(r.ops, runId);
+      memory.save();
+      memory.snapshot(join(trace.dir, "memory_after"));
+      writeFileSync(join(trace.dir, "memory_diff.md"), `# Memory change in ${runId}\n\n${diffMemory(memoryBefore, memory)}`);
+      spent += r.cost_usd;
+      const t = r.usage ? tokenBreakdown(r.usage) : { uncached: 0, cacheRead: 0, cacheWrite: 0, output: 0 };
+      trace.write({
+        run_id: runId,
+        step: rec.step + 1,
+        ts: new Date().toISOString(),
+        phase: "report",
+        intent: "Update memory from what this run showed",
+        action: { type: "reflect", target: null, value: `${r.ops.length} edits accepted, ${r.rejected.length} rejected` },
+        observation: {
+          url: null, status: null, screenshot: null, console_errors: [], failed_requests: [], slow_requests: [], duration_ms: r.latency_ms, settled: null,
+          result: [JSON.stringify(stats), ...r.rejected.map((x) => `rejected: ${x}`)].join("\n"),
+        },
+        model_call: {
+          model: r.model,
+          input_tokens: t.uncached + t.cacheRead + t.cacheWrite,
+          cached_input_tokens: t.cacheRead,
+          cache_write_tokens: t.cacheWrite,
+          output_tokens: t.output,
+          cost_usd: Number(r.cost_usd.toFixed(6)),
+          latency_ms: r.latency_ms,
+        },
+        budget_remaining_usd: Number((BUDGET_USD - spent).toFixed(4)),
+        outcome: "memory_updated",
+        finding_ids: [],
+      });
+      memorySummary = {
+        mode: MEMORY_MODE,
+        dir: args["memory-dir"],
+        entries_before: memoryBefore.count(),
+        entries_after: memory.count(),
+        ...stats,
+        rejected: r.rejected.length,
+        reflection_cost_usd: Number(r.cost_usd.toFixed(4)),
+        prompt_chars: MEMORY_BLOCK.length,
+      };
+      console.log(`Memory: ${memoryBefore.count()} -> ${memory.count()} entries ${JSON.stringify(stats)}, ${r.rejected.length} rejected, $${r.cost_usd.toFixed(4)}`);
+    } catch (e) {
+      memorySummary = { mode: MEMORY_MODE, error: (e as Error).message.split("\n")[0] };
+      console.error("Memory update failed:", e);
+    }
+  }
   // The summary is written without a model call, so a report exists even when the budget is gone.
   trace.writeJson("summary.json", {
     run_id: runId,
@@ -225,6 +290,7 @@ try {
     elapsed_s: Math.round((Date.now() - startedAt) / 1000),
     finish_summary: finishSummary,
     findings: findings.summary(),
+    memory: memorySummary,
   });
   await browser.close();
   console.log(`\nRun ${runId}: ${stopReason}, ${rec.step} steps, $${spent.toFixed(4)} of $${BUDGET_USD}. Output in ${trace.dir}`);

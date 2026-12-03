@@ -280,6 +280,11 @@ export function buildTools(
         actual: z.string(),
         confidence: z.number().min(0).max(1).describe("How sure you are this is a real defect rather than intended behaviour or your own mistake."),
         evidence_steps: z.array(z.number().int()).default([]).describe("Step numbers (shown as [step N] in results) where the defect is visible."),
+        recheck_id: z
+          .string()
+          .nullable()
+          .default(null)
+          .describe("If this re-confirms a defect listed in your memory's re-check section, its id (e.g. R02); otherwise null."),
         replay_steps: z
           .array(z.number().int())
           .default([])
@@ -332,6 +337,7 @@ export function buildTools(
           },
           url: observation.url,
           reported_at_step: rec.step,
+          recheck_id: i.recheck_id,
         });
         // Replay: the agent's pick, plus every successful action since that role's last login as a fallback.
         const loginAt = rec.actions.filter((a) => a.login && a.ok && a.role === i.role).at(-1)?.step ?? 0;

@@ -34,6 +34,7 @@ export type Finding = {
   };
   url: string | null;
   reported_at_step: number;
+  recheck_id: string | null; // memory re-check entry this finding re-confirms (regression), if any
   replay_script: string | null; // command that runs the finding's replay (see agent/replay.ts)
 };
 
