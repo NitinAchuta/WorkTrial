@@ -116,7 +116,7 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
       execute: async (i) => act(i, { type: "switch_role", target: i.role, value: null }, async () => browser.switchTo(i.role)),
     }),
     navigate: tool({
-      description: "Go to a path in the app, e.g. /desk or /desk/quotation/new. Only paths on the app under test are allowed.",
+      description: "Go to a path in the app under test, e.g. / or /some/page?x=1. Other sites are not allowed.",
       inputSchema: z.object({ ...base, path: z.string() }),
       execute: async (i) => {
         const url = new URL(i.path, BASE_URL);
@@ -134,7 +134,7 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
       },
     }),
     click: tool({
-      description: "Click the element with this ref from the latest snapshot, e.g. e42.",
+      description: "Click the element with this ref from the latest snapshot, e.g. e42. Refs change whenever the page changes, so use a ref from the newest snapshot.",
       inputSchema: z.object({ ...base, ref: z.string() }),
       execute: async (i) => {
         const locator = browser.describe(i.ref);
@@ -149,7 +149,7 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
     }),
     type: tool({
       description:
-        "Replace the content of a text field (by ref) with text. Set press_enter to submit or confirm. ERPNext link fields show a dropdown after typing: take a snapshot and click the right option.",
+        "Replace the content of a text field (by ref from the newest snapshot) with text. Set press_enter to submit or confirm. Autocomplete fields may show a list of options after typing: click the right option to select it.",
       inputSchema: z.object({ ...base, ref: z.string(), text: z.string(), press_enter: z.boolean().default(false) }),
       execute: async (i) => {
         const locator = browser.describe(i.ref);
@@ -167,7 +167,7 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
       },
     }),
     select_option: tool({
-      description: "Choose an option in a native <select> dropdown (by ref) using the option's visible label.",
+      description: "Choose an option in a native <select> dropdown (by ref from the newest snapshot) using the option's visible label.",
       inputSchema: z.object({ ...base, ref: z.string(), option: z.string() }),
       execute: async (i) => {
         const locator = browser.describe(i.ref);
@@ -195,7 +195,8 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
         act(i, { type: "go_back", target: null, value: null }, async () => void (await browser.page().goBack()), true, { type: "go_back" }),
     }),
     snapshot: tool({
-      description: "Re-read the current page (use after waiting for something to load).",
+      description:
+        "Re-read the current page, e.g. after something finished loading. Every action already returns its result, any new console/network errors and the updated page snapshot. Snapshots older than your last few actions are cleared from the conversation to save cost, so mention anything you will need later in your intent.",
       inputSchema: z.object(base),
       execute: async (i) => act(i, { type: "snapshot", target: null, value: null }, async () => "Current page:"),
     }),
@@ -228,7 +229,7 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
             z.object({ kind: z.literal("max_duration_ms"), ms: z.number().int().positive() }),
           ])
           .describe(
-            "The CORRECT behaviour a replay verifies after the replay steps; the defect is present when it does not hold. E.g. text_visible '392.57' when the total is wrong, text_visible 'Not permitted' for an access leak. Do not use document numbers, which change on every replay.",
+            "The CORRECT behaviour a replay verifies after the replay steps; the defect is present when it does not hold. E.g. text_visible with the correct value when a displayed number is wrong, or text_visible with the access-denied message when a page should be blocked. Do not use record ids or document numbers, which change on every replay.",
           ),
       }),
       execute: async (i) => {

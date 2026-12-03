@@ -42,3 +42,27 @@ Against a fake local app: defect present → exit 1, defect fixed → exit 0, re
 - Validation shows a low replay-reproduce rate because of missing setup steps → add automatic narrowing (start from the full session, drop one step at a time, keep the shortest set that still exits 1).
 - Many findings are layout/visual → consider an on-demand screenshot-comparison check.
 - Cross-role defects are common → allow multi-session replays.
+
+## D2. What the naive baseline gets (2026-12-03)
+
+### Problem
+The spec's naive baseline uses "the same main model, browser tool and budget, with one prompt ('test this app and report bugs') and nothing retained". Our tools and instructions were written alongside the ERPNext agent, so some of them carried app knowledge or testing strategy that would quietly help (or handicap) the baseline.
+
+### Options considered
+| | Option | For | Against |
+|---|---|---|---|
+| A | Naive gets **no** `report_finding`, reports in free text | Purest reading of "one prompt" | Can't be scored on replays or evidence at all; its replay share would be 0 for reasons unrelated to testing ability |
+| B | Naive gets the **same tools**, made app-neutral; no system prompt, no brief, no memory | Same browser tool as the spec says; differences in results come from the brief, instructions and memory, which is what the comparison should show | `report_finding`'s description still teaches *how* to write a finding (fields, replay check) |
+| C | Naive gets our full system prompt minus the brief | Isolates the brief's value | Not the baseline the spec describes |
+
+### Decision
+**B.** `--config naive` runs the same loop, tools, model, budget, time and step caps, with no system prompt and the prompt exactly "test this app and report bugs".
+
+Before this, tool descriptions were made app-neutral: the ERPNext link-field hint, the `/desk/quotation/new` path example and the `392.57` check example were removed, and the mechanics of refs and cleared snapshots moved from our agent's prompt into the tool descriptions so both configurations receive them identically.
+
+### Trade-offs accepted
+- `report_finding` gives the naive agent a reporting structure it would not invent from one prompt. This makes it a slightly *stronger* baseline, which is the honest direction to err in.
+- The login tool's role names (`sales`, `stock`, `accounts`) hint at the domain; unavoidable, since the baseline needs to log in with the same accounts.
+
+### Revisit if
+The naive baseline turns out stronger than our cold agent on some metric: report it as found, and check whether a shared tool description is doing the work.
