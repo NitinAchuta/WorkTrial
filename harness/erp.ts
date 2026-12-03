@@ -2,6 +2,18 @@ import "dotenv/config";
 
 export const BASE_URL = process.env.ERP_BASE_URL ?? "http://localhost:8080";
 
+// Right after a snapshot restore ERPNext drops some connections for a short while; retry those (not HTTP errors).
+async function fetchRetry(url: string, init: RequestInit, attempts = 6): Promise<Response> {
+  for (let i = 1; ; i++) {
+    try {
+      return await fetch(url, init);
+    } catch (e) {
+      if (i >= attempts) throw e;
+      await new Promise((r) => setTimeout(r, 5000));
+    }
+  }
+}
+
 // Minimal ERPNext REST client with a cookie session. Used by the harness only
 // (setup, reset checks, scoring), never by the agent, which stays black-box.
 export class Erp {
@@ -9,7 +21,7 @@ export class Erp {
 
   static async login(user: string, password: string) {
     const erp = new Erp();
-    const res = await fetch(`${BASE_URL}/api/method/login`, {
+    const res = await fetchRetry(`${BASE_URL}/api/method/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ usr: user, pwd: password }),
@@ -20,7 +32,7 @@ export class Erp {
   }
 
   async call<T = any>(method: "GET" | "POST" | "PUT" | "DELETE", path: string, body?: unknown): Promise<T> {
-    const res = await fetch(`${BASE_URL}${path}`, {
+    const res = await fetchRetry(`${BASE_URL}${path}`, {
       method,
       headers: { "Content-Type": "application/json", Cookie: this.cookie },
       body: body === undefined ? undefined : JSON.stringify(body),
