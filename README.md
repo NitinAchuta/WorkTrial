@@ -1,2 +1,122 @@
-# WorkTrial
-Autonomous Web Testing Agent
+# Autonomous Web Testing Agent
+
+An agent that tests a web app black-box, the way a careful human tester would: it reads a product brief, drives a real browser, and logs every decision, action and model call. The target is a self-hosted **ERPNext** (sales, stock and accounting in one app) with several roles and long cross-module workflows.
+
+The agent may use the browser, the page's console and network traffic, and the brief. It never reads the app's source code, database or server logs.
+
+## Status
+
+| Area | State |
+|---|---|
+| Product brief (`target/brief.md`) | Done. Every journey, number and rule verified against the live app as the real role users |
+| Clean ERPNext baseline + one-command reset | Done (`harness/setup-baseline.ts`, `harness/reset.ts`) |
+| Agent loop, browser tools, structured trace, budget/time/step stops | Done (Milestone 1: creates a quotation as the Sales user) |
+| Finding reports + replay scripts | Planned |
+| Memory across runs | Planned |
+| Baselines (naive agent, scripted crawler) and evaluation harness | Planned |
+| HTML run viewer, Docker one-command run | Planned |
+
+## Architecture
+
+```
+target/brief.md ──► agent/run.ts ── generateText loop (Vercel AI SDK v7, claude-sonnet-5-5)
+                       │   stops on: budget reserve, time cap, step cap, or finish
+                       ▼
+                    agent/tools.ts ── login · switch_role · navigate · click · type
+                       │              select_option · press_key · go_back · snapshot · finish
+                       ▼               (every call carries a phase and an intent)
+                    agent/browser.ts ── Playwright, one fresh context per role;
+                       │                 collects console errors + failed requests
+                       ▼
+                    ERPNext at http://localhost:8080
+                       │
+                    agent/trace.ts ──► runs/<run_id>/trace.jsonl, shots/NNN.png, summary.json
+
+harness/ ── setup-baseline.ts (build clean state) · reset.ts (restore a snapshot) · erp.ts (API client)
+```
+
+- **What the model sees:** the page as a Playwright accessibility snapshot (`ariaSnapshot({ mode: "ai" })`), with refs like `[ref=e42]` that it clicks by. Screenshots are saved for humans and are never sent to the model.
+- **What the harness may touch:** the harness uses ERPNext's REST API, but only to set up, reset and (later) score. The agent itself only has the browser.
+
+## Setup
+
+Prerequisites: Docker Desktop, Node 24+, and ERPNext from [frappe_docker](https://github.com/frappe/frappe_docker) (`docker compose -f pwd.yml up -d`, which serves the site at http://localhost:8080 with `Administrator` / `admin`).
+
+```bash
+npm install
+npx playwright install chromium
+cp .env.example .env              # then add ANTHROPIC_API_KEY
+```
+
+`.env` holds the ERPNext URL, the three test accounts, the API key and `FRAPPE_DOCKER_DIR` (path to your frappe_docker checkout, used by the reset).
+
+### Build the clean baseline (once, on a freshly installed site)
+
+```bash
+npm run setup-baseline
+```
+
+This runs the setup wizard (company *Test co*, USD, US chart of accounts and taxes), adds fiscal year 2027, creates the three test users with exactly one role each, and creates *Test Customer* and *Test Item* with 10 units in *Finished Goods - TC*. It then verifies the result, including a role-permission matrix, and exits non-zero if anything is off. Re-running it is safe.
+
+To make the reset work, save the result once as the `clean` snapshot: `npm run reset -- --save clean`.
+
+### Reset between runs
+
+```bash
+npm run reset                      # restore "clean" (~45 s)
+npm run reset -- --snapshot v1     # restore another snapshot, e.g. with seeded defects
+npm run reset -- --save v1         # save the current state under a name
+```
+
+Snapshots are database dumps kept in the frappe_docker sites volume (`sites/baselines/<name>/`). Anything stored outside the database (files, site config) is not part of a snapshot.
+
+## Running the agent
+
+```bash
+npm run agent -- --run-id dev/my_run --budget 0.60 --minutes 10
+```
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--run-id` | timestamp | Output folder under `runs/`. `dev/...` runs are git-ignored; evaluation runs are committed |
+| `--budget` | `1.00` | Hard spend cap in USD |
+| `--minutes` | `15` | Wall-clock cap |
+| `--max-steps` | `80` | Step cap |
+| `--task` | Milestone 1 task | What to do (the brief is always included) |
+| `--headed` | off | Show the browser window, slowed down, for watching locally |
+| `--overwrite` | off | Replace an existing run folder (refused otherwise) |
+
+## Output
+
+Each run writes `runs/<run_id>/`:
+
+- `trace.jsonl`: one line per step with the fields the trial requires (`run_id, step, ts, phase, intent, action, observation, model_call, budget_remaining_usd, outcome, finding_ids`), plus `observation.result` (exactly what the tool told the model, minus the page snapshot) and `model_call.cache_write_tokens`.
+- `shots/NNN.png`: a screenshot after every step.
+- `summary.json`: spend, steps, stop reason and the agent's final summary. It is written without a model call, so it exists even when the budget runs out.
+
+## Design decisions
+
+- **Own thin loop on the Vercel AI SDK** (the founders' requested stack) rather than an off-the-shelf browser agent, so the trace schema, per-step cost accounting and mid-run budget stop are first-class.
+- **Every tool call states `phase` and `intent`**, so "why did the agent take step N?" is answered by the trace itself. Parallel tool calls are disabled so one step = one action = one trace line.
+- **Budget stop is predictive:** before each step, the loop stops if the next step (estimated as the costliest step so far + 20%) could eat into a 5% reserve.
+- **Stale page snapshots are cleared server-side** (Anthropic context editing: once the prompt passes 70k tokens, keep the 3 most recent tool results, clear at least 40k). A 30k trigger was measured to cost *more* than no clearing, because each clearing invalidates the prompt cache. Clearing only pays off on runs longer than about 30 steps.
+- **Action errors are explained to the model:** Playwright's call log is parsed so "Timeout exceeded" becomes "covered by an open dialog, close it first", "element is disabled" or "ref is stale, take a fresh snapshot". These messages are generic, not app-specific; app-specific know-how is left for memory to learn.
+- **The brief was verified, not assumed.** Role boundaries were read from ERPNext's permission table and confirmed by logging in as each user. Every expected total was measured in the app. That is how the default 6% sales tax was caught: an API-only check had missed it.
+- **Reproducible state:** setup is a script and every run can start from a restored database snapshot, so configurations are compared under identical conditions.
+
+## Known limits
+
+- **socket.io console error on every page** (`Invalid origin`): caused by frappe_docker's single-site nginx config, which rewrites the WebSocket `Origin`. It only affects live updates, not any journey, and is treated as known environment noise.
+- **Cost per step is about $0.024–0.027** on Sonnet 5.5, mostly from writing each new ~6k-token ERPNext snapshot to the cache. Shrinking snapshots is the next cost lever.
+- **Milestone 1 runs stop before Submit at a $0.60 budget.** The agent reliably fills in and saves the quotation.
+- **Only tested on Windows 11** with Docker Desktop.
+
+## Repository layout
+
+```
+agent/       the agent: loop, tools, browser layer, trace, pricing, config
+harness/     ERPNext setup, snapshot reset, API client (evaluation harness to come)
+baselines/   naive agent and scripted crawler (planned)
+target/      brief.md (agent input) and brief.tex (printable)
+runs/        evaluation runs (committed); runs/dev/ for test runs (ignored)
+```

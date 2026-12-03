@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "agent": "tsx agent/run.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "setup-baseline": "tsx harness/setup-baseline.ts",
+    "reset": "tsx harness/reset.ts"
   },
   "repository": {
     "type": "git",
