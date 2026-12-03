@@ -78,6 +78,14 @@ const AUTOCOMPLETE_WAIT_MS = 600;
 
 // Clicks n times in immediate succession (milliseconds apart, no model call in between).
 // Later clicks may legitimately miss (the button became disabled or the page moved on); that's reported, not an error.
+// Black-box rule: the agent tests through the app's pages like a user, so typed URLs may not reach other sites or the
+// app's REST API (seen in evaluation runs: reading stock tables and calling server methods by URL).
+export function checkUserUrl(url: URL) {
+  if (url.origin !== new URL(BASE_URL).origin) throw new Error("Navigation outside the app under test is not allowed.");
+  if (/^\/api(\/|$)/i.test(url.pathname))
+    throw new Error("API endpoints (/api/...) are not allowed. Test through the app's pages, as a real user would: find the data or action in the app's screens instead.");
+}
+
 export async function clickTimes(target: Locator, times: number): Promise<string | void> {
   await target.click({ timeout: 8_000 });
   const missed: string[] = [];
@@ -171,7 +179,8 @@ export function buildTools(
       execute: async (i) => act(i, { type: "switch_role", target: i.role, value: null }, async () => browser.switchTo(i.role)),
     }),
     navigate: tool({
-      description: "Go to a path in the app under test, e.g. / or /some/page?x=1. Other sites are not allowed.",
+      description:
+        "Go to a page of the app under test, e.g. / or /some/page?x=1. Other sites and the app's API endpoints (/api/...) are not allowed: reach data and actions through the app's pages, as a real user would.",
       inputSchema: z.object({ ...base, path: z.string() }),
       execute: async (i) => {
         const url = new URL(i.path, BASE_URL);
@@ -179,7 +188,7 @@ export function buildTools(
           i,
           { type: "navigate", target: i.path, value: null },
           async () => {
-            if (url.origin !== new URL(BASE_URL).origin) throw new Error("Navigation outside the app under test is not allowed.");
+            checkUserUrl(url);
             const res = await browser.page().goto(url.toString());
             return `Navigated to ${url.pathname} (HTTP ${res?.status() ?? "n/a"})`;
           },
@@ -272,7 +281,16 @@ export function buildTools(
         "Open another browser tab in the current account's session (same login), at a path or, if omitted, at the current page. Use it to work on the same record in two tabs.",
       inputSchema: z.object({ ...base, path: z.string().optional() }),
       execute: async (i) =>
-        act(i, { type: "new_tab", target: i.path ?? null, value: null }, () => browser.newTab(i.path), true, { type: "new_tab", path: i.path ?? null }),
+        act(
+          i,
+          { type: "new_tab", target: i.path ?? null, value: null },
+          async () => {
+            if (i.path) checkUserUrl(new URL(i.path, BASE_URL));
+            return browser.newTab(i.path);
+          },
+          true,
+          { type: "new_tab", path: i.path ?? null },
+        ),
     }),
     switch_tab: tool({
       description: "Switch to another open tab of the current account by its number (1 = first tab).",
