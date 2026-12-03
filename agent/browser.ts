@@ -20,6 +20,8 @@ type Session = { context: BrowserContext; pages: Page[]; tab: number };
 
 export const SLOW_REQUEST_MS = 2_000;
 const SETTLE_TIMEOUT_MS = 5_000;
+const QUIET_MS = 500; // no requests in flight for this long = the page has settled
+const LONG_LIVED = /socket\.io|sockjs|\/eventsource|\/events\b|long-?poll/i; // never "finish"
 
 export type StableLocator = { role: string; name: string; nth: number };
 const SNAPSHOT_LINE = /^\s*- (\w+)(?: "((?:[^"\\]|\\.)*)")?/;
@@ -77,6 +79,7 @@ export class BrowserSessions {
   private failedRequests: string[] = [];
   private slowRequests: string[] = [];
   private requestStarts = new WeakMap<object, number>();
+  private inFlight = new WeakMap<Page, number>();
   private lastDocStatus: number | null = null;
   private lastSnapshot = "";
   private lastView: { key: string; lines: string[] } | null = null; // what the agent was last shown
@@ -162,8 +165,20 @@ export class BrowserSessions {
   }
 
   private watch(page: Page) {
-    page.on("request", (r) => this.requestStarts.set(r, Date.now()));
+    // Requests in flight per page, so settle() can wait for what an action started (e.g. a save).
+    // Long-lived live-update connections never finish and are not counted.
+    const counted = (r: { url(): string; resourceType(): string }) => !LONG_LIVED.test(r.url()) && !["websocket", "eventsource"].includes(r.resourceType());
+    this.inFlight.set(page, 0);
+    page.on("request", (r) => {
+      this.requestStarts.set(r, Date.now());
+      if (counted(r)) this.inFlight.set(page, (this.inFlight.get(page) ?? 0) + 1);
+    });
+    const done = (r: Parameters<typeof counted>[0]) => {
+      if (counted(r)) this.inFlight.set(page, Math.max(0, (this.inFlight.get(page) ?? 1) - 1));
+    };
+    page.on("requestfailed", done);
     page.on("requestfinished", (r) => {
+      done(r);
       const ms = Date.now() - (this.requestStarts.get(r) ?? Date.now());
       if (ms > SLOW_REQUEST_MS) this.slowRequests.push(`${r.method()} ${r.url()} took ${ms} ms`);
     });
@@ -180,11 +195,22 @@ export class BrowserSessions {
 
   // Single-page apps keep loading after clicks; wait briefly for the network to go quiet.
   // Returns false if the page was still busy when we stopped waiting.
+  // Playwright's "networkidle" load state is reached once per page load, so after a click it would
+  // return at once. Instead, wait until no counted request has been in flight for QUIET_MS.
   async settle(): Promise<boolean> {
     if (!this.active) return true; // nothing open yet (e.g. finish before any login)
-    return this.page()
-      .waitForLoadState("networkidle", { timeout: SETTLE_TIMEOUT_MS })
-      .then(() => true, () => false);
+    const page = this.page();
+    await page.waitForLoadState("load", { timeout: SETTLE_TIMEOUT_MS }).catch(() => {});
+    const started = Date.now();
+    let quietSince: number | null = null;
+    while (Date.now() - started < SETTLE_TIMEOUT_MS) {
+      if ((this.inFlight.get(page) ?? 0) === 0) {
+        quietSince ??= Date.now();
+        if (Date.now() - quietSince >= QUIET_MS) return true;
+      } else quietSince = null;
+      await page.waitForTimeout(50).catch(() => {});
+    }
+    return false;
   }
 
   // "full" returns the whole (compacted) page. "auto" returns only the lines that changed since the

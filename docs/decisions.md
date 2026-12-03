@@ -220,3 +220,13 @@ Typing a customer: 20,312-character page → 1,106 characters received; picking 
 ### Trade-offs accepted
 - The agent must combine a diff with the last full page it saw. If it loses track, the `snapshot` tool gives the full page.
 - Higher effort and budget raise the cost of the evaluation (~$75–100 instead of ~$50).
+
+## D10. Scripted crawler baseline, and settling after actions (2026-12-03)
+
+### Crawler
+The spec's no-model baseline: `baselines/crawler.ts` (or `"config": "crawler"` in an eval plan). It logs in through the agent's own login code as each role, crawls same-site links breadth-first (logout and download links skipped), and on every page checks console/page errors, failed requests, the page's own HTTP status (broken links), load time (> 3 s), and accessibility with axe-core (WCAG 2 A/AA, serious and critical only). On up to 8 pages per role it fills every text field with one seeded-random hostile value (empty, 5,000 characters, -1, 1e309, unicode, a script tag, SQL-like quotes, a huge number), submits, and reports server errors and script crashes. Problems are grouped (one finding per axe rule, per console message, per failed endpoint, listing every page) and capped at 30; each finding gets a replay (`no_console_error`, `no_failed_request`, `max_duration_ms`, or the new `no_axe_violation`). Output is the same `findings.json` / `trace.jsonl` / `summary.json` as the agents, with cost $0.
+
+Trade-offs: it only finds pages reachable by links (ERPNext's search bar and buttons are invisible to it), and it cannot judge business logic, so wrong totals or permission leaks shown as normal pages are out of its reach. That gap is what the comparison is meant to show. Chrome's "Failed to load resource" console messages are not reported separately, since they duplicate failed requests.
+
+### Settling after actions (affects every configuration)
+`settle()` used Playwright's "networkidle" load state, which is reached once per page load, so after a click it returned immediately: snapshots could be taken before a save had responded (the agent often took an extra snapshot "to check whether it saved"), and the crawler attributed a save's server error to the next page. It now counts requests in flight per page and waits until none has been open for 0.5 s (up to 5 s), ignoring long-lived live-update connections (socket.io, event streams). On real ERPNext actions settle in 0.6-1.3 s.

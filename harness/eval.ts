@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { countMilestones, coverage } from "./journeys.js";
 
-type PlannedRun = { id: string; config: "agent" | "naive"; snapshot: string; args?: string[] };
+type PlannedRun = { id: string; config: "agent" | "naive" | "crawler"; snapshot: string; args?: string[] };
 type RunState = { status: "pending" | "running" | "done" | "failed"; attempts: number; exit_code?: number | null; finished_at?: string };
 
 const { values } = parseArgs({ options: { plan: { type: "string", default: "eval/plan.json" }, "dry-run": { type: "boolean", default: false } } });
@@ -42,12 +42,13 @@ for (const run of todo) {
     throw new Error(`Reset to ${run.snapshot} failed; stopping so later runs don't start from the wrong state.`);
   }
 
-  console.log("Counting journey milestones, then starting the agent...");
+  console.log(`Counting journey milestones, then starting the ${run.config === "crawler" ? "crawler" : "agent"}...`);
   const before = await countMilestones();
-  const agent = sh("npx", [
-    "tsx", "agent/run.ts", "--run-id", run.id, "--config", run.config, "--snapshot", run.snapshot,
-    ...(retry ? ["--overwrite"] : []), ...(run.args ?? []),
-  ]);
+  const common = ["--run-id", run.id, "--snapshot", run.snapshot, ...(retry ? ["--overwrite"] : []), ...(run.args ?? [])];
+  const agent =
+    run.config === "crawler"
+      ? sh("npx", ["tsx", "baselines/crawler.ts", ...common])
+      : sh("npx", ["tsx", "agent/run.ts", "--config", run.config, ...common]);
   const after = await countMilestones();
 
   const runDir = join("runs", run.id);

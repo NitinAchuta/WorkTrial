@@ -26,7 +26,8 @@ export type ReplayCheck =
   | { kind: "text_absent"; text: string }
   | { kind: "no_console_error"; contains: string }
   | { kind: "no_failed_request"; contains: string }
-  | { kind: "max_duration_ms"; ms: number };
+  | { kind: "max_duration_ms"; ms: number }
+  | { kind: "no_axe_violation"; rule: string }; // used by the scripted crawler baseline
 
 export type ReplaySpec = {
   finding_id: string;
@@ -88,6 +89,11 @@ export async function runReplay(spec: ReplaySpec, { fallback = false, headed = f
       }
       case "max_duration_ms":
         return verdict(lastStepMs <= check.ms, `expected the last step to finish within ${check.ms} ms; took ${lastStepMs} ms`);
+      case "no_axe_violation": {
+        const { AxeBuilder } = await import("@axe-core/playwright");
+        const found = (await new AxeBuilder({ page }).withRules([check.rule]).analyze()).violations.length;
+        return verdict(found === 0, `expected no "${check.rule}" accessibility violation; found ${found}`);
+      }
     }
   } finally {
     await browser.close();

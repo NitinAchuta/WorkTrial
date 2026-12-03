@@ -14,7 +14,8 @@ The agent may use the browser, the page's console and network traffic, and the b
 | Finding reports + replay scripts | Done (`report_finding`, `npm run replay`) |
 | Naive baseline (`--config naive`) and scoring harness | Done |
 | Memory across runs (`--memory warm`) | Done |
-| Scripted crawler, second app | Planned |
+| Scripted crawler baseline (`baselines/crawler.ts`) | Done |
+| Second app | Planned |
 | HTML run viewer, Docker one-command run | Planned |
 
 ## Architecture
@@ -156,7 +157,7 @@ A plan lists runs as `{ "id": "eval/cold_1", "config": "agent" | "naive", "snaps
 ```
 agent/       the agent: loop, tools, browser layer, trace, pricing, config
 harness/     ERPNext setup, snapshot reset, API client (evaluation harness to come)
-baselines/   naive agent and scripted crawler (planned)
+baselines/   crawler.ts: the scripted no-model baseline (the naive baseline is `--config naive`)
 target/      brief.md (agent input) and brief.tex (printable)
 docs/        decisions.md: design decisions with the options compared and trade-offs; plan.md: remaining work
 test/        offline test suite (npm test) with fake local apps
