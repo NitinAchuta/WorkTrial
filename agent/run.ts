@@ -8,6 +8,7 @@ import { BrowserSessions } from "./browser.js";
 import { costUsd, tokenBreakdown } from "./pricing.js";
 import { Trace } from "./trace.js";
 import { StepRecorder, buildTools } from "./tools.js";
+import { FindingStore } from "./findings.js";
 
 const { values: args } = parseArgs({
   options: {
@@ -51,11 +52,19 @@ How to work:
 - Fill in "intent" honestly: say what you are checking, not just what you are clicking.
 - When the task is done, or clearly cannot be done, call finish with a short summary.
 
+Reporting defects:
+- A defect is behaviour that contradicts the brief, or that a real user would find broken, wrong, confusing, inaccessible, slow or insecure. Behaviour the brief describes as expected is not a defect.
+- Fewer, solid findings beat many weak ones: false positives and duplicates count against you. Report only what you observed yourself, once you are confident you could reproduce it.
+- Call report_finding as soon as a defect is confirmed, citing the [step N] numbers where it is visible, then carry on with the task.
+- One finding per distinct defect. An error that appears identically on every page is one defect, not many.
+- Set confidence honestly: lower it when the behaviour might be intended or might be your own mistake.
+
 <product_brief>
 ${brief}
 </product_brief>`;
 
 const trace = new Trace(runId);
+const findings = new FindingStore(trace.dir);
 const browser = new BrowserSessions();
 const rec = new StepRecorder();
 const startedAt = Date.now();
@@ -89,7 +98,7 @@ try {
     model: anthropic(MODEL_ID),
     system: SYSTEM,
     prompt: TASK,
-    tools: buildTools(browser, rec, trace.shotsDir),
+    tools: buildTools(browser, rec, trace.shotsDir, findings),
     maxOutputTokens: 8_000,
     stopWhen: [isStepCount(MAX_STEPS), hasToolCall("finish"), budgetExhausted, timeUp],
     // Hard backstop in case a single step hangs past the time cap.
@@ -153,7 +162,7 @@ try {
         },
         budget_remaining_usd: Number((BUDGET_USD - spent).toFixed(4)),
         outcome: done?.action.type === "finish" ? "finished" : (done?.outcome ?? "no_action"),
-        finding_ids: [],
+        finding_ids: done?.finding_ids ?? [],
       });
       console.log(
         `[${rec.step}] ${done?.action.type ?? "none"} ${done?.action.target ?? ""} | $${cost.toFixed(4)} (total $${spent.toFixed(4)}) | ${done?.intent ?? ""}`,
@@ -176,6 +185,7 @@ try {
     stop_reason: stopReason,
     elapsed_s: Math.round((Date.now() - startedAt) / 1000),
     finish_summary: finishSummary,
+    findings: findings.summary(),
   });
   await browser.close();
   console.log(`\nRun ${runId}: ${stopReason}, ${rec.step} steps, $${spent.toFixed(4)} of $${BUDGET_USD}. Output in ${trace.dir}`);

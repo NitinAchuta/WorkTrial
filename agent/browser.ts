@@ -14,6 +14,11 @@ export type Observation = {
 
 type Session = { context: BrowserContext; page: Page };
 
+export type StableLocator = { role: string; name: string; nth: number };
+const SNAPSHOT_LINE = /^\s*- (\w+)(?: "((?:[^"\\]|\\.)*)")?/;
+const UNNAMEABLE_ROLES = new Set(["generic", "text", "group", "none", "paragraph"]);
+const unescapeName = (s: string) => s.replace(/\\(.)/g, "$1");
+
 // Owns the browser, one isolated context per role, and the event buffers that
 // feed each trace step's observation.
 export class BrowserSessions {
@@ -23,6 +28,7 @@ export class BrowserSessions {
   private consoleErrors: string[] = [];
   private failedRequests: string[] = [];
   private lastDocStatus: number | null = null;
+  private lastSnapshot = "";
 
   // Headless by default (container); headed opens a visible, slowed-down window for watching locally.
   async start({ headed = false } = {}) {
@@ -86,12 +92,30 @@ export class BrowserSessions {
   async snapshot(): Promise<string> {
     const page = this.page();
     const snap = await page.ariaSnapshot({ mode: "ai" });
+    this.lastSnapshot = snap; // full, untruncated: used to turn refs into stable locators
     const header = `URL: ${page.url()}\nTitle: ${await page.title()}\n`;
     return header + (snap.length > SNAPSHOT_CHAR_LIMIT ? snap.slice(0, SNAPSHOT_CHAR_LIMIT) + "\n... (truncated)" : snap);
   }
 
   locator(ref: string) {
     return this.page().locator(`aria-ref=${ref.replace(/^@/, "")}`);
+  }
+
+  // Refs (e42) only live until the next snapshot. For replays, describe the element the
+  // way a user would find it again: ARIA role + accessible name (+ index among identical
+  // matches), read from the snapshot line that carries the ref. Null if it has no usable name.
+  describe(ref: string): StableLocator | null {
+    const lines = this.lastSnapshot.split("\n");
+    const id = ref.replace(/^@/, "");
+    const i = lines.findIndex((l) => l.includes(`[ref=${id}]`));
+    const m = i >= 0 ? lines[i].match(SNAPSHOT_LINE) : null;
+    if (!m || !m[2] || UNNAMEABLE_ROLES.has(m[1])) return null;
+    const name = unescapeName(m[2]);
+    const nth = lines.slice(0, i).filter((l) => {
+      const x = l.match(SNAPSHOT_LINE);
+      return x?.[1] === m[1] && !!x[2] && unescapeName(x[2]) === name;
+    }).length;
+    return { role: m[1], name, nth };
   }
 
   // Drains buffered errors so each step reports only what happened during it.

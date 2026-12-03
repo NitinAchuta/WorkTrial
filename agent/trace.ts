@@ -7,7 +7,8 @@ export type TraceStep = {
   ts: string;
   phase: string;
   intent: string;
-  action: { type: string; target: string | null; value: string | null };
+  // locator: stable role + name for the element acted on (used by replays); null if it had none.
+  action: { type: string; target: string | null; value: string | null; locator?: { role: string; name: string; nth: number } | null };
   observation: {
     url: string | null;
     status: number | null;
