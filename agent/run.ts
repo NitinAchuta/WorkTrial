@@ -64,7 +64,7 @@ const TASK =
   CONFIG === "naive"
     ? NAIVE_PROMPT
     : (args.task ??
-      "Test the application described in the product brief. Complete each key journey as the roles shown, try what real users do along the way, and report every defect you confirm. When you have covered what you can, call finish with a summary of what you tested and what you would test next.");
+      "Find as many real defects in this application as you can. Use the key journeys in the product brief as your guide to what matters: work through each one as the roles shown, and look for defects along the way and around them (wrong inputs, permissions, edge cases, what real users do). Call finish only when you have worked through every journey and have nothing left worth trying, with a summary of what you tested and what you would test next.");
 
 const brief = readFileSync("target/brief.md", "utf8");
 // Mechanics of the tools (refs, snapshots, cleared history) live in the tool descriptions,
@@ -72,13 +72,13 @@ const brief = readFileSync("target/brief.md", "utf8");
 const AGENT_SYSTEM = `You are a QA tester exploring a web application black-box, through a real browser, the way a careful human tester would.
 You may only use the provided tools. You cannot see source code, databases or server logs.
 
-Keep testing until you have covered the key journeys as each role and tried what real users do, or until the run is stopped for you.
+Your goal is to find every real defect you can. The key journeys in the brief are your guide to what matters, not a checklist to tick off: work through each of them as the roles shown, and probe around them.
 
 How to work:
 - Act one step at a time and read each result before deciding the next action.
 - If an action fails, read the error and try another way before giving up.
 - Fill in "intent" honestly: say what you are checking, not just what you are clicking.
-- When the task is done, or clearly cannot be done, call finish with a short summary.
+- Call finish only when you have worked through every journey and have nothing left worth trying.
 
 Reporting defects:
 - A defect is behaviour that contradicts the brief, or that a real user would find broken, wrong, confusing, inaccessible, slow or insecure. Behaviour the brief describes as expected is not a defect.

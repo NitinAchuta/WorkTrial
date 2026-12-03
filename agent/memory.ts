@@ -136,7 +136,10 @@ export class MemoryStore {
       "Notes from your earlier test runs. The app may have changed since: verify a note before relying on it, and never report a finding from memory alone; confirm it in this run.",
       section("generic", "General testing heuristics"),
       section("app", "This app"),
-      section("recheck", "Defects you reported before: re-check whether they still occur"),
+      section(
+        "recheck",
+        "Defects you reported before: re-check each one while you work through the journeys. Re-checking them is not the task and not a reason to finish",
+      ),
     ]
       .filter(Boolean)
       .join("\n");
