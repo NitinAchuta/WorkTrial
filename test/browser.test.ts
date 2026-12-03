@@ -1,0 +1,57 @@
+// Browser layer: login, stable locators from snapshot refs, and plain-language action errors.
+import { after, before, test } from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import type { Server } from "node:http";
+import { BrowserSessions } from "../agent/browser.js";
+import { explainActionError } from "../agent/tools.js";
+import { html, refOf, startFakeApp } from "./fake-app.js";
+
+let server: Server;
+const browser = new BrowserSessions();
+
+before(async () => {
+  server = await startFakeApp({
+    "/desk": () =>
+      html(`<label>Customer <input></label><button onclick="window.hit=1">Save</button><button onclick="window.hit=2">Save</button>
+        <div>plain div</div><a href="#x">Open "quoted" doc</a>`),
+  });
+  await browser.start();
+});
+after(async () => {
+  await browser.close();
+  server.close();
+});
+
+test("logs in through the form and lands on the app", async () => {
+  assert.match(await browser.login("sales"), /Logged in as sales/);
+  assert.equal(new URL(browser.page().url()).pathname, "/desk");
+});
+
+test("turns refs into stable role + name locators, with an index for duplicates", async () => {
+  const snap = await browser.snapshot();
+  assert.deepEqual(browser.describe(refOf(snap, 'textbox "Customer"')), { role: "textbox", name: "Customer", nth: 0 });
+  const saves = snap.split("\n").filter((l) => l.includes('button "Save"')).map((l) => l.match(/\[ref=([a-z0-9]+)\]/)![1]);
+  assert.deepEqual(browser.describe(saves[1]), { role: "button", name: "Save", nth: 1 });
+  assert.equal(browser.describe(refOf(snap, 'link "Open'))?.name, 'Open "quoted" doc');
+  assert.equal(browser.describe(refOf(snap, "plain div")), null, "unnamed elements are not replayable");
+
+  // The stable locator finds the same element the ref pointed at.
+  const l = browser.describe(saves[1])!;
+  await browser.page().getByRole("button", { name: l.name, exact: true }).nth(l.nth).click();
+  assert.equal(await browser.page().evaluate(() => (window as any).hit), 2);
+});
+
+test("explains why an action failed instead of only 'Timeout exceeded'", async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage();
+  await p.setContent(`<button id=b>Delete</button><button id=h style="display:none">Hidden</button><button id=d disabled>Off</button>
+    <div class="modal-backdrop" style="position:fixed;inset:0"></div>`);
+  await p.ariaSnapshot({ mode: "ai" });
+  const why = async (sel: string) => p.locator(sel).click({ timeout: 800 }).then(() => "clicked", explainActionError);
+  assert.match(await why("#b"), /covered by another element.*Close it first/);
+  assert.match(await why("#h"), /not visible/);
+  assert.match(await why("#d"), /disabled/);
+  assert.match(await why("aria-ref=e999"), /ref no longer exists.*fresh snapshot/);
+  await b.close();
+});

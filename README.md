@@ -98,6 +98,14 @@ Each run writes `runs/<run_id>/`:
 - `shots/NNN.png`: a screenshot after every step.
 - `summary.json`: spend, steps, stop reason and the agent's final summary. It is written without a model call, so it exists even when the budget runs out.
 
+## Tests
+
+```bash
+npm test     # 20 offline tests, ~40 s; uses local fake apps only, never a real target
+```
+
+They cover the browser layer (login, stable locators, explained errors), the tester tools (double submit, reload, tabs, slow-page timing, finish nudge), findings and replays (evidence, duplicates, exit codes 0/1/2, fallback), memory (evidence checks, staleness, caps) and scoring (key parsing, the outside-the-repo guard, every metric).
+
 ## Evaluation
 
 ```bash
@@ -139,6 +147,7 @@ agent/       the agent: loop, tools, browser layer, trace, pricing, config
 harness/     ERPNext setup, snapshot reset, API client (evaluation harness to come)
 baselines/   naive agent and scripted crawler (planned)
 target/      brief.md (agent input) and brief.tex (printable)
-docs/        decisions.md: design decisions with the options compared and trade-offs
+docs/        decisions.md: design decisions with the options compared and trade-offs; plan.md: remaining work
+test/        offline test suite (npm test) with fake local apps
 runs/        evaluation runs (committed); runs/dev/ for test runs (ignored)
 ```

@@ -138,6 +138,7 @@ export class BrowserSessions {
   // Single-page apps keep loading after clicks; wait briefly for the network to go quiet.
   // Returns false if the page was still busy when we stopped waiting.
   async settle(): Promise<boolean> {
+    if (!this.active) return true; // nothing open yet (e.g. finish before any login)
     return this.page()
       .waitForLoadState("networkidle", { timeout: SETTLE_TIMEOUT_MS })
       .then(() => true, () => false);
