@@ -27,6 +27,8 @@ const name = args.save ?? args.snapshot!;
 if (!/^[\w-]+$/.test(name)) throw new Error(`Invalid snapshot name: ${name}`);
 const path = `sites/baselines/${name}/database.sql.gz`;
 const started = Date.now();
+// Restoring takes ~45 s with no output, so say so up front rather than look hung.
+console.log(args.save ? `Saving current state as snapshot "${name}"...` : `Restoring snapshot "${name}" (takes about 45 s)...`);
 
 if (args.save) {
   backend(`set -e
