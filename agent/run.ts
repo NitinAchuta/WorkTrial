@@ -1,0 +1,152 @@
+import { generateText, hasToolCall, isStepCount } from "ai";
+import { anthropic } from "@ai-sdk/anthropic";
+import { readFileSync } from "node:fs";
+import { parseArgs } from "node:util";
+import { MODEL_ID } from "./config.js";
+import { BrowserSessions } from "./browser.js";
+import { costUsd, tokenBreakdown } from "./pricing.js";
+import { Trace } from "./trace.js";
+import { StepRecorder, buildTools } from "./tools.js";
+
+const { values: args } = parseArgs({
+  options: {
+    "run-id": { type: "string" },
+    budget: { type: "string", default: "1.00" },
+    minutes: { type: "string", default: "15" },
+    "max-steps": { type: "string", default: "80" },
+    task: { type: "string" },
+    headed: { type: "boolean", default: false },
+  },
+});
+
+const runId = args["run-id"] ?? `run_${new Date().toISOString().replace(/[:.]/g, "-")}`;
+const BUDGET_USD = Number(args.budget);
+const RESERVE_USD = BUDGET_USD * 0.05; // kept back so a stop never overshoots the budget
+const TIME_CAP_MS = Number(args.minutes) * 60_000;
+const MAX_STEPS = Number(args["max-steps"]);
+const TASK =
+  args.task ??
+  "Log in as the Sales User and create a Quotation for Test Customer: 3 x Test Item at a rate of 123.45. Save and submit it, confirm its status, then call finish.";
+
+const brief = readFileSync("target/brief.md", "utf8");
+const SYSTEM = `You are a QA tester exploring a web application black-box, through a real browser, the way a careful human tester would.
+You may only use the provided tools. You cannot see source code, databases or server logs.
+
+How to work:
+- Act one step at a time. After each action you get the result, any new console/network errors, and a snapshot of the page.
+- Refer to elements by the ref shown in the latest snapshot (e.g. e42). Refs change after the page changes, so always use the newest snapshot.
+- If an action fails, read the error and try another way before giving up.
+- Fill in "intent" honestly: say what you are checking, not just what you are clicking.
+- When the task is done, or clearly cannot be done, call finish with a short summary.
+
+<product_brief>
+${brief}
+</product_brief>`;
+
+const trace = new Trace(runId);
+const browser = new BrowserSessions();
+const rec = new StepRecorder();
+const startedAt = Date.now();
+let spent = 0;
+let maxStepCost = 0;
+let stopReason = "completed";
+let finishSummary: string | null = null;
+
+// Stop *before* a step that could push spending into the reserve.
+// The next step is estimated as the costliest step so far, plus a margin
+// (steps get pricier as the conversation grows).
+const budgetExhausted = () => {
+  const remaining = BUDGET_USD - spent;
+  if (remaining - RESERVE_USD < maxStepCost * 1.2) {
+    stopReason = "budget";
+    return true;
+  }
+  return false;
+};
+const timeUp = () => {
+  if (Date.now() - startedAt > TIME_CAP_MS) {
+    stopReason = "time_cap";
+    return true;
+  }
+  return false;
+};
+
+await browser.start({ headed: args.headed });
+try {
+  const result = await generateText({
+    model: anthropic(MODEL_ID),
+    system: SYSTEM,
+    prompt: TASK,
+    tools: buildTools(browser, rec, trace.shotsDir),
+    maxOutputTokens: 8_000,
+    stopWhen: [isStepCount(MAX_STEPS), hasToolCall("finish"), budgetExhausted, timeUp],
+    // Hard backstop in case a single step hangs past the time cap.
+    abortSignal: AbortSignal.timeout(TIME_CAP_MS + 120_000),
+    providerOptions: {
+      anthropic: {
+        cacheControl: { type: "ephemeral" }, // cache the growing conversation prefix
+        effort: "medium",
+        disableParallelToolUse: true, // one action per step keeps the trace one-to-one
+      },
+    },
+    prepareStep: ({ stepNumber }) => {
+      rec.step = stepNumber + 1;
+      rec.stepStartedAt = Date.now();
+      rec.modelDoneAt = null;
+      return {};
+    },
+    onStepFinish: async (step) => {
+      const modelId = step.response.modelId ?? MODEL_ID;
+      const cost = costUsd(MODEL_ID, step.usage);
+      spent += cost;
+      maxStepCost = Math.max(maxStepCost, cost);
+      const t = tokenBreakdown(step.usage);
+      const done = rec.take();
+      if (done?.action.type === "finish") finishSummary = done.action.value;
+
+      trace.write({
+        run_id: runId,
+        step: rec.step,
+        ts: new Date().toISOString(),
+        phase: done?.phase ?? "explore",
+        intent: done?.intent ?? step.text.slice(0, 300),
+        action: done?.action ?? { type: "none", target: null, value: null },
+        observation: done?.observation ?? (await browser.observe(trace.shotsDir, rec.step)),
+        model_call: {
+          model: modelId,
+          input_tokens: t.uncached + t.cacheRead + t.cacheWrite,
+          cached_input_tokens: t.cacheRead,
+          cache_write_tokens: t.cacheWrite,
+          output_tokens: t.output,
+          cost_usd: Number(cost.toFixed(6)),
+          latency_ms: (rec.modelDoneAt ?? Date.now()) - rec.stepStartedAt,
+        },
+        budget_remaining_usd: Number((BUDGET_USD - spent).toFixed(4)),
+        outcome: done?.action.type === "finish" ? "finished" : (done?.outcome ?? "no_action"),
+        finding_ids: [],
+      });
+      console.log(
+        `[${rec.step}] ${done?.action.type ?? "none"} ${done?.action.target ?? ""} | $${cost.toFixed(4)} (total $${spent.toFixed(4)}) | ${done?.intent ?? ""}`,
+      );
+    },
+  });
+  if (stopReason === "completed" && !finishSummary && result.steps.length >= MAX_STEPS) stopReason = "max_steps";
+} catch (e) {
+  stopReason = `error: ${(e as Error).message.split("\n")[0]}`;
+  console.error(e);
+} finally {
+  // The summary is written without a model call, so a report exists even when the budget is gone.
+  trace.writeJson("summary.json", {
+    run_id: runId,
+    model: MODEL_ID,
+    task: TASK,
+    budget_usd: BUDGET_USD,
+    spent_usd: Number(spent.toFixed(4)),
+    steps: rec.step,
+    stop_reason: stopReason,
+    elapsed_s: Math.round((Date.now() - startedAt) / 1000),
+    finish_summary: finishSummary,
+  });
+  await browser.close();
+  console.log(`\nRun ${runId}: ${stopReason}, ${rec.step} steps, $${spent.toFixed(4)} of $${BUDGET_USD}. Output in ${trace.dir}`);
+}

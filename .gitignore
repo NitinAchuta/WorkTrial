@@ -1,0 +1,4 @@
+node_modules/
+.env
+frappe_docker/
+runs/dev/
