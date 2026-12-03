@@ -15,7 +15,11 @@ const { values: args } = parseArgs({
 const FRAPPE_DOCKER_DIR = resolve(process.env.FRAPPE_DOCKER_DIR ?? "../../ERPNext/frappe_docker");
 const SITE = "frontend";
 
+// In the agent's container there is no frappe_docker folder, so it names the backend container directly.
+const BACKEND_CONTAINER = process.env.RESET_BACKEND_CONTAINER;
+
 function backend(script: string) {
+  if (BACKEND_CONTAINER) return execFileSync("docker", ["exec", BACKEND_CONTAINER, "bash", "-c", script], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   return execFileSync("docker", ["compose", "-f", "pwd.yml", "exec", "-T", "backend", "bash", "-c", script], {
     cwd: FRAPPE_DOCKER_DIR,
     encoding: "utf8",
