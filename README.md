@@ -17,7 +17,7 @@ The agent may use the browser, the page's console and network traffic, and the b
 | Scripted crawler baseline (`baselines/crawler.ts`) | Done |
 | Second app: OpenProject (`--target openproject`, `target/openproject-brief.md`) | Agent, crawler and runner support done; seeded bugs and runs pending |
 | Run viewer, QA summary, charts (`npm run report`, `npm run charts`) | Done |
-| Docker one-command run | Planned |
+| Docker one-command run (`docker compose run --rm agent`) | Done |
 
 ## Architecture
 
@@ -106,6 +106,17 @@ npm run agent -- --run-id dev/op_run --target openproject   # the second app
 | `--config` | `agent` | `agent`, or `naive` (the spec's one-prompt baseline) |
 | `--memory` | `cold` | `cold` = no memory; `warm` = read `memory/` and update it after the run ([D5](docs/decisions.md#d5-memory-across-runs-2026-12-03)) |
 | `--snapshot` | `unknown` | Which database snapshot the app was reset to (recorded for scoring) |
+
+### In a container (one command)
+
+With ERPNext running on the host and `.env` filled in:
+
+```bash
+docker compose run --rm agent                                               # the full evaluation plan, unattended
+docker compose run --rm agent agent/run.ts --run-id dev/docker_run          # or a single run
+```
+
+The image (`Dockerfile`) is Playwright's official image plus this repo and the Docker CLI. The container reaches the app at `host.docker.internal:8080`, resets ERPNext between runs through the host's Docker socket (`docker exec frappe_docker-backend-1 ...`), and writes `runs/`, `memory/` and `eval/` back to the host through mounted folders. Secrets come from `.env` at run time and are never baked into the image.
 
 ## Output
 

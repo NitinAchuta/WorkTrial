@@ -1,0 +1,9 @@
+# Kept out of the agent's image: secrets (passed at run time), dependencies (installed in the image), and outputs (mounted).
+.env
+node_modules
+.git
+runs
+memory
+memory-*
+eval/*.state.json
+target/*.pdf
