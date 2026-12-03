@@ -1,0 +1,38 @@
+[
+  {
+    "id": "F-001",
+    "title": "JS pageerror on Sales Order list: Cannot read properties of undefined (reading 'get_value')",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as sales",
+      "Navigate to /desk/sales-order",
+      "Check console"
+    ],
+    "expected": "No uncaught JS errors on list load",
+    "actual": "Uncaught pageerror: Cannot read properties of undefined (reading 'get_value'); the page also logs a socket.io \"Invalid origin\" error on every page.",
+    "confidence": 0.5,
+    "evidence": {
+      "trace_steps": [
+        2,
+        5
+      ],
+      "screenshots": [
+        "shots/002.png",
+        "shots/005.png"
+      ],
+      "console_errors": [
+        "Error connecting to socket.io: Invalid origin",
+        "pageerror: Cannot read properties of undefined (reading 'get_value')"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order/new-sales-order-ogrpkzvbqd",
+    "reported_at_step": 5,
+    "replay_script": "npm run replay -- runs/eval/naive_3/replays/F-001.json"
+  }
+]
