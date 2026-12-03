@@ -96,6 +96,7 @@ const NUDGE_SHARE = 0.25;
 export class FinishGate {
   nudged = false;
   accepted = false;
+  plan: string[] = []; // the test plan the agent committed to at the start (test_plan tool)
 }
 
 export type Remaining = { usd: number; minutes: number; budgetShare: number; timeShare: number };
@@ -107,6 +108,8 @@ export function buildTools(
   findings: FindingStore,
   gate: FinishGate,
   remaining: () => Remaining,
+  // Key journey ids read from the brief by the harness (e.g. J1, J2, J3); empty when there is no brief.
+  journeys: string[] = [],
 ) {
   async function act(
     input: { phase: string; intent: string },
@@ -270,6 +273,15 @@ export function buildTools(
       execute: async (i) =>
         act(i, { type: "switch_tab", target: String(i.tab), value: null }, async () => browser.switchTab(i.tab), true, { type: "switch_tab", tab: i.tab }),
     }),
+    test_plan: tool({
+      description:
+        "Record your test plan before you start: a short list of what you will test (e.g. each journey as which roles, and what you will probe around it). You are held to it when you finish. Call again to revise it.",
+      inputSchema: z.object({ ...base, items: z.array(z.string()).min(1) }),
+      execute: async (i) => {
+        gate.plan = i.items;
+        return act(i, { type: "test_plan", target: null, value: i.items.join(" | ") }, async () => `Plan recorded (${i.items.length} items). Work through it; finish will ask for the status of every key journey.`, false);
+      },
+    }),
     report_finding: tool({
       description:
         "Record a defect you observed and can reproduce: a deviation from the brief, a broken or confusing behaviour, an error, an accessibility, layout, performance or security problem. One call per distinct defect. Evidence (screenshots, console and network errors, trace step ids) is attached automatically from the steps you cite.",
@@ -372,21 +384,35 @@ export function buildTools(
     }),
     finish: tool({
       description:
-        "Call when the task is complete (or cannot be completed). Summarise what you did and what you observed, and list honestly which key journeys you worked through and which you have not attempted.",
+        "Call when the task is complete (or cannot be completed). Summarise what you did and what you observed, and give the status of every key journey in the brief.",
       inputSchema: z.object({
         ...base,
         summary: z.string(),
-        journeys_completed: z.array(z.string()).default([]).describe("Key journeys from the brief you worked through (e.g. J1). Empty if there are none."),
-        journeys_not_attempted: z
-          .array(z.string())
+        journeys: z
+          .array(
+            z.object({
+              id: z.string().describe("Journey id from the brief, e.g. J1."),
+              status: z.enum(["completed", "blocked"]),
+              note: z.string().default("").describe("For blocked: what stopped you."),
+            }),
+          )
           .default([])
-          .describe("Key journeys from the brief you have not attempted yet. Finishing is refused while any remain and there is still time."),
+          .describe(
+            "Status of each key journey in the brief: completed, or blocked with the reason. A journey left out counts as not attempted; finishing is refused while any are not attempted and there is still time.",
+          ),
       }),
       execute: async (i) => {
         const left = remaining();
         const plenty = left.budgetShare > NUDGE_SHARE && left.timeShare > NUDGE_SHARE;
-        const completed = i.journeys_completed ?? [];
-        const notAttempted = i.journeys_not_attempted ?? [];
+        // The journey list comes from the brief, not from the agent: anything it doesn't account
+        // for (completed, or blocked with a reason) counts as not attempted.
+        const claims = new Map((i.journeys ?? []).map((j) => [j.id.trim().toUpperCase(), j]));
+        const accounted = (id: string) => {
+          const c = claims.get(id);
+          return !!c && (c.status === "completed" || !!c.note?.trim());
+        };
+        const completed = journeys.filter((id) => claims.get(id)?.status === "completed");
+        const notAttempted = journeys.filter((id) => !accounted(id));
         // Coverage rule (decision D7): while journeys remain unattempted and there is plenty of
         // time left, finish is refused every time. Without a brief there are no journeys, so this never applies.
         const refuse = plenty && notAttempted.length > 0;
@@ -394,8 +420,9 @@ export function buildTools(
         const nudge = !refuse && plenty && !gate.nudged;
         if (nudge) gate.nudged = true;
         if (!refuse && !nudge) gate.accepted = true;
+        const planReminder = gate.plan.length ? `\nYour test plan was:\n- ${gate.plan.join("\n- ")}` : "";
         const message = refuse
-          ? `Not finished: ${notAttempted.join(", ")} not attempted yet. Continue with ${notAttempted[0]}.`
+          ? `Not finished: ${notAttempted.join(", ")} not attempted yet (each journey needs status completed, or blocked with the reason). Continue with ${notAttempted[0]}.${planReminder}`
           : nudge
             ? "Not finished yet. Continue testing what you have not covered, or call finish again to confirm you are done."
             : "Run finished.";

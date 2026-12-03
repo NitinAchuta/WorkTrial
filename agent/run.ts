@@ -1,4 +1,4 @@
-import { generateText, isStepCount } from "ai";
+import { generateText, type ModelMessage } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -67,6 +67,9 @@ const TASK =
       "Find as many real defects in this application as you can. Use the key journeys in the product brief as your guide to what matters: work through each one as the roles shown, and look for defects along the way and around them (wrong inputs, permissions, edge cases, what real users do). Call finish only when you have worked through every journey and have nothing left worth trying, with a summary of what you tested and what you would test next.");
 
 const brief = readFileSync("target/brief.md", "utf8");
+// Key journey ids (e.g. J1, J2, J3) read from the brief; finish asks for the status of each (D7).
+// The naive baseline gets no brief, so it has no journeys to account for.
+const JOURNEYS = CONFIG === "agent" ? [...new Set([...brief.matchAll(/\*\*(J\d+)\./g)].map((m) => m[1]))] : [];
 // Mechanics of the tools (refs, snapshots, cleared history) live in the tool descriptions,
 // so the naive baseline gets them too. This prompt holds only our agent's testing approach.
 const AGENT_SYSTEM = `You are a QA tester exploring a web application black-box, through a real browser, the way a careful human tester would.
@@ -75,6 +78,7 @@ You may only use the provided tools. You cannot see source code, databases or se
 Your goal is to find every real defect you can. The key journeys in the brief are your guide to what matters, not a checklist to tick off: work through each of them as the roles shown, and probe around them.
 
 How to work:
+- Start by recording a short test plan with test_plan (each journey as which roles, and what you will probe around it), then work through it.
 - Act one step at a time and read each result before deciding the next action.
 - If an action fails, read the error and try another way before giving up.
 - Fill in "intent" honestly: say what you are checking, not just what you are clicking.
@@ -140,85 +144,123 @@ const timeUp = () => {
   return false;
 };
 
+// Stop-hook pattern: a reply without a tool call ends a generateText loop, so the harness sends the
+// agent back to work (same rule for every configuration) until finish is accepted or a cap is hit.
+const MAX_CONTINUATIONS = 3;
+const CONTINUE_MESSAGE =
+  "You replied without using a tool, but the run is not over. Continue testing with the tools, or call finish if you are done.";
+const messages: ModelMessage[] = [{ role: "user", content: TASK }];
+const tools = buildTools(browser, rec, trace.shotsDir, findings, gate, remaining, JOURNEYS);
+let stepCount = 0; // across all generateText calls of this run
+let continuations = 0;
+
 await browser.start({ headed: args.headed });
 try {
-  const result = await generateText({
-    model: anthropic(MODEL_ID),
-    system: SYSTEM,
-    prompt: TASK,
-    tools: buildTools(browser, rec, trace.shotsDir, findings, gate, remaining),
-    maxOutputTokens: 8_000,
-    // Stop when finish is *accepted* (a nudged finish lets the run continue).
-    stopWhen: [isStepCount(MAX_STEPS), () => gate.accepted, budgetExhausted, timeUp],
-    // Hard backstop in case a single step hangs past the time cap.
-    abortSignal: AbortSignal.timeout(TIME_CAP_MS + 120_000),
-    providerOptions: {
-      anthropic: {
-        cacheControl: { type: "ephemeral" }, // cache the growing conversation prefix
-        effort: "medium",
-        disableParallelToolUse: true, // one action per step keeps the trace one-to-one
-        // Server-side context editing: once the prompt passes 70k tokens, clear old tool
-        // results (stale page snapshots), keeping the 3 most recent. Each clearing breaks
-        // the prompt cache, so it clears rarely and in big chunks: a 30k trigger cleared
-        // every ~3 steps and cost more than no clearing. clearAtLeast must stay below what
-        // is clearable at the trigger (~70k minus ~22k kept), or the clearing is skipped.
-        // Tool inputs (the agent's actions and intents) are kept.
-        contextManagement: {
-          edits: [
-            {
-              type: "clear_tool_uses_20250919",
-              trigger: { type: "input_tokens", value: 70_000 },
-              keep: { type: "tool_uses", value: 3 },
-              clearAtLeast: { type: "input_tokens", value: 40_000 },
-            },
-          ],
+  for (;;) {
+    const result = await generateText({
+      model: anthropic(MODEL_ID),
+      system: SYSTEM,
+      messages,
+      tools,
+      maxOutputTokens: 8_000,
+      // Stop when finish is *accepted* (a nudged or refused finish lets the run continue).
+      stopWhen: [() => stepCount >= MAX_STEPS, () => gate.accepted, budgetExhausted, timeUp],
+      // Hard backstop in case a single step hangs past the time cap.
+      abortSignal: AbortSignal.timeout(TIME_CAP_MS + 120_000),
+      providerOptions: {
+        anthropic: {
+          cacheControl: { type: "ephemeral" }, // cache the growing conversation prefix
+          effort: "medium",
+          disableParallelToolUse: true, // one action per step keeps the trace one-to-one
+          // Server-side context editing: once the prompt passes 70k tokens, clear old tool
+          // results (stale page snapshots), keeping the 3 most recent. Each clearing breaks
+          // the prompt cache, so it clears rarely and in big chunks: a 30k trigger cleared
+          // every ~3 steps and cost more than no clearing. clearAtLeast must stay below what
+          // is clearable at the trigger (~70k minus ~22k kept), or the clearing is skipped.
+          // Tool inputs (the agent's actions and intents) are kept.
+          contextManagement: {
+            edits: [
+              {
+                type: "clear_tool_uses_20250919",
+                trigger: { type: "input_tokens", value: 70_000 },
+                keep: { type: "tool_uses", value: 3 },
+                clearAtLeast: { type: "input_tokens", value: 40_000 },
+              },
+            ],
+          },
         },
       },
-    },
-    prepareStep: ({ stepNumber }) => {
-      rec.step = stepNumber + 1;
-      rec.stepStartedAt = Date.now();
-      rec.modelDoneAt = null;
-      return {};
-    },
-    onStepFinish: async (step) => {
-      const modelId = step.response.modelId ?? MODEL_ID;
-      const cost = costUsd(MODEL_ID, step.usage);
-      spent += cost;
-      maxStepCost = Math.max(maxStepCost, cost);
-      const t = tokenBreakdown(step.usage);
-      const done = rec.take();
-      if (done?.outcome === "finished") finishSummary = done.action.value;
+      prepareStep: () => {
+        rec.step = ++stepCount;
+        rec.stepStartedAt = Date.now();
+        rec.modelDoneAt = null;
+        return {};
+      },
+      onStepFinish: async (step) => {
+        const modelId = step.response.modelId ?? MODEL_ID;
+        const cost = costUsd(MODEL_ID, step.usage);
+        spent += cost;
+        maxStepCost = Math.max(maxStepCost, cost);
+        const t = tokenBreakdown(step.usage);
+        const done = rec.take();
+        if (done?.outcome === "finished") finishSummary = done.action.value;
 
-      trace.write({
-        run_id: runId,
-        step: rec.step,
-        ts: new Date().toISOString(),
-        phase: done?.phase ?? "explore",
-        intent: done?.intent ?? step.text.slice(0, 300),
-        action: done?.action ?? { type: "none", target: null, value: null },
-        observation: done
-          ? { ...done.observation, result: done.result }
-          : { ...(await browser.observe(trace.shotsDir, rec.step)), result: null },
-        model_call: {
-          model: modelId,
-          input_tokens: t.uncached + t.cacheRead + t.cacheWrite,
-          cached_input_tokens: t.cacheRead,
-          cache_write_tokens: t.cacheWrite,
-          output_tokens: t.output,
-          cost_usd: Number(cost.toFixed(6)),
-          latency_ms: (rec.modelDoneAt ?? Date.now()) - rec.stepStartedAt,
-        },
-        budget_remaining_usd: Number((BUDGET_USD - spent).toFixed(4)),
-        outcome: done?.outcome ?? "no_action",
-        finding_ids: done?.finding_ids ?? [],
-      });
-      console.log(
-        `[${rec.step}] ${done?.action.type ?? "none"} ${done?.action.target ?? ""} | $${cost.toFixed(4)} (total $${spent.toFixed(4)}) | ${done?.intent ?? ""}`,
-      );
-    },
-  });
-  if (stopReason === "completed" && !finishSummary && result.steps.length >= MAX_STEPS) stopReason = "max_steps";
+        trace.write({
+          run_id: runId,
+          step: rec.step,
+          ts: new Date().toISOString(),
+          phase: done?.phase ?? "explore",
+          intent: done?.intent ?? step.text.slice(0, 300),
+          action: done?.action ?? { type: "none", target: null, value: null },
+          observation: done
+            ? { ...done.observation, result: done.result }
+            : { ...(await browser.observe(trace.shotsDir, rec.step)), result: null },
+          model_call: {
+            model: modelId,
+            input_tokens: t.uncached + t.cacheRead + t.cacheWrite,
+            cached_input_tokens: t.cacheRead,
+            cache_write_tokens: t.cacheWrite,
+            output_tokens: t.output,
+            cost_usd: Number(cost.toFixed(6)),
+            latency_ms: (rec.modelDoneAt ?? Date.now()) - rec.stepStartedAt,
+          },
+          budget_remaining_usd: Number((BUDGET_USD - spent).toFixed(4)),
+          outcome: done?.outcome ?? "no_action",
+          finding_ids: done?.finding_ids ?? [],
+        });
+        console.log(
+          `[${rec.step}] ${done?.action.type ?? "none"} ${done?.action.target ?? ""} | $${cost.toFixed(4)} (total $${spent.toFixed(4)}) | ${done?.intent ?? ""}`,
+        );
+      },
+    });
+    messages.push(...result.response.messages);
+    if (gate.accepted || stopReason !== "completed") break; // finished, or budget / time cap hit
+    if (stepCount >= MAX_STEPS) {
+      stopReason = "max_steps";
+      break;
+    }
+    // The model stopped calling tools without an accepted finish.
+    if (continuations >= MAX_CONTINUATIONS) {
+      stopReason = "no_tool_call";
+      break;
+    }
+    continuations++;
+    messages.push({ role: "user", content: CONTINUE_MESSAGE });
+    trace.write({
+      run_id: runId,
+      step: stepCount,
+      ts: new Date().toISOString(),
+      phase: "explore",
+      intent: `Harness: agent replied without a tool call; continuation ${continuations} of ${MAX_CONTINUATIONS}`,
+      action: { type: "harness_continue", target: null, value: CONTINUE_MESSAGE },
+      observation: { url: null, status: null, screenshot: null, console_errors: [], failed_requests: [], slow_requests: [], duration_ms: null, settled: null, result: null },
+      model_call: { model: "none", input_tokens: 0, cached_input_tokens: 0, cache_write_tokens: 0, output_tokens: 0, cost_usd: 0, latency_ms: 0 },
+      budget_remaining_usd: Number((BUDGET_USD - spent).toFixed(4)),
+      outcome: "continued",
+      finding_ids: [],
+    });
+    console.log(`[harness] agent replied without a tool call; sending it back to work (${continuations}/${MAX_CONTINUATIONS})`);
+  }
 } catch (e) {
   stopReason = `error: ${(e as Error).message.split("\n")[0]}`;
   console.error(e);

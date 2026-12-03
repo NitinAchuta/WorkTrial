@@ -74,20 +74,26 @@ test("finish is nudged once when most of the budget is left, then accepted", asy
 });
 
 test("finish is refused every time while journeys remain unattempted and time is left", async () => {
-  const cov = await toolDriver("finish-coverage");
+  const J = ["J1", "J2", "J3"];
+  const cov = await toolDriver("finish-coverage", undefined, J);
+  await cov.call("test_plan", { items: ["J1 as sales, stock, accounts", "J2 as sales"] });
+  // An empty journey list (the escape seen in a real run) counts as nothing attempted.
+  assert.match(await cov.call("finish", { summary: "done" }), /Not finished: J1, J2, J3 not attempted yet/);
   for (let n = 0; n < 3; n++) {
-    const out = await cov.call("finish", { summary: "done", journeys_completed: ["J1"], journeys_not_attempted: ["J2", "J3"] });
-    assert.match(out, /Not finished: J2, J3 not attempted yet\. Continue with J2\./);
+    const out = await cov.call("finish", { summary: "done", journeys: [{ id: "J1", status: "completed" }, { id: "J2", status: "blocked" }] });
+    assert.match(out, /Not finished: J2, J3 not attempted yet .*Continue with J2\./, "blocked without a reason does not count");
+    assert.match(out, /Your test plan was:\n- J1 as sales, stock, accounts/);
     assert.equal(cov.rec.current!.outcome, "finish_refused");
     assert.equal(cov.gate.accepted, false);
   }
-  // Once every journey has been attempted, the usual single nudge applies, then finish is accepted.
-  assert.match(await cov.call("finish", { summary: "done", journeys_completed: ["J1", "J2", "J3"] }), /Not finished yet\./);
-  assert.match(await cov.call("finish", { summary: "done", journeys_completed: ["J1", "J2", "J3"] }), /Run finished/);
+  // Every journey accounted for: the usual single nudge applies, then finish is accepted.
+  const all = [{ id: "J1", status: "completed" }, { id: "J2", status: "blocked", note: "Cancel button missing" }, { id: "J3", status: "completed" }];
+  assert.match(await cov.call("finish", { summary: "done", journeys: all }), /Not finished yet\./);
+  assert.match(await cov.call("finish", { summary: "done", journeys: all }), /Run finished/);
   await cov.close();
 
-  const low = await toolDriver("finish-coverage-low", { usd: 0.3, minutes: 3, budgetShare: 0.1, timeShare: 0.12 });
-  assert.match(await low.call("finish", { summary: "out of budget", journeys_not_attempted: ["J3"] }), /Run finished/, "low budget always allows finishing");
+  const low = await toolDriver("finish-coverage-low", { usd: 0.3, minutes: 3, budgetShare: 0.1, timeShare: 0.12 }, J);
+  assert.match(await low.call("finish", { summary: "out of budget" }), /Run finished/, "low budget always allows finishing");
   await low.close();
 });
 
