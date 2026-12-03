@@ -7,14 +7,18 @@ import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import { BrowserSessions, type StableLocator } from "./browser.js";
 import type { Role } from "./config.js";
+import { clickTimes } from "./tools.js";
 
 export type ReplayAction =
   | { type: "navigate"; path: string }
-  | { type: "click"; locator: StableLocator }
+  | { type: "click"; locator: StableLocator; times?: number }
   | { type: "type"; locator: StableLocator; text: string; press_enter: boolean }
   | { type: "select"; locator: StableLocator; option: string }
   | { type: "press_key"; key: string }
-  | { type: "go_back" };
+  | { type: "go_back" }
+  | { type: "reload" }
+  | { type: "new_tab"; path: string | null }
+  | { type: "switch_tab"; tab: number };
 
 // The *expected* (correct) behaviour. The defect is present when it does not hold.
 export type ReplayCheck =
@@ -98,7 +102,16 @@ async function perform(browser: BrowserSessions, a: ReplayAction) {
       await page.goto(new URL(a.path, page.url()).toString());
       return;
     case "click":
-      await find(a.locator).click({ timeout: 10_000 });
+      await clickTimes(find(a.locator), a.times ?? 1);
+      return;
+    case "reload":
+      await browser.reload();
+      return;
+    case "new_tab":
+      await browser.newTab(a.path ?? undefined);
+      return;
+    case "switch_tab":
+      browser.switchTab(a.tab);
       return;
     case "type":
       await find(a.locator).fill(a.text, { timeout: 10_000 });

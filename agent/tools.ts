@@ -1,6 +1,7 @@
 import { tool } from "ai";
 import { z } from "zod";
 import { ACCOUNTS, BASE_URL, type Role } from "./config.js";
+import type { Locator } from "playwright";
 import type { BrowserSessions, Observation, StableLocator } from "./browser.js";
 import { CATEGORIES, SEVERITIES, type FindingStore } from "./findings.js";
 import type { ReplayAction, ReplaySpec } from "./replay.js";
@@ -69,6 +70,24 @@ export function explainActionError(e: unknown): string {
   return `ERROR: ${first}`;
 }
 
+// An action that takes longer than this to finish loading is called out to the model as slow.
+const SLOW_ACTION_MS = 3_000;
+
+// Clicks n times in immediate succession (milliseconds apart, no model call in between).
+// Later clicks may legitimately miss (the button became disabled or the page moved on); that's reported, not an error.
+export async function clickTimes(target: Locator, times: number): Promise<string | void> {
+  await target.click({ timeout: 8_000 });
+  const missed: string[] = [];
+  for (let n = 2; n <= times; n++)
+    await target
+      .click({ timeout: 1_000, force: true, noWaitAfter: true })
+      .catch((e) => missed.push(`click ${n}: ${String(e?.message ?? e).split("\n")[0]}`));
+  if (times > 1)
+    return missed.length
+      ? `Clicked ${times} times; ${missed.join("; ")} (the element was gone or not clickable).`
+      : `Clicked ${times} times in quick succession.`;
+}
+
 // Share of budget and time that must remain for a finish call to be nudged.
 const NUDGE_SHARE = 0.25;
 
@@ -100,20 +119,27 @@ export function buildTools(
     rec.modelDoneAt ??= Date.now();
     let result: string;
     let outcome = "ok";
+    const started = Date.now();
+    let settled = true;
     try {
       result = (await run()) ?? "done";
-      await browser.settle();
+      settled = await browser.settle();
     } catch (e) {
       result = explainActionError(e);
       outcome = "action_error";
     }
+    const duration_ms = Date.now() - started;
     if (replay !== undefined)
       rec.actions.push({ step: rec.step, role: browser.activeRole, ok: outcome === "ok", login: replay === "login", action: replay === "login" ? null : replay });
-    const observation = await browser.observe(shotsDir, rec.step);
+    const observation = await browser.observe(shotsDir, rec.step, { duration_ms, settled });
+    if (!settled) result += ` (The page was still loading ${(duration_ms / 1000).toFixed(1)} s after the action.)`;
+    else if (duration_ms > SLOW_ACTION_MS) result += ` (Took ${(duration_ms / 1000).toFixed(1)} s to finish loading.)`;
 
     const signals = [
       observation.console_errors.length ? `Console errors:\n- ${observation.console_errors.join("\n- ")}` : "",
       observation.failed_requests.length ? `Failed requests:\n- ${observation.failed_requests.join("\n- ")}` : "",
+      observation.slow_requests.length ? `Slow requests:\n- ${observation.slow_requests.join("\n- ")}` : "",
+      browser.tabList(),
     ].filter(Boolean);
     // The trace keeps exactly what the model was told, minus the (large) page snapshot.
     rec.current = { phase: input.phase, intent: input.intent, action, observation, outcome, result, finding_ids: [] };
@@ -153,15 +179,19 @@ export function buildTools(
     }),
     click: tool({
       description: "Click the element with this ref from the latest snapshot, e.g. e42. Refs change whenever the page changes, so use a ref from the newest snapshot.",
-      inputSchema: z.object({ ...base, ref: z.string() }),
+      inputSchema: z.object({
+        ...base,
+        ref: z.string(),
+        times: z.number().int().min(1).max(3).default(1).describe("2 or 3 clicks in immediate succession, like an impatient user double-submitting."),
+      }),
       execute: async (i) => {
         const locator = browser.describe(i.ref);
         return act(
           i,
-          { type: "click", target: i.ref, value: null, locator },
-          () => browser.locator(i.ref).click({ timeout: 8_000 }),
+          { type: "click", target: i.ref, value: i.times > 1 ? `x${i.times}` : null, locator },
+          () => clickTimes(browser.locator(i.ref), i.times),
           true,
-          locator && { type: "click", locator },
+          locator && { type: "click", locator, times: i.times },
         );
       },
     }),
@@ -217,6 +247,24 @@ export function buildTools(
         "Re-read the current page, e.g. after something finished loading. Every action already returns its result, any new console/network errors and the updated page snapshot. Snapshots older than your last few actions are cleared from the conversation to save cost, so mention anything you will need later in your intent.",
       inputSchema: z.object(base),
       execute: async (i) => act(i, { type: "snapshot", target: null, value: null }, async () => "Current page:"),
+    }),
+    reload: tool({
+      description: "Reload the current page, like pressing the browser's refresh button (e.g. in the middle of a form or workflow).",
+      inputSchema: z.object(base),
+      execute: async (i) => act(i, { type: "reload", target: null, value: null }, () => browser.reload(), true, { type: "reload" }),
+    }),
+    new_tab: tool({
+      description:
+        "Open another browser tab in the current account's session (same login), at a path or, if omitted, at the current page. Use it to work on the same record in two tabs.",
+      inputSchema: z.object({ ...base, path: z.string().optional() }),
+      execute: async (i) =>
+        act(i, { type: "new_tab", target: i.path ?? null, value: null }, () => browser.newTab(i.path), true, { type: "new_tab", path: i.path ?? null }),
+    }),
+    switch_tab: tool({
+      description: "Switch to another open tab of the current account by its number (1 = first tab).",
+      inputSchema: z.object({ ...base, tab: z.number().int().min(1) }),
+      execute: async (i) =>
+        act(i, { type: "switch_tab", target: String(i.tab), value: null }, async () => browser.switchTab(i.tab), true, { type: "switch_tab", tab: i.tab }),
     }),
     report_finding: tool({
       description:

@@ -10,9 +10,16 @@ export type Observation = {
   screenshot: string | null;
   console_errors: string[];
   failed_requests: string[];
+  slow_requests: string[]; // requests that took longer than SLOW_REQUEST_MS
+  duration_ms: number | null; // action until the page went quiet (or gave up waiting)
+  settled: boolean | null; // false = still loading when we stopped waiting
 };
 
-type Session = { context: BrowserContext; page: Page };
+// Every tab of a role shares the same login (one browser context per role).
+type Session = { context: BrowserContext; pages: Page[]; tab: number };
+
+export const SLOW_REQUEST_MS = 2_000;
+const SETTLE_TIMEOUT_MS = 5_000;
 
 export type StableLocator = { role: string; name: string; nth: number };
 const SNAPSHOT_LINE = /^\s*- (\w+)(?: "((?:[^"\\]|\\.)*)")?/;
@@ -27,6 +34,8 @@ export class BrowserSessions {
   private active: Role | null = null;
   private consoleErrors: string[] = [];
   private failedRequests: string[] = [];
+  private slowRequests: string[] = [];
+  private requestStarts = new WeakMap<object, number>();
   private lastDocStatus: number | null = null;
   private lastSnapshot = "";
 
@@ -45,7 +54,8 @@ export class BrowserSessions {
 
   page(): Page {
     if (!this.active) throw new Error("No active session. Call login first.");
-    return this.sessions.get(this.active)!.page;
+    const s = this.sessions.get(this.active)!;
+    return s.pages[s.tab];
   }
 
   // Fresh context per login, so every role starts from a clean session.
@@ -54,7 +64,7 @@ export class BrowserSessions {
     const context = await this.browser.newContext({ viewport: { width: 1366, height: 860 } });
     const page = await context.newPage();
     this.watch(page);
-    this.sessions.set(role, { context, page });
+    this.sessions.set(role, { context, pages: [page], tab: 0 });
     this.active = role;
 
     const { user, password } = ACCOUNTS[role];
@@ -72,7 +82,48 @@ export class BrowserSessions {
     this.active = role;
   }
 
+  // Opens another tab in the current role's session (same login), at path or at the current page.
+  async newTab(path?: string): Promise<string> {
+    const s = this.sessions.get(this.requireRole())!;
+    const url = new URL(path ?? this.page().url(), BASE_URL);
+    if (url.origin !== new URL(BASE_URL).origin) throw new Error("Tabs may only open pages of the app under test.");
+    const page = await s.context.newPage();
+    this.watch(page);
+    s.pages.push(page);
+    s.tab = s.pages.length - 1;
+    await page.goto(url.toString());
+    return `Opened tab ${s.tab + 1} at ${url.pathname}. ${this.tabList()}`;
+  }
+
+  switchTab(tab: number): string {
+    const s = this.sessions.get(this.requireRole())!;
+    if (tab < 1 || tab > s.pages.length) throw new Error(`No tab ${tab}; this session has ${s.pages.length} tab(s).`);
+    s.tab = tab - 1;
+    return `Switched to tab ${tab}. ${this.tabList()}`;
+  }
+
+  async reload(): Promise<string> {
+    const res = await this.page().reload();
+    return `Reloaded ${new URL(this.page().url()).pathname} (HTTP ${res?.status() ?? "n/a"})`;
+  }
+
+  tabList(): string {
+    const s = this.active && this.sessions.get(this.active);
+    if (!s || s.pages.length < 2) return "";
+    return "Tabs: " + s.pages.map((p, i) => `${i + 1}${i === s.tab ? " (current)" : ""} ${new URL(p.url()).pathname}`).join(", ");
+  }
+
+  private requireRole(): Role {
+    if (!this.active) throw new Error("No active session. Call login first.");
+    return this.active;
+  }
+
   private watch(page: Page) {
+    page.on("request", (r) => this.requestStarts.set(r, Date.now()));
+    page.on("requestfinished", (r) => {
+      const ms = Date.now() - (this.requestStarts.get(r) ?? Date.now());
+      if (ms > SLOW_REQUEST_MS) this.slowRequests.push(`${r.method()} ${r.url()} took ${ms} ms`);
+    });
     page.on("console", (m) => {
       if (m.type() === "error") this.consoleErrors.push(m.text().slice(0, 300));
     });
@@ -85,8 +136,11 @@ export class BrowserSessions {
   }
 
   // Single-page apps keep loading after clicks; wait briefly for the network to go quiet.
-  async settle() {
-    await this.page().waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => {});
+  // Returns false if the page was still busy when we stopped waiting.
+  async settle(): Promise<boolean> {
+    return this.page()
+      .waitForLoadState("networkidle", { timeout: SETTLE_TIMEOUT_MS })
+      .then(() => true, () => false);
   }
 
   async snapshot(): Promise<string> {
@@ -119,10 +173,12 @@ export class BrowserSessions {
   }
 
   // Drains buffered errors so each step reports only what happened during it.
-  async observe(shotsDir: string, step: number): Promise<Observation> {
+  async observe(shotsDir: string, step: number, timing: { duration_ms: number; settled: boolean } | null = null): Promise<Observation> {
     const errors = this.consoleErrors.splice(0);
     const failed = this.failedRequests.splice(0);
-    if (!this.active) return { url: null, status: null, screenshot: null, console_errors: errors, failed_requests: failed };
+    const slow = this.slowRequests.splice(0);
+    const t = { duration_ms: timing?.duration_ms ?? null, settled: timing?.settled ?? null };
+    if (!this.active) return { url: null, status: null, screenshot: null, console_errors: errors, failed_requests: failed, slow_requests: slow, ...t };
     const page = this.page();
     const name = `${String(step).padStart(3, "0")}.png`;
     await page.screenshot({ path: join(shotsDir, name) }).catch(() => {});
@@ -132,6 +188,8 @@ export class BrowserSessions {
       screenshot: `shots/${name}`,
       console_errors: errors,
       failed_requests: failed,
+      slow_requests: slow,
+      ...t,
     };
   }
 }

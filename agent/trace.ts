@@ -17,6 +17,10 @@ export type TraceStep = {
     failed_requests: string[];
     // What the tool told the model after the action (page snapshot omitted).
     result: string | null;
+    // Timing: action until the page went quiet; false settled = still loading when we stopped waiting.
+    duration_ms?: number | null;
+    settled?: boolean | null;
+    slow_requests?: string[];
   };
   model_call: {
     model: string;
