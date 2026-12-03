@@ -12,7 +12,8 @@
     "eval": "tsx harness/eval.ts",
     "triage": "tsx harness/triage.ts",
     "validate-replays": "tsx harness/validate-replays.ts",
-    "score": "tsx harness/score.ts"
+    "score": "tsx harness/score.ts",
+    "test": "node --import tsx --import ./test/env.ts --test --test-concurrency=1 --test-timeout=60000 test/*.test.ts"
   },
   "repository": {
     "type": "git",

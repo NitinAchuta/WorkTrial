@@ -8,5 +8,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["agent", "baselines", "harness"]
+  "include": ["agent", "baselines", "harness", "test"]
 }

@@ -1,0 +1,79 @@
+// Tester tools: double submit, reload, tabs, slow-page timing, and the one-time finish nudge.
+import { after, before, test } from "node:test";
+import assert from "node:assert/strict";
+import type { Server } from "node:http";
+import { html, refOf, startFakeApp } from "./fake-app.js";
+import { toolDriver } from "./agent-harness.js";
+
+let server: Server;
+let saves = 0;
+let d: Awaited<ReturnType<typeof toolDriver>>;
+
+before(async () => {
+  server = await startFakeApp({
+    "/desk": () => html(`<a href="/order">New Order</a>`),
+    "/order": () =>
+      html(`<label>Note <input></label>
+        <button onclick="fetch('/api/save',{method:'POST'}).then(r=>r.text()).then(t=>document.getElementById('s').textContent='Saved '+t)">Save</button><p id=s></p>`),
+    "/api/save": async () => {
+      saves++;
+      await new Promise((r) => setTimeout(r, 200));
+      return String(saves);
+    },
+    "/report": () => html(`<p id=r>loading</p><script>fetch('/api/slow').then(()=>document.getElementById('r').textContent='ready')</script>`),
+    "/api/slow": async () => {
+      await new Promise((r) => setTimeout(r, 3_300));
+      return "done";
+    },
+  });
+  d = await toolDriver("tools");
+  await d.call("login", { role: "sales" });
+});
+after(async () => {
+  await d.close();
+  server.close();
+});
+
+test("click with times: 2 really submits twice", async () => {
+  let snap = await d.call("click", { ref: refOf(await d.browser.snapshot(), 'link "New Order"') });
+  snap = await d.call("click", { ref: refOf(snap, 'button "Save"'), times: 2 });
+  assert.match(snap, /Clicked 2 times/);
+  assert.equal(saves, 2);
+});
+
+test("reload discards unsaved input", async () => {
+  const snap = await d.call("type", { ref: refOf(await d.browser.snapshot(), 'textbox "Note"'), text: "unsaved text" });
+  assert.ok(snap.includes("unsaved text"));
+  const after = await d.call("reload");
+  assert.match(after, /Reloaded \/order/);
+  assert.ok(!after.includes("unsaved text"));
+});
+
+test("new_tab and switch_tab keep the same login and list the tabs", async () => {
+  assert.match(await d.call("new_tab", { path: "/desk" }), /Opened tab 2 at \/desk[\s\S]*Tabs: 1 \/order, 2 \(current\) \/desk/);
+  assert.match(await d.call("switch_tab", { tab: 1 }), /Switched to tab 1/);
+  assert.match(await d.call("switch_tab", { tab: 3 }), /No tab 3/);
+});
+
+test("slow pages and slow requests are reported and recorded", async () => {
+  const out = await d.call("navigate", { path: "/report" });
+  assert.match(out, /Took \d+\.\d s to finish loading/);
+  assert.match(out, /Slow requests:\n- GET http:\/\/localhost:8099\/api\/slow took \d+ ms/);
+  const o = d.rec.current!.observation;
+  assert.ok(o.duration_ms! > 3_000 && o.settled === true && o.slow_requests.length === 1);
+});
+
+test("finish is nudged once when most of the budget is left, then accepted", async () => {
+  assert.match(await d.call("finish", { summary: "done" }), /Not finished yet: you still have \$3\.00 and 25 minutes left/);
+  assert.equal(d.gate.accepted, false);
+  assert.equal(d.rec.current!.outcome, "finish_nudged");
+  assert.match(await d.call("finish", { summary: "done" }), /Run finished/);
+  assert.equal(d.gate.accepted, true);
+});
+
+test("finish is accepted at once when little budget is left", async () => {
+  const low = await toolDriver("finish-low", { usd: 0.3, minutes: 3, budgetShare: 0.1, timeShare: 0.12 });
+  assert.match(await low.call("finish", { summary: "done" }), /Run finished/);
+  assert.equal(low.gate.accepted, true);
+  await low.close();
+});
