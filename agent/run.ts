@@ -1,6 +1,7 @@
 import { generateText, hasToolCall, isStepCount } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { MODEL_ID } from "./config.js";
 import { BrowserSessions } from "./browser.js";
@@ -16,10 +17,20 @@ const { values: args } = parseArgs({
     "max-steps": { type: "string", default: "80" },
     task: { type: "string" },
     headed: { type: "boolean", default: false },
+    overwrite: { type: "boolean", default: false },
   },
 });
 
 const runId = args["run-id"] ?? `run_${new Date().toISOString().replace(/[:.]/g, "-")}`;
+// Never silently replace a past run: its trace may be evidence for a reported number.
+const runDir = join("runs", runId);
+if (existsSync(runDir)) {
+  if (!args.overwrite) {
+    console.error(`Run ${runId} already exists (${runDir}). Pick a new --run-id, or pass --overwrite to replace it.`);
+    process.exit(1);
+  }
+  rmSync(runDir, { recursive: true, force: true });
+}
 const BUDGET_USD = Number(args.budget);
 const RESERVE_USD = BUDGET_USD * 0.05; // kept back so a stop never overshoots the budget
 const TIME_CAP_MS = Number(args.minutes) * 60_000;
@@ -36,6 +47,7 @@ How to work:
 - Act one step at a time. After each action you get the result, any new console/network errors, and a snapshot of the page.
 - Refer to elements by the ref shown in the latest snapshot (e.g. e42). Refs change after the page changes, so always use the newest snapshot.
 - If an action fails, read the error and try another way before giving up.
+- To save cost, page snapshots older than your last few actions are cleared from this conversation. If you notice something you may need later (a useful link, a search bar, a document number), say so in your intent. You can always take a fresh snapshot.
 - Fill in "intent" honestly: say what you are checking, not just what you are clicking.
 - When the task is done, or clearly cannot be done, call finish with a short summary.
 
@@ -87,6 +99,22 @@ try {
         cacheControl: { type: "ephemeral" }, // cache the growing conversation prefix
         effort: "medium",
         disableParallelToolUse: true, // one action per step keeps the trace one-to-one
+        // Server-side context editing: once the prompt passes 70k tokens, clear old tool
+        // results (stale page snapshots), keeping the 3 most recent. Each clearing breaks
+        // the prompt cache, so it clears rarely and in big chunks: a 30k trigger cleared
+        // every ~3 steps and cost more than no clearing. clearAtLeast must stay below what
+        // is clearable at the trigger (~70k minus ~22k kept), or the clearing is skipped.
+        // Tool inputs (the agent's actions and intents) are kept.
+        contextManagement: {
+          edits: [
+            {
+              type: "clear_tool_uses_20250919",
+              trigger: { type: "input_tokens", value: 70_000 },
+              keep: { type: "tool_uses", value: 3 },
+              clearAtLeast: { type: "input_tokens", value: 40_000 },
+            },
+          ],
+        },
       },
     },
     prepareStep: ({ stepNumber }) => {
@@ -111,7 +139,9 @@ try {
         phase: done?.phase ?? "explore",
         intent: done?.intent ?? step.text.slice(0, 300),
         action: done?.action ?? { type: "none", target: null, value: null },
-        observation: done?.observation ?? (await browser.observe(trace.shotsDir, rec.step)),
+        observation: done
+          ? { ...done.observation, result: done.result }
+          : { ...(await browser.observe(trace.shotsDir, rec.step)), result: null },
         model_call: {
           model: modelId,
           input_tokens: t.uncached + t.cacheRead + t.cacheWrite,
