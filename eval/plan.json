@@ -1,14 +1,17 @@
 {
   "runs": [
-    { "id": "eval/warmup_0", "config": "agent", "snapshot": "v1", "args": ["--memory", "warm"] },
-    { "id": "eval/cold_1",   "config": "agent", "snapshot": "v1", "args": ["--memory", "cold"] },
-    { "id": "eval/naive_1",  "config": "naive", "snapshot": "v1" },
-    { "id": "eval/warm_1",   "config": "agent", "snapshot": "v1", "args": ["--memory", "warm"] },
-    { "id": "eval/cold_2",   "config": "agent", "snapshot": "v1", "args": ["--memory", "cold"] },
-    { "id": "eval/naive_2",  "config": "naive", "snapshot": "v1" },
-    { "id": "eval/warm_2",   "config": "agent", "snapshot": "v1", "args": ["--memory", "warm"] },
-    { "id": "eval/cold_3",   "config": "agent", "snapshot": "v1", "args": ["--memory", "cold"] },
-    { "id": "eval/naive_3",  "config": "naive", "snapshot": "v1" },
-    { "id": "eval/warm_3",   "config": "agent", "snapshot": "v1", "args": ["--memory", "warm"] }
+    {"id": "eval/warmup_0", "config": "agent", "snapshot": "v1", "args": ["--memory", "warm"]},
+    {"id": "eval/cold_1", "config": "agent", "snapshot": "v1", "args": ["--memory", "cold"]},
+    {"id": "eval/naive_1", "config": "naive", "snapshot": "v1"},
+    {"id": "eval/warm_1", "config": "agent", "snapshot": "v1", "args": ["--memory", "warm"]},
+    {"id": "eval/crawler_1", "config": "crawler", "snapshot": "v1"},
+    {"id": "eval/cold_2", "config": "agent", "snapshot": "v1", "args": ["--memory", "cold"]},
+    {"id": "eval/naive_2", "config": "naive", "snapshot": "v1"},
+    {"id": "eval/warm_2", "config": "agent", "snapshot": "v1", "args": ["--memory", "warm"]},
+    {"id": "eval/crawler_2", "config": "crawler", "snapshot": "v1"},
+    {"id": "eval/cold_3", "config": "agent", "snapshot": "v1", "args": ["--memory", "cold"]},
+    {"id": "eval/naive_3", "config": "naive", "snapshot": "v1"},
+    {"id": "eval/warm_3", "config": "agent", "snapshot": "v1", "args": ["--memory", "warm"]},
+    {"id": "eval/crawler_3", "config": "crawler", "snapshot": "v1"}
   ]
 }
