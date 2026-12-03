@@ -41,5 +41,20 @@ if (args.save) {
     test -f ${path} || { echo "No snapshot named ${name}" >&2; exit 1; }
     bench --site ${SITE} restore ${path} --db-root-username root --db-root-password admin >/dev/null 2>&1
     bench --site ${SITE} clear-cache >/dev/null 2>&1`);
+  await waitUntilServing();
   console.log(`Restored snapshot "${name}" in ${Math.round((Date.now() - started) / 1000)}s.`);
+}
+
+// Right after a restore the web server can drop connections for a while; a run must not start until it answers.
+async function waitUntilServing(maxMs = 180_000) {
+  const base = process.env.ERP_BASE_URL ?? "http://localhost:8080";
+  const deadline = Date.now() + maxMs;
+  let ok = 0;
+  while (Date.now() < deadline) {
+    const up = await fetch(`${base}/api/method/ping`, { signal: AbortSignal.timeout(10_000) }).then((r) => r.ok, () => false);
+    ok = up ? ok + 1 : 0;
+    if (ok >= 3) return; // three answers in a row, not one lucky one
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  throw new Error(`ERPNext did not answer within ${maxMs / 1000}s after the restore`);
 }
