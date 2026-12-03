@@ -15,7 +15,7 @@
 
 **Not yet seen working:** journey counting going *up* (no run has completed a journey milestone yet). The first full agent run will show it.
 
-**Now:** step 3 (tester tools) done; the tools are final. Naive runs (step 4) can start; next build step is memory (step 5).
+**Now:** naive runs done (3 x v1, in `runs/eval/`). Memory (step 5) built and tested; cold and warm runs can start. Next build step: crawler (step 6).
 
 ## Remaining steps (bare minimum, in order)
 
@@ -26,8 +26,8 @@ Only what the spec explicitly requires. Per-run budget **$3**, time cap **25 min
 | 1 | Prep: naive config, app-neutral tools, run metadata | ~1 | ✅ Done | Baselines and scoring depend on it |
 | 2 | Scoring harness: runner, journey check, triage, replay validation, scorer | ~5 | ✅ Done | Every reported number |
 | 3 | **Tester tools:** reload, two tabs, double submit, slow-page timing | ~1 | ✅ Done | Listed in the spec; after this the tools are final |
-| 4 | Start the **3 naive runs** in the background (`eval/plan.json`) | machine time | ▶ Ready | Naive uses no memory, so it can run while memory is built |
-| 5 | **Memory across runs**: Markdown memory (generic vs per-app), end-of-run update checked against the trace, `--memory cold / warm / transfer`, before/after diff per run | ~6 | | Improvement across runs, warm vs cold |
+| 4 | Start the **3 naive runs** in the background (`eval/plan.json`) | machine time | ✅ Done | Naive uses no memory, so it can run while memory is built |
+| 5 | **Memory across runs**: Markdown memory (generic vs per-app), end-of-run update checked against the trace, `--memory cold / warm / transfer`, before/after diff per run | ~6 | ✅ Done | Improvement across runs, warm vs cold |
 | 6 | **Scripted crawler baseline**: links, console/network, accessibility, form fuzz; same findings format | ~4 | | Required configuration |
 | 7 | **Generic login + second app (OpenProject)**; the bug chat plants ~5 bugs | ~4 | | Transfer to a second app |
 | 8 | **Run viewer page, one-page QA summary, the two charts** | ~3 | | Explicitly required |

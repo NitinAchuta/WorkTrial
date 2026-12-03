@@ -109,3 +109,33 @@ The first naive-baseline smoke run reported one finding and called `finish` afte
 
 ### Revisit if
 Agents routinely confirm `finish` right after the nudge (the nudge then changes nothing and can go), or if they start ignoring real completion to keep spending (raise the threshold or drop the nudge).
+
+## D5. Memory across runs (2026-12-03)
+
+### Problem
+The spec wants an agent that "gets measurably better across runs and carries what generalises to a new app, keeping what it retains readable, diffable and bounded", plus a snapshot of what it retained after each run, and the ability to answer "what did the agent know at the start of this run that it didn't know at the start of the last one?". Warm vs cold must be an honest comparison, and memory must not mislead the agent when v2 moves the UI.
+
+### Options considered
+| | Option | For | Against |
+|---|---|---|---|
+| A | A `remember` tool the agent calls mid-run | Captures things in the moment | Spends steps, changes the prompt mid-run (breaks caching), hard to bound |
+| B | **One reflection call at the end of each run**, edits checked in code | One cheap call; memory is fixed during a run so it caches; edits can be validated against the trace | Reflection only sees the trace digest, not raw pages |
+| C | Store raw past traces and retrieve from them | Nothing lost | Not readable or bounded; retrieval adds steps and cost |
+
+### Decision
+**B.** Memory is Markdown, one entry per line with bookkeeping at the end (`{src verified hits stale}`), in three files: `memory/generic.md` (heuristics for any web app), `memory/apps/<target>/notes.md` (this app) and `memory/apps/<target>/recheck.md` (the agent's own past findings). Caps: 40 / 50 / 20 lines and ~12k characters in the prompt; eviction removes the least-confirmed, oldest entries first.
+- **Reading:** `--memory warm` adds a `<memory>` block to the system prompt, framed as "notes from earlier runs, may be out of date: verify before relying on them, never report from memory alone". `--memory cold` (the default) reads and writes nothing; the naive baseline never uses memory.
+- **Writing:** after a warm run, one model call proposes up to 10 edits (`add / verify / contradict / edit / delete`). Code rejects edits that cite no real step of this run, adds/verifies/edits whose cited steps all failed, unknown ids, and any model attempt to add re-check entries. Re-check entries are created or confirmed by code from the run's findings (or the finding's `recheck_id`).
+- **Staleness (v2):** a contradicted entry is marked stale; contradicted in a second run, or not re-verified in the next run, it is removed.
+- **Snapshots:** each warm run writes `memory_before/`, `memory_after/` and `memory_diff.md` and a memory block in `summary.json`; the reflection call is logged as its own trace step with tokens and cost.
+
+### Trade-offs accepted
+- Recall gained by re-finding remembered defects (re-check list) is legitimate regression testing but not new discovery; findings carry `recheck_id` so the two can be reported separately.
+- Validation proves an edit is *grounded in a real step*, not that its wording is correct; a wrong but cited note can survive until contradicted.
+- The reflection model also sees harness behaviour (e.g. the finish nudge) and may write it down as a heuristic; that is visible in the diff and is the same for every warm run.
+
+### Verified
+Offline: bad edits rejected with the right reason, stale entry expired a run later, re-reported defect confirmed instead of duplicated, caps held. One real reflection on a naive trace: $0.005, 4 s, three sensible edits accepted.
+
+### Revisit if
+Warm runs get *worse* on v2 (stale notes misleading them) → shorten expiry; memory fills with near-duplicates → add a merge rule.
