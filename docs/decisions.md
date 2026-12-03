@@ -139,3 +139,19 @@ Offline: bad edits rejected with the right reason, stale entry expired a run lat
 
 ### Revisit if
 Warm runs get *worse* on v2 (stale notes misleading them) → shorten expiry; memory fills with near-duplicates → add a merge rule.
+
+## D6. Telling the agent its budget is meant to be used (2026-12-03)
+
+### Problem
+In the first cold/warm runs our agent ended every run voluntarily after 8-19 steps and $0.14-0.43 of $3, saying page snapshots were "very large" and it stopped "because of cost". It treated cost as its own problem; the snapshot tool's description even said old snapshots were cleared "to save cost". Those runs are archived in `runs/eval-superseded/agent-quit-early/`.
+
+### Decision
+- **Our agent's instructions** state its budget and time, that they are meant to be used for testing, that page size and cost are managed for it, and that it should keep going until the journeys are covered or the run is stopped.
+- **All configurations:** the "to save cost" wording is removed from the snapshot tool, and `type` waits 0.6 s after typing so autocomplete lists finish rendering before the snapshot (their refs had gone stale).
+
+### Trade-offs accepted
+- The naive baseline does not get the budget paragraph: it is part of our agent's testing approach, like the brief. The finish nudge (D4) remains the only budget-related message both configurations share.
+- The 0.6 s wait adds a little wall-clock time to every typing step for every configuration.
+
+### Revisit if
+The agent now overspends on low-value actions (e.g. re-reading the same page) instead of covering journeys: add guidance on prioritising journeys rather than removing the budget paragraph.

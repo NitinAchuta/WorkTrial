@@ -1,0 +1,23 @@
+{
+  "run_id": "eval/naive_1",
+  "config": "naive",
+  "target": "erpnext",
+  "snapshot": "v1",
+  "git_sha": "c6d395e",
+  "model": "claude-sonnet-5-5",
+  "task": "test this app and report bugs",
+  "budget_usd": 3,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 0.1031,
+  "steps": 7,
+  "stop_reason": "completed",
+  "elapsed_s": 20,
+  "finish_summary": "Testing was shallow: I only used the Sales login and reported one finding, a minor JS error on the Sales Order list. Opening /desk/sales-order threw \"Cannot read properties of undefined (reading 'get_value')\". The new Sales Order form loaded. A customer search for \"a\" first showed \"No results found\", then \"3 results found\" with only the footer options (Create a new Customer, Advanced Search) visible. I didn't try to create and save an order. I didn't test the Stock or Accounts roles or any other flows. Every page also logged a socket.io \"Invalid origin\" error, which looks like an environment configuration issue, so I didn't report it as a bug.",
+  "findings": [
+    "F-001 [minor] Sales Order list throws JS error \"Cannot read properties of undefined (reading 'get_value')\""
+  ],
+  "memory": {
+    "mode": "none"
+  }
+}
