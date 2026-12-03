@@ -46,6 +46,7 @@ if (args.save) {
 }
 
 // Right after a restore the web server can drop connections for a while; a run must not start until it answers.
+// (The harness API client also retries dropped connections, since a ping can pass before logins do.)
 async function waitUntilServing(maxMs = 180_000) {
   const base = process.env.ERP_BASE_URL ?? "http://localhost:8080";
   const deadline = Date.now() + maxMs;
