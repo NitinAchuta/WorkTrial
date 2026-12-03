@@ -1,0 +1,23 @@
+{
+  "run_id": "eval/naive_3",
+  "config": "naive",
+  "target": "erpnext",
+  "snapshot": "v1",
+  "git_sha": "6b48de5",
+  "model": "claude-sonnet-5-5",
+  "task": "test this app and report bugs",
+  "budget_usd": 3,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 0.0928,
+  "steps": 7,
+  "stop_reason": "completed",
+  "elapsed_s": 22,
+  "finish_summary": "I only did a shallow pass as the sales user, so coverage is thin. I opened the Sales Order list and a new Sales Order form, and typed into the Customer field. I did not save an order, and I did not test the stock or accounts roles.\n\nI reported one finding, F-001 (minor): loading the Sales Order list throws the script error \"Cannot read properties of undefined (reading 'get_value')\". The replay has only 2 of the steps and may not reproduce it.\n\nEvery page I opened also logged a socket.io \"Invalid origin\" console error. I think that is a configuration problem in this test environment rather than an app bug, so I did not report it separately.\n\nThe new Sales Order form rendered normally, and the Customer dropdown returned suggestions.",
+  "findings": [
+    "F-001 [minor] JS error \"Cannot read properties of undefined (reading 'get_value')\" on Sales Order list load"
+  ],
+  "memory": {
+    "mode": "none"
+  }
+}

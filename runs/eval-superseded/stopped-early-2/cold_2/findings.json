@@ -1,0 +1,40 @@
+[
+  {
+    "id": "F-001",
+    "title": "Sales User can open the New Sales Invoice form via typed URL",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Go to /desk/sales-invoice/new",
+      "The full New Sales Invoice form loads with a Save button; the customer can be filled in"
+    ],
+    "expected": "Sales User is refused access to creating a Sales Invoice, as the Stock User is for quotations and invoices.",
+    "actual": "The editable invoice form opens with Save available. I did not confirm whether a complete save would succeed.",
+    "confidence": 0.5,
+    "evidence": {
+      "trace_steps": [
+        27,
+        30,
+        31
+      ],
+      "screenshots": [
+        "shots/027.png",
+        "shots/030.png",
+        "shots/031.png"
+      ],
+      "console_errors": [
+        "Error connecting to socket.io: Invalid origin"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/sales-invoice/new-sales-invoice-ypppalmvgj",
+    "reported_at_step": 31,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_2/replays/F-001.json"
+  }
+]

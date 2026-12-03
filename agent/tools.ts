@@ -381,7 +381,7 @@ export function buildTools(
         if (nudge) gate.nudged = true;
         else gate.accepted = true;
         const message = nudge
-          ? `Not finished yet: you still have $${left.usd.toFixed(2)} and ${Math.round(left.minutes)} minutes left. Continue testing, or call finish again to confirm you are done.`
+          ? "Not finished yet. Continue testing what you have not covered, or call finish again to confirm you are done."
           : "Run finished.";
         const out = await act(i, { type: "finish", target: null, value: i.summary }, async () => message, nudge);
         if (rec.current) rec.current.outcome = nudge ? "finish_nudged" : "finished";

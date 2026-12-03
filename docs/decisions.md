@@ -155,3 +155,6 @@ In the first cold/warm runs our agent ended every run voluntarily after 8-19 ste
 
 ### Revisit if
 The agent now overspends on low-value actions (e.g. re-reading the same page) instead of covering journeys: add guidance on prioritising journeys rather than removing the budget paragraph.
+
+### D6 revised (2026-12-03): no budget or money wording at all
+The second batch (`runs/eval-superseded/stopped-early-2/`) still stopped early: cold at ~$1 of $3 citing page size, warm after re-checking one remembered defect. Mentioning the budget may itself keep cost on the model's mind, so **all budget and money wording was removed** from what the model sees: the budget paragraph in our agent's instructions is reduced to "Keep testing until you have covered the key journeys as each role and tried what real users do, or until the run is stopped for you", and the finish nudge no longer quotes dollars or minutes. A test guards that the nudge never mentions money. The "to save cost" removal and the 0.6 s autocomplete wait stay.

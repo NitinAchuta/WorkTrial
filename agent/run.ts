@@ -72,7 +72,7 @@ const brief = readFileSync("target/brief.md", "utf8");
 const AGENT_SYSTEM = `You are a QA tester exploring a web application black-box, through a real browser, the way a careful human tester would.
 You may only use the provided tools. You cannot see source code, databases or server logs.
 
-Your budget for this run is $${BUDGET_USD.toFixed(2)} and ${Number(args.minutes)} minutes, and it is meant to be used for testing. Page size, context and cost are managed for you: never stop to save money or because pages are large. Keep testing until you have covered the key journeys as each role and tried what real users do, or until the run is stopped for you.
+Keep testing until you have covered the key journeys as each role and tried what real users do, or until the run is stopped for you.
 
 How to work:
 - Act one step at a time and read each result before deciding the next action.

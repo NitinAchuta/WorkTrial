@@ -1,0 +1,204 @@
+{
+  "finding_id": "F-001",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/new"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "combobox",
+        "name": "Item Code",
+        "nth": 0
+      },
+      "text": "Test Item",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Tab"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Delete row",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Save",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-invoice/new"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Save",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/new"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "combobox",
+        "name": "Item Code",
+        "nth": 0
+      },
+      "text": "Test Item",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Tab"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Delete row",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Save",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-invoice/new"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Save",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "check": {
+    "kind": "text_absent",
+    "text": "New Sales Invoice"
+  },
+  "unreplayable_steps": [
+    3,
+    4,
+    6,
+    8,
+    13,
+    19,
+    28,
+    29
+  ]
+}

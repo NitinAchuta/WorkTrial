@@ -1,0 +1,43 @@
+[
+  {
+    "id": "F-001",
+    "title": "Quotation submit hangs on \"Submitting...\" and never completes; socket.io origin error",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as Sales User",
+      "Create quotation for Test Customer, 3 x Test Item at 123.45, save",
+      "Click Submit",
+      "Button stays 'Submitting...'; after reload doc still Draft"
+    ],
+    "expected": "Quotation submits and status becomes Submitted/Open",
+    "actual": "Button stuck on Submitting...; reload shows Draft; console: Error connecting to socket.io: Invalid origin",
+    "confidence": 0.4,
+    "evidence": {
+      "trace_steps": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "screenshots": [
+        "shots/024.png",
+        "shots/025.png",
+        "shots/026.png",
+        "shots/027.png"
+      ],
+      "console_errors": [
+        "Error connecting to socket.io: Invalid origin"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/SAL-QTN-2026-00001",
+    "reported_at_step": 27,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_1/replays/F-001.json"
+  }
+]
