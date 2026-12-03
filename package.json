@@ -7,7 +7,8 @@
     "agent": "tsx agent/run.ts",
     "typecheck": "tsc",
     "setup-baseline": "tsx harness/setup-baseline.ts",
-    "reset": "tsx harness/reset.ts"
+    "reset": "tsx harness/reset.ts",
+    "replay": "tsx agent/replay.ts"
   },
   "repository": {
     "type": "git",

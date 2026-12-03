@@ -101,6 +101,12 @@ Each run writes `runs/<run_id>/`:
 - **Budget stop is predictive:** before each step, the loop stops if the next step (estimated as the costliest step so far + 20%) could eat into a 5% reserve.
 - **Stale page snapshots are cleared server-side** (Anthropic context editing: once the prompt passes 70k tokens, keep the 3 most recent tool results, clear at least 40k). A 30k trigger was measured to cost *more* than no clearing, because each clearing invalidates the prompt cache. Clearing only pays off on runs longer than about 30 steps.
 - **Action errors are explained to the model:** Playwright's call log is parsed so "Timeout exceeded" becomes "covered by an open dialog, close it first", "element is disabled" or "ref is stale, take a fresh snapshot". These messages are generic, not app-specific; app-specific know-how is left for memory to learn.
+- **Replays are structured data run by a generic runner, not model-written code.** When the agent acts, its temporary ref (`e42`) is converted into a stable locator: ARIA role, accessible name and index, read from the snapshot the agent already has (no extra browser calls). A finding's replay is (a) the recorded steps the agent picks as its first guess at a minimal path, and (b) one check from a fixed menu of *expected* behaviours (text shown or absent, no console error, no failed request, fast enough). The runner exits **0** if the expected behaviour holds, **1** if the defect is present, and **2** if the replay itself broke, so a broken script never counts as a reproduction. If the agent picks no steps, the replay falls back to every successful action since that role's last login.
+  - *Why not let the model write Playwright code?* It's more expressive, but it costs tokens per finding and generated code is often subtly wrong.
+  - *Why not replay the whole run?* It needs no judgment, but it includes detours, failed clicks and non-repeatable actions (records created with unique names), so it breaks far more often.
+  - *What makes a replay trustworthy* is validation, not the agent's pick: it must exit 1 on the bugged snapshot and 0 on the clean one. The agent doesn't need to know what *caused* a bug, only what it did to see it. Automatically narrowing a failing replay to the minimal steps (remove a step, re-run) is planned.
+  - *Limits:* elements without an accessible name can't be replayed; a replay covers one role's session, so cross-role defects replay only the last session; checks can't express visual/layout defects; replays create new records each time, so checks must not depend on document numbers.
+  - Full record, including the options compared and when to revisit: [docs/decisions.md, D1](docs/decisions.md#d1-how-replay-scripts-are-built-2026-12-03).
 - **The brief was verified, not assumed.** Role boundaries were read from ERPNext's permission table and confirmed by logging in as each user. Every expected total was measured in the app. That is how the default 6% sales tax was caught: an API-only check had missed it.
 - **Reproducible state:** setup is a script and every run can start from a restored database snapshot, so configurations are compared under identical conditions.
 
@@ -118,5 +124,6 @@ agent/       the agent: loop, tools, browser layer, trace, pricing, config
 harness/     ERPNext setup, snapshot reset, API client (evaluation harness to come)
 baselines/   naive agent and scripted crawler (planned)
 target/      brief.md (agent input) and brief.tex (printable)
+docs/        decisions.md: design decisions with the options compared and trade-offs
 runs/        evaluation runs (committed); runs/dev/ for test runs (ignored)
 ```

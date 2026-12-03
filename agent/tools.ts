@@ -1,7 +1,9 @@
 import { tool } from "ai";
 import { z } from "zod";
-import { BASE_URL } from "./config.js";
-import type { BrowserSessions, Observation } from "./browser.js";
+import { ACCOUNTS, BASE_URL, type Role } from "./config.js";
+import type { BrowserSessions, Observation, StableLocator } from "./browser.js";
+import { CATEGORIES, SEVERITIES, type FindingStore } from "./findings.js";
+import type { ReplayAction, ReplaySpec } from "./replay.js";
 
 export const PHASES = ["explore", "journey", "review", "report"] as const;
 
@@ -16,11 +18,18 @@ const role = z.enum(["sales", "stock", "accounts"]);
 export type StepRecord = {
   phase: string;
   intent: string;
-  action: { type: string; target: string | null; value: string | null };
+  action: { type: string; target: string | null; value: string | null; locator?: StableLocator | null };
   observation: Observation;
   outcome: string;
   result: string;
+  finding_ids: string[];
 };
+
+// Every browser action of the run, kept so a finding can be turned into a replay.
+// action is null when the step can't be replayed (its element had no stable name).
+export type RecordedAction = { step: number; role: Role | null; ok: boolean; login: boolean; action: ReplayAction | null };
+
+const HISTORY_LENGTH = 10;
 
 // Collects what happened during the current model step so run.ts can join it with token usage.
 export class StepRecorder {
@@ -29,10 +38,17 @@ export class StepRecorder {
   // When the model finished deciding (first tool started), so latency excludes browser time.
   modelDoneAt: number | null = null;
   current: StepRecord | null = null;
+  // Recent steps' observations, so a finding's evidence can be attached without the model retyping it.
+  history: { step: number; observation: Observation }[] = [];
+  actions: RecordedAction[] = [];
   take() {
     const r = this.current;
     this.current = null;
     return r;
+  }
+  remember(observation: Observation) {
+    this.history.push({ step: this.step, observation });
+    if (this.history.length > HISTORY_LENGTH) this.history.shift();
   }
 }
 
@@ -53,12 +69,15 @@ export function explainActionError(e: unknown): string {
   return `ERROR: ${first}`;
 }
 
-export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir: string) {
+export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir: string, findings: FindingStore) {
   async function act(
     input: { phase: string; intent: string },
     action: StepRecord["action"],
     run: () => Promise<string | void>,
     withSnapshot = true,
+    // How to replay this step: an action, null if it can't be replayed, "login" for a session
+    // start, or undefined for steps that don't change the page (snapshot, finish).
+    replay?: ReplayAction | null | "login",
   ): Promise<string> {
     rec.modelDoneAt ??= Date.now();
     let result: string;
@@ -70,6 +89,8 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
       result = explainActionError(e);
       outcome = "action_error";
     }
+    if (replay !== undefined)
+      rec.actions.push({ step: rec.step, role: browser.activeRole, ok: outcome === "ok", login: replay === "login", action: replay === "login" ? null : replay });
     const observation = await browser.observe(shotsDir, rec.step);
 
     const signals = [
@@ -77,16 +98,17 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
       observation.failed_requests.length ? `Failed requests:\n- ${observation.failed_requests.join("\n- ")}` : "",
     ].filter(Boolean);
     // The trace keeps exactly what the model was told, minus the (large) page snapshot.
-    rec.current = { phase: input.phase, intent: input.intent, action, observation, outcome, result };
+    rec.current = { phase: input.phase, intent: input.intent, action, observation, outcome, result, finding_ids: [] };
+    rec.remember(observation);
     const snap = withSnapshot && browser.activeRole ? await browser.snapshot().catch((e) => `(snapshot failed: ${e.message})`) : "";
-    return [result, ...signals, snap].filter(Boolean).join("\n\n");
+    return [`[step ${rec.step}] ${result}`, ...signals, snap].filter(Boolean).join("\n\n");
   }
 
   return {
     login: tool({
       description: "Open a fresh browser session and log in as the given role's test account. Replaces any existing session for that role.",
       inputSchema: z.object({ ...base, role }),
-      execute: async (i) => act(i, { type: "login", target: i.role, value: null }, () => browser.login(i.role)),
+      execute: async (i) => act(i, { type: "login", target: i.role, value: null }, () => browser.login(i.role), true, "login"),
     }),
     switch_role: tool({
       description: "Switch to an already logged-in role's browser session without logging in again.",
@@ -96,52 +118,180 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
     navigate: tool({
       description: "Go to a path in the app, e.g. /desk or /desk/quotation/new. Only paths on the app under test are allowed.",
       inputSchema: z.object({ ...base, path: z.string() }),
-      execute: async (i) =>
-        act(i, { type: "navigate", target: i.path, value: null }, async () => {
-          const url = new URL(i.path, BASE_URL);
-          if (url.origin !== new URL(BASE_URL).origin) throw new Error("Navigation outside the app under test is not allowed.");
-          const res = await browser.page().goto(url.toString());
-          return `Navigated to ${url.pathname} (HTTP ${res?.status() ?? "n/a"})`;
-        }),
+      execute: async (i) => {
+        const url = new URL(i.path, BASE_URL);
+        return act(
+          i,
+          { type: "navigate", target: i.path, value: null },
+          async () => {
+            if (url.origin !== new URL(BASE_URL).origin) throw new Error("Navigation outside the app under test is not allowed.");
+            const res = await browser.page().goto(url.toString());
+            return `Navigated to ${url.pathname} (HTTP ${res?.status() ?? "n/a"})`;
+          },
+          true,
+          { type: "navigate", path: url.pathname + url.search },
+        );
+      },
     }),
     click: tool({
       description: "Click the element with this ref from the latest snapshot, e.g. e42.",
       inputSchema: z.object({ ...base, ref: z.string() }),
-      execute: async (i) => act(i, { type: "click", target: i.ref, value: null }, () => browser.locator(i.ref).click({ timeout: 8_000 })),
+      execute: async (i) => {
+        const locator = browser.describe(i.ref);
+        return act(
+          i,
+          { type: "click", target: i.ref, value: null, locator },
+          () => browser.locator(i.ref).click({ timeout: 8_000 }),
+          true,
+          locator && { type: "click", locator },
+        );
+      },
     }),
     type: tool({
       description:
         "Replace the content of a text field (by ref) with text. Set press_enter to submit or confirm. ERPNext link fields show a dropdown after typing: take a snapshot and click the right option.",
       inputSchema: z.object({ ...base, ref: z.string(), text: z.string(), press_enter: z.boolean().default(false) }),
-      execute: async (i) =>
-        act(i, { type: "type", target: i.ref, value: i.text }, async () => {
-          const field = browser.locator(i.ref);
-          await field.fill(i.text, { timeout: 8_000 });
-          if (i.press_enter) await field.press("Enter");
-        }),
+      execute: async (i) => {
+        const locator = browser.describe(i.ref);
+        return act(
+          i,
+          { type: "type", target: i.ref, value: i.text, locator },
+          async () => {
+            const field = browser.locator(i.ref);
+            await field.fill(i.text, { timeout: 8_000 });
+            if (i.press_enter) await field.press("Enter");
+          },
+          true,
+          locator && { type: "type", locator, text: i.text, press_enter: i.press_enter },
+        );
+      },
     }),
     select_option: tool({
       description: "Choose an option in a native <select> dropdown (by ref) using the option's visible label.",
       inputSchema: z.object({ ...base, ref: z.string(), option: z.string() }),
-      execute: async (i) =>
-        act(i, { type: "select", target: i.ref, value: i.option }, async () => {
-          await browser.locator(i.ref).selectOption({ label: i.option }, { timeout: 8_000 });
-        }),
+      execute: async (i) => {
+        const locator = browser.describe(i.ref);
+        return act(
+          i,
+          { type: "select", target: i.ref, value: i.option, locator },
+          async () => {
+            await browser.locator(i.ref).selectOption({ label: i.option }, { timeout: 8_000 });
+          },
+          true,
+          locator && { type: "select", locator, option: i.option },
+        );
+      },
     }),
     press_key: tool({
       description: "Press a keyboard key or shortcut on the current page, e.g. Escape, Enter, Control+s.",
       inputSchema: z.object({ ...base, key: z.string() }),
-      execute: async (i) => act(i, { type: "press_key", target: null, value: i.key }, () => browser.page().keyboard.press(i.key)),
+      execute: async (i) =>
+        act(i, { type: "press_key", target: null, value: i.key }, () => browser.page().keyboard.press(i.key), true, { type: "press_key", key: i.key }),
     }),
     go_back: tool({
       description: "Press the browser back button.",
       inputSchema: z.object(base),
-      execute: async (i) => act(i, { type: "go_back", target: null, value: null }, async () => void (await browser.page().goBack())),
+      execute: async (i) =>
+        act(i, { type: "go_back", target: null, value: null }, async () => void (await browser.page().goBack()), true, { type: "go_back" }),
     }),
     snapshot: tool({
       description: "Re-read the current page (use after waiting for something to load).",
       inputSchema: z.object(base),
       execute: async (i) => act(i, { type: "snapshot", target: null, value: null }, async () => "Current page:"),
+    }),
+    report_finding: tool({
+      description:
+        "Record a defect you observed and can reproduce: a deviation from the brief, a broken or confusing behaviour, an error, an accessibility, layout, performance or security problem. One call per distinct defect. Evidence (screenshots, console and network errors, trace step ids) is attached automatically from the steps you cite.",
+      inputSchema: z.object({
+        ...base,
+        title: z.string().describe("Short, specific summary of the defect."),
+        severity: z.enum(SEVERITIES),
+        category: z.enum(CATEGORIES),
+        role: role.describe("The test account the steps use."),
+        steps: z.array(z.string()).min(1).describe("Steps from a fresh login as that role, enough for a developer to reproduce it in minutes."),
+        expected: z.string(),
+        actual: z.string(),
+        confidence: z.number().min(0).max(1).describe("How sure you are this is a real defect rather than intended behaviour or your own mistake."),
+        evidence_steps: z.array(z.number().int()).default([]).describe("Step numbers (shown as [step N] in results) where the defect is visible."),
+        replay_steps: z
+          .array(z.number().int())
+          .default([])
+          .describe(
+            "Step numbers of your actions, in order, that lead from logging in as this role to the defect. Leave out detours and failed attempts. Empty = replay every action since that login.",
+          ),
+        check: z
+          .discriminatedUnion("kind", [
+            z.object({ kind: z.literal("text_visible"), text: z.string() }),
+            z.object({ kind: z.literal("text_absent"), text: z.string() }),
+            z.object({ kind: z.literal("no_console_error"), contains: z.string() }),
+            z.object({ kind: z.literal("no_failed_request"), contains: z.string() }),
+            z.object({ kind: z.literal("max_duration_ms"), ms: z.number().int().positive() }),
+          ])
+          .describe(
+            "The CORRECT behaviour a replay verifies after the replay steps; the defect is present when it does not hold. E.g. text_visible '392.57' when the total is wrong, text_visible 'Not permitted' for an access leak. Do not use document numbers, which change on every replay.",
+          ),
+      }),
+      execute: async (i) => {
+        rec.modelDoneAt ??= Date.now();
+        const observation = await browser.observe(shotsDir, rec.step);
+        rec.remember(observation);
+        const action = { type: "report_finding", target: i.category, value: i.title };
+
+        const dup = findings.duplicateOf(i.title);
+        if (dup) {
+          const result = `Not recorded: same title as ${dup.id} ("${dup.title}"). If this is a different defect, use a title that says how it differs.`;
+          rec.current = { phase: i.phase, intent: i.intent, action, observation, outcome: "duplicate_rejected", result, finding_ids: [] };
+          return `[step ${rec.step}] ${result}`;
+        }
+
+        // Cited steps plus this one; without citations, the last three steps.
+        const stepIds = i.evidence_steps.length ? [...new Set([...i.evidence_steps, rec.step])] : rec.history.slice(-3).map((h) => h.step);
+        const seen = rec.history.filter((h) => stepIds.includes(h.step)).map((h) => h.observation);
+        const unique = (xs: string[]) => [...new Set(xs)];
+        const finding = findings.add({
+          title: i.title,
+          severity: i.severity,
+          category: i.category,
+          account: { role: i.role, user: ACCOUNTS[i.role].user },
+          steps: i.steps,
+          expected: i.expected,
+          actual: i.actual,
+          confidence: i.confidence,
+          evidence: {
+            trace_steps: stepIds.sort((a, b) => a - b),
+            screenshots: unique(seen.map((o) => o.screenshot).filter((s): s is string => !!s)),
+            console_errors: unique(seen.flatMap((o) => o.console_errors)),
+            failed_requests: unique(seen.flatMap((o) => o.failed_requests)),
+          },
+          url: observation.url,
+          reported_at_step: rec.step,
+        });
+        // Replay: the agent's pick, plus every successful action since that role's last login as a fallback.
+        const loginAt = rec.actions.filter((a) => a.login && a.ok && a.role === i.role).at(-1)?.step ?? 0;
+        const session = rec.actions.filter((a) => a.role === i.role && a.step > loginAt && a.ok && !a.login);
+        const fallback = session.flatMap((a) => (a.action ? [a.action] : []));
+        const picked = i.replay_steps.map((s) => session.find((a) => a.step === s));
+        const unreplayable = [
+          ...i.replay_steps.filter((_, k) => !picked[k]?.action),
+          ...(i.replay_steps.length ? [] : session.filter((a) => !a.action).map((a) => a.step)),
+        ];
+        const spec: ReplaySpec = {
+          finding_id: finding.id,
+          role: i.role,
+          steps: i.replay_steps.length ? picked.flatMap((a) => (a?.action ? [a.action] : [])) : fallback,
+          fallback_steps: fallback,
+          check: i.check,
+          unreplayable_steps: unreplayable,
+        };
+        findings.attachReplay(finding, spec);
+
+        const replayNote = unreplayable.length
+          ? ` Replay has ${spec.steps.length} steps; steps ${unreplayable.join(", ")} could not be included (no stable element name, failed, or not in this role's session), so the replay may not reproduce it.`
+          : ` Replay has ${spec.steps.length} steps.`;
+        const result = `Recorded ${finding.id}.${replayNote}`;
+        rec.current = { phase: i.phase, intent: i.intent, action, observation, outcome: "finding_opened", result, finding_ids: [finding.id] };
+        return `[step ${rec.step}] ${result}\n\nFindings so far:\n- ${findings.summary().join("\n- ")}`;
+      },
     }),
     finish: tool({
       description: "Call when the task is complete (or cannot be completed). Summarise what you did and what you observed.",

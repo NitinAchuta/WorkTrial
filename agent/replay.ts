@@ -1,0 +1,137 @@
+// Replays a finding in a fresh browser and checks the expected behaviour: exit 0 = holds, 1 = defect present, 2 = replay broke.
+//   npm run replay -- runs/<run_id>/replays/F-001.json [--fallback] [--headed]
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { pathToFileURL } from "node:url";
+import { BrowserSessions, type StableLocator } from "./browser.js";
+import type { Role } from "./config.js";
+
+export type ReplayAction =
+  | { type: "navigate"; path: string }
+  | { type: "click"; locator: StableLocator }
+  | { type: "type"; locator: StableLocator; text: string; press_enter: boolean }
+  | { type: "select"; locator: StableLocator; option: string }
+  | { type: "press_key"; key: string }
+  | { type: "go_back" };
+
+// The *expected* (correct) behaviour. The defect is present when it does not hold.
+export type ReplayCheck =
+  | { kind: "text_visible"; text: string }
+  | { kind: "text_absent"; text: string }
+  | { kind: "no_console_error"; contains: string }
+  | { kind: "no_failed_request"; contains: string }
+  | { kind: "max_duration_ms"; ms: number };
+
+export type ReplaySpec = {
+  finding_id: string;
+  role: Role;
+  steps: ReplayAction[]; // the agent's pick (or the fallback when it picked none)
+  fallback_steps: ReplayAction[]; // every successful action since that role's last login
+  check: ReplayCheck;
+  unreplayable_steps: number[]; // cited steps that had no stable locator or did not succeed
+};
+
+export type ReplayResult = { code: 0 | 1 | 2; detail: string };
+
+export async function runReplay(spec: ReplaySpec, { fallback = false, headed = false } = {}): Promise<ReplayResult> {
+  const steps = fallback ? spec.fallback_steps : spec.steps;
+  const browser = new BrowserSessions();
+  const scratch = mkdtempSync(join(tmpdir(), "replay-"));
+  await browser.start({ headed });
+  try {
+    try {
+      await browser.login(spec.role);
+    } catch (e) {
+      return { code: 2, detail: `login as ${spec.role} failed: ${firstLine(e)}` };
+    }
+    await browser.observe(scratch, 0); // discard errors from the login itself
+    const consoleErrors: string[] = [];
+    const failedRequests: string[] = [];
+    let lastStepMs = 0;
+
+    for (const [i, action] of steps.entries()) {
+      const started = Date.now();
+      try {
+        await perform(browser, action);
+        await browser.settle();
+      } catch (e) {
+        return { code: 2, detail: `step ${i + 1} (${action.type}) could not be replayed: ${firstLine(e)}` };
+      }
+      lastStepMs = Date.now() - started;
+      const o = await browser.observe(scratch, i + 1);
+      consoleErrors.push(...o.console_errors);
+      failedRequests.push(...o.failed_requests);
+    }
+
+    const check = spec.check;
+    const page = browser.page();
+    switch (check.kind) {
+      case "text_visible":
+      case "text_absent": {
+        const shown = (await page.locator("body").innerText()).includes(check.text);
+        const ok = check.kind === "text_visible" ? shown : !shown;
+        return verdict(ok, `expected "${check.text}" to be ${check.kind === "text_visible" ? "shown" : "absent"}`);
+      }
+      case "no_console_error": {
+        const hit = consoleErrors.find((e) => e.includes(check.contains));
+        return verdict(!hit, `expected no console error containing "${check.contains}"${hit ? `; got: ${hit}` : ""}`);
+      }
+      case "no_failed_request": {
+        const hit = failedRequests.find((r) => r.includes(check.contains));
+        return verdict(!hit, `expected no failed request containing "${check.contains}"${hit ? `; got: ${hit}` : ""}`);
+      }
+      case "max_duration_ms":
+        return verdict(lastStepMs <= check.ms, `expected the last step to finish within ${check.ms} ms; took ${lastStepMs} ms`);
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+async function perform(browser: BrowserSessions, a: ReplayAction) {
+  const page = browser.page();
+  const find = (l: StableLocator) => page.getByRole(l.role as Parameters<typeof page.getByRole>[0], { name: l.name, exact: true }).nth(l.nth);
+  switch (a.type) {
+    case "navigate":
+      await page.goto(new URL(a.path, page.url()).toString());
+      return;
+    case "click":
+      await find(a.locator).click({ timeout: 10_000 });
+      return;
+    case "type":
+      await find(a.locator).fill(a.text, { timeout: 10_000 });
+      if (a.press_enter) await find(a.locator).press("Enter");
+      return;
+    case "select":
+      await find(a.locator).selectOption({ label: a.option }, { timeout: 10_000 });
+      return;
+    case "press_key":
+      await page.keyboard.press(a.key);
+      return;
+    case "go_back":
+      await page.goBack();
+      return;
+  }
+}
+
+const verdict = (ok: boolean, detail: string): ReplayResult =>
+  ok ? { code: 0, detail: `expected behaviour holds (${detail})` } : { code: 1, detail: `DEFECT PRESENT: ${detail}` };
+const firstLine = (e: unknown) => String((e as Error)?.message ?? e).replace(/\x1b\[[0-9;]*m/g, "").split("\n")[0];
+
+// CLI entry point
+if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? "")).href) {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: { fallback: { type: "boolean", default: false }, headed: { type: "boolean", default: false } },
+  });
+  if (!positionals[0]) {
+    console.error("Usage: npm run replay -- <path/to/F-001.json> [--fallback] [--headed]");
+    process.exit(2);
+  }
+  const spec = JSON.parse(readFileSync(positionals[0], "utf8")) as ReplaySpec;
+  const result = await runReplay(spec, values);
+  console.log(`${spec.finding_id}: ${result.detail}`);
+  process.exit(result.code);
+}
