@@ -143,7 +143,7 @@ const firstLine = (e: unknown) => String((e as Error)?.message ?? e).replace(/\x
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? "")).href) {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { fallback: { type: "boolean", default: false }, headed: { type: "boolean", default: false } },
+    options: { fallback: { type: "boolean", default: false }, headed: { type: "boolean", default: false }, target: { type: "string", default: "erpnext" } }, // target is read by agent/config.ts
   });
   if (!positionals[0]) {
     console.error("Usage: npm run replay -- <path/to/F-001.json> [--fallback] [--headed]");

@@ -4,7 +4,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { execSync } from "node:child_process";
 import { parseArgs } from "node:util";
-import { MODEL_ID } from "./config.js";
+import { BRIEF_PATH, MODEL_ID } from "./config.js";
 import { BrowserSessions } from "./browser.js";
 import { costUsd, tokenBreakdown } from "./pricing.js";
 import { Trace } from "./trace.js";
@@ -54,7 +54,6 @@ const TIME_CAP_MS = Number(args.minutes) * 60_000;
 const MAX_STEPS = Number(args["max-steps"]);
 const CONFIG = args.config;
 if (CONFIG !== "agent" && CONFIG !== "naive") throw new Error(`--config must be "agent" or "naive", got "${CONFIG}"`);
-if (args.target !== "erpnext") throw new Error(`Only --target erpnext is set up so far`);
 if (CONFIG === "naive" && args.task) throw new Error("The naive baseline always uses the spec's single prompt; --task is not allowed");
 if (args.memory !== "cold" && args.memory !== "warm") throw new Error(`--memory must be "cold" or "warm", got "${args.memory}"`);
 if (CONFIG === "naive" && args.memory === "warm") throw new Error("The naive baseline retains nothing; --memory warm is not allowed");
@@ -74,7 +73,7 @@ const TASK =
     : (args.task ??
       "Find as many real defects in this application as you can. Use the key journeys in the product brief as your guide to what matters: work through each one as the roles shown, and look for defects along the way and around them (wrong inputs, permissions, edge cases, what real users do). Call finish only when you have worked through every journey and have nothing left worth trying, with a summary of what you tested and what you would test next.");
 
-const brief = readFileSync("target/brief.md", "utf8");
+const brief = readFileSync(BRIEF_PATH, "utf8");
 // Key journey ids (e.g. J1, J2, J3) read from the brief; finish asks for the status of each (D7).
 // The naive baseline gets no brief, so it has no journeys to account for.
 const JOURNEYS = CONFIG === "agent" ? [...new Set([...brief.matchAll(/\*\*(J\d+)\./g)].map((m) => m[1]))] : [];

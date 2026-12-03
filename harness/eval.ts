@@ -1,12 +1,14 @@
-// Runs an evaluation plan unattended: for each run, reset ERPNext, run the agent, record journey coverage. Resumable.
+// Runs an evaluation plan unattended: for each run, reset the target app, run the agent, record journey coverage. Resumable.
 //   npm run eval -- --plan eval/plan.json [--dry-run]
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { countMilestones, coverage } from "./journeys.js";
 
-type PlannedRun = { id: string; config: "agent" | "naive" | "crawler"; snapshot: string; args?: string[] };
+// target defaults to erpnext. Journey milestones are counted from ERPNext's database, so only for that target.
+type PlannedRun = { id: string; config: "agent" | "naive" | "crawler"; snapshot: string; target?: "erpnext" | "openproject"; args?: string[] };
+const OPENPROJECT_DIR = resolve(process.env.OPENPROJECT_DIR ?? "../../OpenProject");
 type RunState = { status: "pending" | "running" | "done" | "failed"; attempts: number; exit_code?: number | null; finished_at?: string };
 
 const { values } = parseArgs({ options: { plan: { type: "string", default: "eval/plan.json" }, "dry-run": { type: "boolean", default: false } } });
@@ -35,7 +37,11 @@ for (const run of todo) {
   save();
   console.log(`\n=== ${run.id} (${run.config}, ${run.snapshot}) attempt ${state[run.id].attempts}`);
 
-  const reset = sh("npx", ["tsx", "harness/reset.ts", "--snapshot", run.snapshot]);
+  const target = run.target ?? "erpnext";
+  const reset =
+    target === "erpnext"
+      ? sh("npx", ["tsx", "harness/reset.ts", "--snapshot", run.snapshot])
+      : spawnSync("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "snapshot.ps1", "-Restore", run.snapshot], { stdio: "inherit", cwd: OPENPROJECT_DIR });
   if (reset.status !== 0) {
     state[run.id] = { ...state[run.id], status: "failed", exit_code: reset.status };
     save();
@@ -43,16 +49,16 @@ for (const run of todo) {
   }
 
   console.log(`Counting journey milestones, then starting the ${run.config === "crawler" ? "crawler" : "agent"}...`);
-  const before = await countMilestones();
-  const common = ["--run-id", run.id, "--snapshot", run.snapshot, ...(retry ? ["--overwrite"] : []), ...(run.args ?? [])];
+  const before = target === "erpnext" ? await countMilestones() : null;
+  const common = ["--run-id", run.id, "--snapshot", run.snapshot, "--target", target, ...(retry ? ["--overwrite"] : []), ...(run.args ?? [])];
   const agent =
     run.config === "crawler"
       ? sh("npx", ["tsx", "baselines/crawler.ts", ...common])
       : sh("npx", ["tsx", "agent/run.ts", "--config", run.config, ...common]);
-  const after = await countMilestones();
+  const after = before ? await countMilestones() : null;
 
   const runDir = join("runs", run.id);
-  if (existsSync(runDir)) writeFileSync(join(runDir, "journeys.json"), JSON.stringify({ before, after, coverage: coverage(before, after) }, null, 2));
+  if (before && after && existsSync(runDir)) writeFileSync(join(runDir, "journeys.json"), JSON.stringify({ before, after, coverage: coverage(before, after) }, null, 2));
   state[run.id] = { ...state[run.id], status: agent.status === 0 ? "done" : "failed", exit_code: agent.status, finished_at: new Date().toISOString() };
   save();
 }

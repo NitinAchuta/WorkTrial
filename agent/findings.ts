@@ -1,6 +1,7 @@
 // Defines a finding (the spec's findings format) and stores a run's findings in runs/<id>/findings.json.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { TARGET_NAME } from "./config.js";
 import type { ReplaySpec } from "./replay.js";
 
 export const SEVERITIES = ["critical", "major", "minor", "cosmetic"] as const;
@@ -66,7 +67,7 @@ export class FindingStore {
     mkdirSync(dir, { recursive: true });
     const file = join(dir, `${finding.id}.json`);
     writeFileSync(file, JSON.stringify(spec, null, 2));
-    finding.replay_script = `npm run replay -- ${file.replace(/\\/g, "/")}`;
+    finding.replay_script = `npm run replay -- ${file.replace(/\\/g, "/")}${TARGET_NAME === "erpnext" ? "" : ` --target ${TARGET_NAME}`}`;
     this.save();
   }
 

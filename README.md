@@ -15,7 +15,7 @@ The agent may use the browser, the page's console and network traffic, and the b
 | Naive baseline (`--config naive`) and scoring harness | Done |
 | Memory across runs (`--memory warm`) | Done |
 | Scripted crawler baseline (`baselines/crawler.ts`) | Done |
-| Second app | Planned |
+| Second app: OpenProject (`--target openproject`, `target/openproject-brief.md`) | Agent, crawler and runner support done; seeded bugs and runs pending |
 | Run viewer, QA summary, charts (`npm run report`, `npm run charts`) | Done |
 | Docker one-command run | Planned |
 
@@ -89,14 +89,17 @@ Snapshots are database dumps kept in the frappe_docker sites volume (`sites/base
 
 ```bash
 npm run agent -- --run-id dev/my_run --budget 0.60 --minutes 10
+npm run agent -- --run-id dev/op_run --target openproject   # the second app
 ```
 
 | Flag | Default | Meaning |
 |---|---|---|
 | `--run-id` | timestamp | Output folder under `runs/`. `dev/...` runs are git-ignored; evaluation runs are committed |
-| `--budget` | `1.00` | Hard spend cap in USD |
-| `--minutes` | `15` | Wall-clock cap |
-| `--max-steps` | `80` | Step cap |
+| `--target` | `erpnext` | App under test: `erpnext` or `openproject` (address, accounts, login form and brief per app, in `agent/config.ts`) |
+| `--budget` | `5.00` | Hard spend cap in USD |
+| `--minutes` | `25` | Wall-clock cap |
+| `--max-steps` | `150` | Step cap |
+| `--effort` | `high` | Model effort setting |
 | `--task` | Milestone 1 task | What to do (the brief is always included) |
 | `--headed` | off | Show the browser window, slowed down, for watching locally |
 | `--overwrite` | off | Replace an existing run folder (refused otherwise) |

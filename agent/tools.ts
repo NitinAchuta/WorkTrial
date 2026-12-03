@@ -1,6 +1,6 @@
 import { tool } from "ai";
 import { z } from "zod";
-import { ACCOUNTS, BASE_URL, type Role } from "./config.js";
+import { ACCOUNTS, BASE_URL, ROLES, type Role } from "./config.js";
 import type { Locator } from "playwright";
 import type { BrowserSessions, Observation, StableLocator } from "./browser.js";
 import { CATEGORIES, SEVERITIES, type FindingStore } from "./findings.js";
@@ -14,7 +14,7 @@ const base = {
   phase: z.enum(PHASES).describe("Which phase of testing this action belongs to."),
   intent: z.string().describe("One sentence: what you are checking or trying to achieve with this action."),
 };
-const role = z.enum(["sales", "stock", "accounts"]);
+const role = z.enum(ROLES);
 
 export type StepRecord = {
   phase: string;

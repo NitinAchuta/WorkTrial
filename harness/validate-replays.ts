@@ -18,6 +18,7 @@ const { values } = parseArgs({
     out: { type: "string", default: "eval/replays.json" },
     "clean-check": { type: "boolean", default: false },
     force: { type: "boolean", default: false },
+    target: { type: "string", default: "erpnext" }, // read by agent/config.ts
   },
 });
 mkdirSync("eval", { recursive: true });

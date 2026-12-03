@@ -1,6 +1,6 @@
 import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
 import { join } from "node:path";
-import { ACCOUNTS, BASE_URL, type Role } from "./config.js";
+import { ACCOUNTS, BASE_URL, LOGIN_FORM, type Role } from "./config.js";
 
 const SNAPSHOT_CHAR_LIMIT = 15_000;
 
@@ -115,10 +115,11 @@ export class BrowserSessions {
 
     const { user, password } = ACCOUNTS[role];
     await page.goto(`${BASE_URL}/login`);
-    await page.getByRole("textbox", { name: "Email" }).fill(user);
-    await page.getByRole("textbox", { name: "Password" }).fill(password);
-    await page.getByRole("button", { name: "Continue" }).click();
-    await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 15_000 });
+    await page.getByRole("textbox", { name: LOGIN_FORM.user }).fill(user);
+    await page.getByRole("textbox", { name: LOGIN_FORM.password }).fill(password);
+    if (LOGIN_FORM.submit) await page.getByRole("button", { name: LOGIN_FORM.submit }).click();
+    else await page.getByRole("textbox", { name: LOGIN_FORM.password }).press("Enter");
+    await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 45_000 });
     await this.settle();
     return `Logged in as ${role} (${user}).`;
   }

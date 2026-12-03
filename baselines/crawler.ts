@@ -21,6 +21,7 @@ const { values: args } = parseArgs({
     "fuzz-pages-per-role": { type: "string", default: "8" },
     seed: { type: "string", default: "1" },
     overwrite: { type: "boolean", default: false },
+    target: { type: "string", default: "erpnext" }, // read by agent/config.ts
   },
 });
 
