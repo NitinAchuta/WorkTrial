@@ -1,0 +1,20 @@
+{
+  "run_id": "eval/naive_1",
+  "config": "naive",
+  "target": "erpnext",
+  "snapshot": "v1",
+  "git_sha": "2d61519",
+  "model": "claude-sonnet-5-5",
+  "task": "test this app and report bugs",
+  "budget_usd": 3,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 0.0723,
+  "steps": 6,
+  "stop_reason": "completed",
+  "elapsed_s": 22,
+  "finish_summary": "This was a shallow pass: I logged in as sales and looked at the Sales Order list and the new Sales Order form. I did not save an order or test the stock or accounts roles. I reported one defect (F-001, minor, 0.5 confidence): the Sales Order list throws \"Cannot read properties of undefined (reading 'get_value')\" on load.\n\nThe \"Error connecting to socket.io: Invalid origin\" message appeared on every page I loaded. I mentioned it in F-001 but did not file it as its own finding. The new Sales Order form loaded without any page error.",
+  "findings": [
+    "F-001 [minor] JS error on Sales Order list load: undefined 'get_value'"
+  ]
+}
