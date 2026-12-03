@@ -2,62 +2,35 @@
 
 ## Where we are (2026-12-03)
 
-**Done and on `main`**
-- Product brief (`target/brief.md`), verified against the live app as the real role users
-- Clean ERPNext baseline + snapshot reset (`npm run setup-baseline`, `npm run reset`); snapshots `clean`, `v1`, `v2` exist; the answer key lives outside the repo
-- Agent loop with structured trace, screenshots and budget/time/step stops
-- Finding reports + replay scripts (`report_finding`, `npm run replay`)
-- **Step 1:** naive baseline (`--config naive`), app-neutral tools, run metadata in `summary.json`
-- **Step 2:** scoring harness (`npm run eval / triage / validate-replays / score`), answer key read from your Markdown table, one finish nudge for every configuration
-- Decisions D1–D4 recorded in `docs/decisions.md`
+**Done and on `main`:** brief; clean baseline + snapshot reset (`clean`, `v1`, `v2`); agent loop with trace, screenshots and stops; finding reports + replays; naive baseline; scoring harness (runner, triage, replay validation, scorer); tester tools (reload, tabs, double submit, timing); memory across runs; crawler baseline; run viewer, QA summary and charts; offline test suite (26 tests); socket.io noise fixed in frappe_docker. Decisions D1-D10 in `docs/decisions.md`.
 
-**Verified on real ERPNext:** a naive smoke run went through the runner end to end (reset → run → journey count → finding → replay file), and its replay reproduced on v1. The naive baseline stops after ~5 steps and ~$0.08 even after the nudge; this is kept as the honest baseline (D4).
+**What it took to make the agent actually test:** five rounds of probe runs (archived in `runs/eval-superseded/`) showed the agent ending runs early on its own. The fixes that worked were harness-level (D7: finish refused while journeys are unaccounted, "blocked" needs evidence, replies without tools sent back), plus effort `high`, smaller pages (D8, D9) and settling after actions (D10). Best probe: Sonnet `high` worked until its budget ran out, reaching 2/9 journey milestones on $3.
 
-**Not yet seen working:** journey counting going *up* (no run has completed a journey milestone yet). The first full agent run will show it.
+**In progress:** final check run (one cold agent run at $5 with all changes, one crawler run on real ERPNext).
 
-**Now:** naive runs done (3 x v1, in `runs/eval/`). Memory (step 5) built and tested; cold and warm runs can start. Next build step: crawler (step 6).
+**Settings:** Sonnet 5.5, effort `high`, $5 and 25 minutes per model run, for every configuration.
 
-## Remaining steps (bare minimum, in order)
+## Remaining steps, in order
 
-Only what the spec explicitly requires. Per-run budget **$3**, time cap **25 min**, identical for every model run. Cut for scope: AI triage suggester, memory ablation run, smarter snapshot trimming, 5xx response bodies, viewer polish.
+| # | Step | Build | Machine / your time | Cost | Required because |
+|---|---|---|---|---|---|
+| A | **Read the check run**; fix anything it shows | ~0-1 h | - | - | Avoid wasting the full evaluation |
+| B | **Make the agent app-neutral** before any evaluation: per-target config (address, accounts, roles, brief), a login that handles "Email" or "Username", per-target journey checker and reset | ~2-3 h | quick ERPNext smoke run | ~$1 | Second app; doing it first keeps every evaluation run on the same agent code |
+| C | **Full ERPNext v1 evaluation** in the pinned copy: warm-up, then cold / naive / warm / crawler x 3, interleaved (13 runs) | - | ~2 h unattended | ~$35-40 | The four required configurations, >= 3 runs each |
+| D | *In parallel with C:* **OpenProject target**: confirm its brief and answer key with the bug chat, snapshot/reset for its database, journey checker | ~2-3 h | - | - | Second app |
+| E | **Score v1**: replay validation (+ clean check), **your hand triage**, scores, charts, per-run reports | ~0.5 h | ~1-2 h triage | - | Every reported number |
+| F | **v2**: warm (memory from the v1 chain) vs cold, 2 runs each on `v2`; triage | - | ~45 min + ~30 min triage | ~$20 | "how it copes with Target A v2" |
+| G | **Second app**: cold vs transfer (generic memory only), 2 runs each; triage | - | ~45 min + ~30 min triage | ~$20 | "carries over to a second app" |
+| H | **Docker one-command run** (Playwright image, Docker socket for the reset; host run as fallback) | ~2 h | - | - | "runs unattended from one command in a container" |
+| I | **Write-up**: README results (mean and range per configuration, both charts, where the agent loses), final memory snapshot, cleanup of plan and decisions | ~1-2 h | - | - | Deliverable |
 
-| # | Step | Hours | Status | Required because |
-|---|---|---|---|---|
-| 1 | Prep: naive config, app-neutral tools, run metadata | ~1 | ✅ Done | Baselines and scoring depend on it |
-| 2 | Scoring harness: runner, journey check, triage, replay validation, scorer | ~5 | ✅ Done | Every reported number |
-| 3 | **Tester tools:** reload, two tabs, double submit, slow-page timing | ~1 | ✅ Done | Listed in the spec; after this the tools are final |
-| 4 | Start the **3 naive runs** in the background (`eval/plan.json`) | machine time | ✅ Done | Naive uses no memory, so it can run while memory is built |
-| 5 | **Memory across runs**: Markdown memory (generic vs per-app), end-of-run update checked against the trace, `--memory cold / warm / transfer`, before/after diff per run | ~6 | ✅ Done | Improvement across runs, warm vs cold |
-| 6 | **Scripted crawler baseline**: links, console/network, accessibility, form fuzz; same findings format | ~4 | | Required configuration |
-| 7 | **Generic login + second app (OpenProject)**; the bug chat plants ~5 bugs | ~4 | | Transfer to a second app |
-| 8 | **Run viewer page, one-page QA summary, the two charts** | ~3 | | Explicitly required |
-| 9 | **Docker one-command run** | ~2 | | "runs unattended from one command in a container" |
-| 10 | **Evaluation runs, hand triage, README results** | ~3 hands-on + ~7 machine | | The deliverable |
+**Totals:** ~8-11 h of building, ~4 h of unattended runs, ~3 h of your triage, ~$75-80 in model costs.
 
-About 20 h of building left. Every run must use the final agent code (same tools and prompt), which is why the naive runs start only after step 3, and cold/warm runs only after step 5.
+**Order of dependencies:** A -> B -> C (with D in parallel) -> E -> F and G -> I. H can happen any time after B.
 
-### Run plan
-| Block | Runs | Snapshot | Can start after |
-|---|---|---|---|
-| Naive | 3 | v1 | Step 3 |
-| Cold | 3 | v1 | Step 5 |
-| Warm (after 1 unscored warm-up), also the learning curve | 3+ | v1 | Step 5 |
-| Crawler | 3 | v1 | Step 6 |
-| v2: warm vs cold | 1–2 each | v2 | Step 5 |
-| Second app: cold vs transfer | 1–2 each | OpenProject seeded | Step 7 |
-
-About 15–18 model runs at up to $3 each (~$45–55).
+## Open questions
+- Does the bug chat already have an **OpenProject brief and answer key** (same Markdown table format), or does it still need to write them?
+- Is there a **deadline**? If time gets short, cut in this order: Docker (document the host run instead), v2 down to 1 run each, second app down to 1 run each. Never cut the four v1 configurations, hand triage, or the charts.
 
 ## Key decisions behind the plan
-
-| Topic | Decision | Why (short) |
-|---|---|---|
-| Second app | **OpenProject Community 18** on port 8081, single container. Fallback: **Odoo 18** if OpenProject is not running within ~1 h | Real roles and per-role workflows, checkable numbers, bugs plantable from admin screens without code, different domain but shared web patterns. Plane/Zammad too heavy; Twenty/Metabase gate permissions behind paid tiers; Saleor doubles scope; Odoo is another ERP |
-| Memory | Markdown files, one entry per line, **generic** vs **per-app**, line caps. Updated by **one reflection call at the end of each run** whose edits must cite real successful trace steps (checked in code). Read as a cached `<memory>` block, framed as "hints, verify first" | Readable, diffable, bounded (spec). No mid-run memory tool: it costs steps and breaks the cache |
-| Honest warm vs cold | Re-found *own past findings* (regression) reported separately from new ones | Shows how much of the warm gain is app knowledge vs remembered answers |
-| Naive baseline | Same loop, tools, model, budget and caps; prompt exactly "test this app and report bugs" (D2) | The spec's baseline; tools made app-neutral so they leak nothing |
-| Finishing early | One nudge for every configuration when >25% of budget and time remain (D4) | Same rule for all; the agent can still end early by confirming |
-| Crawler baseline | Plain Playwright reusing the agent's login; per-role link discovery; console/page errors, ≥400 responses, axe, broken links, seeded-random form fuzz; same `findings.json` | Identical scoring with the agents |
-| Scoring | Hand triage per run, outside the repo next to the key; deterministic scorer; ids only in committed scores (D3) | Spec requires hand triage; ground truth stays unreadable |
-| Charts / viewer | Hand-written SVG; one self-contained HTML per run | No dependencies, renders on GitHub |
-| Docker | Compose service on the Playwright image with the Docker socket mounted; host run stays as fallback | Reset must control the ERPNext containers |
+See `docs/decisions.md` (D1-D10) for the options compared and trade-offs. Second app: OpenProject Community 18 on port 8081 (single container, real roles, admin-plantable bugs); fallback Odoo 18.
