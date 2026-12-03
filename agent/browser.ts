@@ -84,7 +84,7 @@ export class BrowserSessions {
     });
   }
 
-  // ERPNext is a single-page app that keeps loading after clicks; wait briefly for it to go quiet.
+  // Single-page apps keep loading after clicks; wait briefly for the network to go quiet.
   async settle() {
     await this.page().waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => {});
   }

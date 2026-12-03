@@ -2,6 +2,7 @@ import { generateText, hasToolCall, isStepCount } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { execSync } from "node:child_process";
 import { parseArgs } from "node:util";
 import { MODEL_ID } from "./config.js";
 import { BrowserSessions } from "./browser.js";
@@ -13,9 +14,15 @@ import { FindingStore } from "./findings.js";
 const { values: args } = parseArgs({
   options: {
     "run-id": { type: "string" },
-    budget: { type: "string", default: "1.00" },
-    minutes: { type: "string", default: "15" },
-    "max-steps": { type: "string", default: "80" },
+    // agent = our agent (brief + QA instructions); naive = the spec's baseline: same model,
+    // tools, budget and caps, but only the prompt "test this app and report bugs".
+    config: { type: "string", default: "agent" },
+    target: { type: "string", default: "erpnext" },
+    // Which database snapshot the app was reset to (recorded for scoring; reset is done by the harness).
+    snapshot: { type: "string", default: "unknown" },
+    budget: { type: "string", default: "3.00" },
+    minutes: { type: "string", default: "25" },
+    "max-steps": { type: "string", default: "150" },
     task: { type: "string" },
     headed: { type: "boolean", default: false },
     overwrite: { type: "boolean", default: false },
@@ -36,19 +43,27 @@ const BUDGET_USD = Number(args.budget);
 const RESERVE_USD = BUDGET_USD * 0.05; // kept back so a stop never overshoots the budget
 const TIME_CAP_MS = Number(args.minutes) * 60_000;
 const MAX_STEPS = Number(args["max-steps"]);
+const CONFIG = args.config;
+if (CONFIG !== "agent" && CONFIG !== "naive") throw new Error(`--config must be "agent" or "naive", got "${CONFIG}"`);
+if (args.target !== "erpnext") throw new Error(`Only --target erpnext is set up so far`);
+if (CONFIG === "naive" && args.task) throw new Error("The naive baseline always uses the spec's single prompt; --task is not allowed");
+
+const NAIVE_PROMPT = "test this app and report bugs";
 const TASK =
-  args.task ??
-  "Log in as the Sales User and create a Quotation for Test Customer: 3 x Test Item at a rate of 123.45. Save and submit it, confirm its status, then call finish.";
+  CONFIG === "naive"
+    ? NAIVE_PROMPT
+    : (args.task ??
+      "Test the application described in the product brief. Complete each key journey as the roles shown, try what real users do along the way, and report every defect you confirm. When you have covered what you can, call finish with a summary of what you tested and what you would test next.");
 
 const brief = readFileSync("target/brief.md", "utf8");
-const SYSTEM = `You are a QA tester exploring a web application black-box, through a real browser, the way a careful human tester would.
+// Mechanics of the tools (refs, snapshots, cleared history) live in the tool descriptions,
+// so the naive baseline gets them too. This prompt holds only our agent's testing approach.
+const AGENT_SYSTEM = `You are a QA tester exploring a web application black-box, through a real browser, the way a careful human tester would.
 You may only use the provided tools. You cannot see source code, databases or server logs.
 
 How to work:
-- Act one step at a time. After each action you get the result, any new console/network errors, and a snapshot of the page.
-- Refer to elements by the ref shown in the latest snapshot (e.g. e42). Refs change after the page changes, so always use the newest snapshot.
+- Act one step at a time and read each result before deciding the next action.
 - If an action fails, read the error and try another way before giving up.
-- To save cost, page snapshots older than your last few actions are cleared from this conversation. If you notice something you may need later (a useful link, a search bar, a document number), say so in your intent. You can always take a fresh snapshot.
 - Fill in "intent" honestly: say what you are checking, not just what you are clicking.
 - When the task is done, or clearly cannot be done, call finish with a short summary.
 
@@ -62,6 +77,17 @@ Reporting defects:
 <product_brief>
 ${brief}
 </product_brief>`;
+const SYSTEM = CONFIG === "agent" ? AGENT_SYSTEM : undefined;
+
+// Exact code version of this run; "-dirty" if there were uncommitted changes.
+const GIT_SHA = (() => {
+  try {
+    const sha = execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim();
+    return execSync("git status --porcelain -- agent", { encoding: "utf8" }).trim() ? `${sha}-dirty` : sha;
+  } catch {
+    return "unknown";
+  }
+})();
 
 const trace = new Trace(runId);
 const findings = new FindingStore(trace.dir);
@@ -177,9 +203,15 @@ try {
   // The summary is written without a model call, so a report exists even when the budget is gone.
   trace.writeJson("summary.json", {
     run_id: runId,
+    config: CONFIG,
+    target: args.target,
+    snapshot: args.snapshot,
+    git_sha: GIT_SHA,
     model: MODEL_ID,
     task: TASK,
     budget_usd: BUDGET_USD,
+    time_cap_min: Number(args.minutes),
+    max_steps: MAX_STEPS,
     spent_usd: Number(spent.toFixed(4)),
     steps: rec.step,
     stop_reason: stopReason,
