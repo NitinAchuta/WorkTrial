@@ -3,7 +3,7 @@ import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import type { Server } from "node:http";
-import { BrowserSessions } from "../agent/browser.js";
+import { BrowserSessions, compactSnapshot } from "../agent/browser.js";
 import { explainActionError } from "../agent/tools.js";
 import { html, refOf, startFakeApp } from "./fake-app.js";
 
@@ -40,6 +40,22 @@ test("turns refs into stable role + name locators, with an index for duplicates"
   const l = browser.describe(saves[1])!;
   await browser.page().getByRole("button", { name: l.name, exact: true }).nth(l.nth).click();
   assert.equal(await browser.page().evaluate(() => (window as any).hit), 2);
+});
+
+test("compacts snapshots by dropping only bare wrappers and re-indenting their children", () => {
+  const full = [
+    "- generic [active] [ref=e1]:",
+    "  - generic [ref=e2]:",
+    "    - generic [ref=e3]:",
+    '      - textbox "Customer" [ref=e4]',
+    "      - generic [ref=e5]: Total 392.57",
+    "    - generic [ref=e6] [cursor=pointer]",
+    '  - button "Save" [ref=e7]',
+  ].join("\n");
+  assert.equal(
+    compactSnapshot(full),
+    ['- textbox "Customer" [ref=e4]', "- generic [ref=e5]: Total 392.57", "- generic [ref=e6] [cursor=pointer]", '- button "Save" [ref=e7]'].join("\n"),
+  );
 });
 
 test("explains why an action failed instead of only 'Timeout exceeded'", async () => {

@@ -26,6 +26,28 @@ const SNAPSHOT_LINE = /^\s*- (\w+)(?: "((?:[^"\\]|\\.)*)")?/;
 const UNNAMEABLE_ROLES = new Set(["generic", "text", "group", "none", "paragraph"]);
 const unescapeName = (s: string) => s.replace(/\\(.)/g, "$1");
 
+// A container with no name, no text and nothing to click: pure nesting.
+const BARE_WRAPPER = /^- generic(?: \[(?:ref=[^\]]+|active)\])*:?$/;
+
+// Removes bare wrapper lines and re-indents their children one level up, so deep <div> nesting
+// stops inflating every page. Anything with text, a name, a state or a click cursor is kept with
+// its ref, so the agent can still read and act on everything it could before.
+export function compactSnapshot(snap: string): string {
+  const out: string[] = [];
+  const dropped: number[] = []; // depths of removed wrappers that are ancestors of the current line
+  for (const line of snap.split("\n")) {
+    const depth = (line.length - line.trimStart().length) / 2;
+    while (dropped.length && dropped[dropped.length - 1] >= depth) dropped.pop();
+    const text = line.trim();
+    if (BARE_WRAPPER.test(text)) {
+      dropped.push(depth);
+      continue;
+    }
+    out.push("  ".repeat(Math.max(0, depth - dropped.length)) + text);
+  }
+  return out.join("\n");
+}
+
 // Owns the browser, one isolated context per role, and the event buffers that
 // feed each trace step's observation.
 export class BrowserSessions {
@@ -149,7 +171,8 @@ export class BrowserSessions {
     const snap = await page.ariaSnapshot({ mode: "ai" });
     this.lastSnapshot = snap; // full, untruncated: used to turn refs into stable locators
     const header = `URL: ${page.url()}\nTitle: ${await page.title()}\n`;
-    return header + (snap.length > SNAPSHOT_CHAR_LIMIT ? snap.slice(0, SNAPSHOT_CHAR_LIMIT) + "\n... (truncated)" : snap);
+    const compact = compactSnapshot(snap);
+    return header + (compact.length > SNAPSHOT_CHAR_LIMIT ? compact.slice(0, SNAPSHOT_CHAR_LIMIT) + "\n... (truncated)" : compact);
   }
 
   locator(ref: string) {

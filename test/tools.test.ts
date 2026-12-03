@@ -73,6 +73,24 @@ test("finish is nudged once when most of the budget is left, then accepted", asy
   assert.equal(d.gate.accepted, true);
 });
 
+test("finish is refused every time while journeys remain unattempted and time is left", async () => {
+  const cov = await toolDriver("finish-coverage");
+  for (let n = 0; n < 3; n++) {
+    const out = await cov.call("finish", { summary: "done", journeys_completed: ["J1"], journeys_not_attempted: ["J2", "J3"] });
+    assert.match(out, /Not finished: J2, J3 not attempted yet\. Continue with J2\./);
+    assert.equal(cov.rec.current!.outcome, "finish_refused");
+    assert.equal(cov.gate.accepted, false);
+  }
+  // Once every journey has been attempted, the usual single nudge applies, then finish is accepted.
+  assert.match(await cov.call("finish", { summary: "done", journeys_completed: ["J1", "J2", "J3"] }), /Not finished yet\./);
+  assert.match(await cov.call("finish", { summary: "done", journeys_completed: ["J1", "J2", "J3"] }), /Run finished/);
+  await cov.close();
+
+  const low = await toolDriver("finish-coverage-low", { usd: 0.3, minutes: 3, budgetShare: 0.1, timeShare: 0.12 });
+  assert.match(await low.call("finish", { summary: "out of budget", journeys_not_attempted: ["J3"] }), /Run finished/, "low budget always allows finishing");
+  await low.close();
+});
+
 test("finish is accepted at once when little budget is left", async () => {
   const low = await toolDriver("finish-low", { usd: 0.3, minutes: 3, budgetShare: 0.1, timeShare: 0.12 });
   assert.match(await low.call("finish", { summary: "done" }), /Run finished/);
