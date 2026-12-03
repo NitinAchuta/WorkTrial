@@ -42,6 +42,8 @@ export class StepRecorder {
   // Recent steps' observations, so a finding's evidence can be attached without the model retyping it.
   history: { step: number; observation: Observation }[] = [];
   actions: RecordedAction[] = [];
+  // Outcome and result text of every step, so finish can check a "blocked" journey's evidence.
+  outcomes = new Map<number, { outcome: string; result: string; errors: string[] }>();
   take() {
     const r = this.current;
     this.current = null;
@@ -88,6 +90,10 @@ export async function clickTimes(target: Locator, times: number): Promise<string
       ? `Clicked ${times} times; ${missed.join("; ")} (the element was gone or not clickable).`
       : `Clicked ${times} times in quick succession.`;
 }
+
+// "Blocked" reasons that are the harness's job, not the app's, and evidence that the app stopped the agent.
+const HARNESS_REASONS = /budget|cost|money|spend|time ?(cap|limit|left|ran out)|minutes|context|snapshot|page size|too large|very large|token/i;
+const APP_STOPPED = /not permitted|permission|denied|not allowed|cannot|can't|error|failed|invalid|mandatory|required|refused|blocked|not found|missing|disabled/i;
 
 // Share of budget and time that must remain for a finish call to be nudged.
 const NUDGE_SHARE = 0.25;
@@ -148,6 +154,7 @@ export function buildTools(
     // The trace keeps exactly what the model was told, minus the (large) page snapshot.
     rec.current = { phase: input.phase, intent: input.intent, action, observation, outcome, result, finding_ids: [] };
     rec.remember(observation);
+    rec.outcomes.set(rec.step, { outcome, result, errors: [...observation.console_errors, ...observation.failed_requests] });
     const snap = withSnapshot && browser.activeRole ? await browser.snapshot().catch((e) => `(snapshot failed: ${e.message})`) : "";
     return [`[step ${rec.step}] ${result}`, ...signals, snap].filter(Boolean).join("\n\n");
   }
@@ -393,23 +400,41 @@ export function buildTools(
             z.object({
               id: z.string().describe("Journey id from the brief, e.g. J1."),
               status: z.enum(["completed", "blocked"]),
-              note: z.string().default("").describe("For blocked: what stopped you."),
+              note: z.string().default("").describe("For blocked: what in the app stopped you."),
+              evidence_step: z
+                .number()
+                .int()
+                .nullable()
+                .default(null)
+                .describe("For blocked: the [step N] where the app stopped you (an error, a refusal, a missing control)."),
             }),
           )
           .default([])
           .describe(
-            "Status of each key journey in the brief: completed, or blocked with the reason. A journey left out counts as not attempted; finishing is refused while any are not attempted and there is still time.",
+            "Status of each key journey in the brief: completed, or blocked by the app (with the reason and the step that shows it). A journey left out counts as not attempted; finishing is refused while any are not attempted and there is still time.",
           ),
       }),
       execute: async (i) => {
         const left = remaining();
         const plenty = left.budgetShare > NUDGE_SHARE && left.timeShare > NUDGE_SHARE;
         // The journey list comes from the brief, not from the agent: anything it doesn't account
-        // for (completed, or blocked with a reason) counts as not attempted.
+        // for counts as not attempted. "Blocked" must be the app stopping it, shown by a real step;
+        // budget, time and page size are the harness's job and never count as blockers.
         const claims = new Map((i.journeys ?? []).map((j) => [j.id.trim().toUpperCase(), j]));
+        const problems = new Map<string, string>();
         const accounted = (id: string) => {
           const c = claims.get(id);
-          return !!c && (c.status === "completed" || !!c.note?.trim());
+          if (!c) return false;
+          if (c.status === "completed") return true;
+          const note = c.note?.trim() ?? "";
+          const evidence = c.evidence_step != null ? rec.outcomes.get(c.evidence_step) : undefined;
+          if (!note) problems.set(id, "blocked needs a reason");
+          else if (HARNESS_REASONS.test(note)) problems.set(id, "budget, time and page size are handled for you and are not blockers");
+          else if (!evidence) problems.set(id, "blocked needs evidence_step: a step in this run where the app stopped you");
+          else if (!(evidence.outcome === "action_error" || evidence.errors.length || APP_STOPPED.test(evidence.result)))
+            problems.set(id, `step ${c.evidence_step} shows no error or refusal from the app`);
+          else return true;
+          return false;
         };
         const completed = journeys.filter((id) => claims.get(id)?.status === "completed");
         const notAttempted = journeys.filter((id) => !accounted(id));
@@ -421,12 +446,18 @@ export function buildTools(
         if (nudge) gate.nudged = true;
         if (!refuse && !nudge) gate.accepted = true;
         const planReminder = gate.plan.length ? `\nYour test plan was:\n- ${gate.plan.join("\n- ")}` : "";
+        const why = [...problems].map(([id, p]) => `\n- ${id}: ${p}`).join("");
         const message = refuse
-          ? `Not finished: ${notAttempted.join(", ")} not attempted yet (each journey needs status completed, or blocked with the reason). Continue with ${notAttempted[0]}.${planReminder}`
+          ? `Not finished: ${notAttempted.join(", ")} not attempted yet (each journey needs status completed, or blocked by the app with evidence_step). Continue with ${notAttempted[0]}.${why}${planReminder}`
           : nudge
             ? "Not finished yet. Continue testing what you have not covered, or call finish again to confirm you are done."
             : "Run finished.";
-        const covered = `completed: ${completed.join(", ") || "none"}; not attempted: ${notAttempted.join(", ") || "none"}`;
+        // The trace keeps every journey's claimed status, reason and evidence step.
+        const claimed = journeys.map((id) => {
+          const c = claims.get(id);
+          return c ? `${id}=${c.status}${c.note ? ` (${c.note.slice(0, 80)}${c.evidence_step != null ? `, step ${c.evidence_step}` : ""})` : ""}` : `${id}=missing`;
+        });
+        const covered = `completed: ${completed.join(", ") || "none"}; not attempted: ${notAttempted.join(", ") || "none"}${claimed.length ? `; claimed: ${claimed.join("; ")}` : ""}`;
         const out = await act(i, { type: "finish", target: covered, value: i.summary }, async () => message, refuse || nudge);
         if (rec.current) rec.current.outcome = refuse ? "finish_refused" : nudge ? "finish_nudged" : "finished";
         return out;

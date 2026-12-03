@@ -31,6 +31,9 @@ const { values: args } = parseArgs({
     // cold = no memory read or written (default, so test runs never touch evaluation memory);
     // warm = read memory before the run and update it after. The naive baseline never uses memory.
     memory: { type: "string", default: "cold" },
+    // Model and effort can be varied per run (Phase 2 experiments); every run records what it used.
+    model: { type: "string" },
+    effort: { type: "string", default: "medium" },
     "memory-dir": { type: "string", default: "memory" },
   },
 });
@@ -58,6 +61,11 @@ if (CONFIG === "naive" && args.memory === "warm") throw new Error("The naive bas
 const MEMORY_MODE = CONFIG === "naive" ? "none" : args.memory;
 const memory = MEMORY_MODE === "warm" ? new MemoryStore(args["memory-dir"]!, args.target!) : null;
 const memoryBefore = memory ? cloneStore(memory) : null;
+
+const MODEL = args.model ?? MODEL_ID;
+const EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const;
+const EFFORT = args.effort as (typeof EFFORTS)[number];
+if (!EFFORTS.includes(EFFORT)) throw new Error(`--effort must be one of ${EFFORTS.join(", ")}`);
 
 const NAIVE_PROMPT = "test this app and report bugs";
 const TASK =
@@ -158,7 +166,7 @@ await browser.start({ headed: args.headed });
 try {
   for (;;) {
     const result = await generateText({
-      model: anthropic(MODEL_ID),
+      model: anthropic(MODEL),
       system: SYSTEM,
       messages,
       tools,
@@ -170,7 +178,7 @@ try {
       providerOptions: {
         anthropic: {
           cacheControl: { type: "ephemeral" }, // cache the growing conversation prefix
-          effort: "medium",
+          effort: EFFORT,
           disableParallelToolUse: true, // one action per step keeps the trace one-to-one
           // Server-side context editing: once the prompt passes 70k tokens, clear old tool
           // results (stale page snapshots), keeping the 3 most recent. Each clearing breaks
@@ -197,8 +205,8 @@ try {
         return {};
       },
       onStepFinish: async (step) => {
-        const modelId = step.response.modelId ?? MODEL_ID;
-        const cost = costUsd(MODEL_ID, step.usage);
+        const modelId = step.response.modelId ?? MODEL;
+        const cost = costUsd(MODEL, step.usage);
         spent += cost;
         maxStepCost = Math.max(maxStepCost, cost);
         const t = tokenBreakdown(step.usage);
@@ -269,7 +277,7 @@ try {
   let memorySummary: Record<string, unknown> = { mode: MEMORY_MODE };
   if (memory && memoryBefore && !stopReason.startsWith("error")) {
     try {
-      const r = await reflect({ modelId: MODEL_ID, store: memory, runId, traceFile: join(trace.dir, "trace.jsonl"), findings: findings.findings });
+      const r = await reflect({ modelId: MODEL, store: memory, runId, traceFile: join(trace.dir, "trace.jsonl"), findings: findings.findings });
       const stats = memory.apply(r.ops, runId);
       memory.save();
       memory.snapshot(join(trace.dir, "memory_after"));
@@ -323,7 +331,8 @@ try {
     target: args.target,
     snapshot: args.snapshot,
     git_sha: GIT_SHA,
-    model: MODEL_ID,
+    model: MODEL,
+    effort: EFFORT,
     task: TASK,
     budget_usd: BUDGET_USD,
     time_cap_min: Number(args.minutes),

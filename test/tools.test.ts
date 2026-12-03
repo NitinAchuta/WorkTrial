@@ -86,8 +86,23 @@ test("finish is refused every time while journeys remain unattempted and time is
     assert.equal(cov.rec.current!.outcome, "finish_refused");
     assert.equal(cov.gate.accepted, false);
   }
+  // "Blocked" must be the app stopping the agent, shown by a real step; harness reasons don't count.
+  assert.match(
+    await cov.call("finish", { summary: "done", journeys: [{ id: "J1", status: "completed" }, { id: "J2", status: "blocked", note: "page snapshots very large, used up my budget" }, { id: "J3", status: "completed" }] }),
+    /J2: budget, time and page size are handled for you and are not blockers/,
+  );
+  assert.match(
+    await cov.call("finish", { summary: "done", journeys: [{ id: "J1", status: "completed" }, { id: "J2", status: "blocked", note: "Cancel button missing" }, { id: "J3", status: "completed" }] }),
+    /J2: blocked needs evidence_step/,
+  );
+  const okStep = (await cov.call("snapshot")).match(/\[step (\d+)\]/)![1]; // a step where nothing went wrong
+  assert.match(
+    await cov.call("finish", { summary: "done", journeys: [{ id: "J1", status: "completed" }, { id: "J2", status: "blocked", note: "Cancel button missing", evidence_step: Number(okStep) }, { id: "J3", status: "completed" }] }),
+    new RegExp(`J2: step ${okStep} shows no error or refusal from the app`),
+  );
+  const errStep = (await cov.call("click", { ref: "e999" })).match(/\[step (\d+)\]/)![1]; // the app (here: a missing element) stopped it
   // Every journey accounted for: the usual single nudge applies, then finish is accepted.
-  const all = [{ id: "J1", status: "completed" }, { id: "J2", status: "blocked", note: "Cancel button missing" }, { id: "J3", status: "completed" }];
+  const all = [{ id: "J1", status: "completed" }, { id: "J2", status: "blocked", note: "Cancel button missing", evidence_step: Number(errStep) }, { id: "J3", status: "completed" }];
   assert.match(await cov.call("finish", { summary: "done", journeys: all }), /Not finished yet\./);
   assert.match(await cov.call("finish", { summary: "done", journeys: all }), /Run finished/);
   await cov.close();
