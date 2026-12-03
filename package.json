@@ -13,7 +13,9 @@
     "triage": "tsx harness/triage.ts",
     "validate-replays": "tsx harness/validate-replays.ts",
     "score": "tsx harness/score.ts",
-    "test": "node --import tsx --import ./test/env.ts --test --test-concurrency=1 --test-timeout=60000 test/*.test.ts"
+    "test": "node --import tsx --import ./test/env.ts --test --test-concurrency=1 --test-timeout=60000 test/*.test.ts",
+    "report": "tsx harness/report.ts",
+    "charts": "tsx harness/charts.ts"
   },
   "repository": {
     "type": "git",
