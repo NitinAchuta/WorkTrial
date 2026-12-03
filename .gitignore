@@ -2,3 +2,12 @@ node_modules/
 .env
 frappe_docker/
 runs/dev/
+
+# LaTeX build output (brief.md is the source of truth)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+target/*.pdf

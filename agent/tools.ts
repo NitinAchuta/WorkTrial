@@ -19,6 +19,7 @@ export type StepRecord = {
   action: { type: string; target: string | null; value: string | null };
   observation: Observation;
   outcome: string;
+  result: string;
 };
 
 // Collects what happened during the current model step so run.ts can join it with token usage.
@@ -35,6 +36,23 @@ export class StepRecorder {
   }
 }
 
+// Playwright explains *why* an action failed deep in its call log; the first line only says
+// "Timeout exceeded". Turn the cause into advice the model can act on, on any app.
+export function explainActionError(e: unknown): string {
+  const msg = String((e as Error)?.message ?? e).replace(/\x1b\[[0-9;]*m/g, "");
+  const first = msg.split("\n")[0];
+  const blocker = msg.match(/-\s+(<.*?>.*?)\s+intercepts pointer events/);
+  if (blocker)
+    return `ERROR: ${first} The target is covered by another element: ${blocker[1].slice(0, 200)}. An open dialog, popup or overlay is probably in the way. Close it first (its close button or Escape), then retry.`;
+  if (msg.includes("element is not visible"))
+    return `ERROR: ${first} The element exists but is not visible. It may be inside a collapsed section, another tab, or a menu that must be opened first.`;
+  if (msg.includes("element is not enabled"))
+    return `ERROR: ${first} The element is disabled. Something else probably has to be filled in or done first.`;
+  if (/aria-ref=/.test(msg) && !msg.includes("resolved to"))
+    return `ERROR: ${first} That ref no longer exists; the page changed since your snapshot. Take a fresh snapshot and use the new ref.`;
+  return `ERROR: ${first}`;
+}
+
 export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir: string) {
   async function act(
     input: { phase: string; intent: string },
@@ -49,16 +67,17 @@ export function buildTools(browser: BrowserSessions, rec: StepRecorder, shotsDir
       result = (await run()) ?? "done";
       await browser.settle();
     } catch (e) {
-      result = `ERROR: ${(e as Error).message.split("\n")[0]}`;
+      result = explainActionError(e);
       outcome = "action_error";
     }
     const observation = await browser.observe(shotsDir, rec.step);
-    rec.current = { phase: input.phase, intent: input.intent, action, observation, outcome };
 
     const signals = [
       observation.console_errors.length ? `Console errors:\n- ${observation.console_errors.join("\n- ")}` : "",
       observation.failed_requests.length ? `Failed requests:\n- ${observation.failed_requests.join("\n- ")}` : "",
     ].filter(Boolean);
+    // The trace keeps exactly what the model was told, minus the (large) page snapshot.
+    rec.current = { phase: input.phase, intent: input.intent, action, observation, outcome, result };
     const snap = withSnapshot && browser.activeRole ? await browser.snapshot().catch((e) => `(snapshot failed: ${e.message})`) : "";
     return [result, ...signals, snap].filter(Boolean).join("\n\n");
   }

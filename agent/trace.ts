@@ -14,6 +14,8 @@ export type TraceStep = {
     screenshot: string | null;
     console_errors: string[];
     failed_requests: string[];
+    // What the tool told the model after the action (page snapshot omitted).
+    result: string | null;
   };
   model_call: {
     model: string;
