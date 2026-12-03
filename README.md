@@ -10,10 +10,10 @@ The agent may use the browser, the page's console and network traffic, and the b
 |---|---|
 | Product brief (`target/brief.md`) | Done. Every journey, number and rule verified against the live app as the real role users |
 | Clean ERPNext baseline + one-command reset | Done (`harness/setup-baseline.ts`, `harness/reset.ts`) |
-| Agent loop, browser tools, structured trace, budget/time/step stops | Done (Milestone 1: creates a quotation as the Sales user) |
-| Finding reports + replay scripts | Planned |
-| Memory across runs | Planned |
-| Baselines (naive agent, scripted crawler) and evaluation harness | Planned |
+| Agent loop, browser tools, structured trace, budget/time/step stops | Done |
+| Finding reports + replay scripts | Done (`report_finding`, `npm run replay`) |
+| Naive baseline (`--config naive`) and scoring harness | Done |
+| Memory, scripted crawler, second app | Planned |
 | HTML run viewer, Docker one-command run | Planned |
 
 ## Architecture
@@ -93,6 +93,17 @@ Each run writes `runs/<run_id>/`:
 - `trace.jsonl`: one line per step with the fields the trial requires (`run_id, step, ts, phase, intent, action, observation, model_call, budget_remaining_usd, outcome, finding_ids`), plus `observation.result` (exactly what the tool told the model, minus the page snapshot) and `model_call.cache_write_tokens`.
 - `shots/NNN.png`: a screenshot after every step.
 - `summary.json`: spend, steps, stop reason and the agent's final summary. It is written without a model call, so it exists even when the budget runs out.
+
+## Evaluation
+
+```bash
+npm run eval -- --plan eval/plan.json            # reset + run + journey check for every planned run (resumable)
+npm run validate-replays [-- --clean-check]      # replay every finding on its run's snapshot (and on clean)
+npm run triage -- --key <answer-key folder>      # blank verdict files per run, written next to the key
+npm run score -- --key <answer-key folder>       # metrics per run and per group -> eval/score.json
+```
+
+A plan lists runs as `{ "id": "eval/cold_1", "config": "agent" | "naive", "snapshot": "v1", "args": [] }`; the name before `_<n>` is the group. The answer key folder must be outside the repo and contain the key as `bugs.json` (an array of `{ "id", "snapshots": ["v1", ...] }`) or as a Markdown table with an `ID` column and one column per snapshot (`v1`, `v2`; `x` or ✓ = active, blank or `fixed` = not); only those columns are read; the scorer refuses paths inside the repo. Scoring rules: [docs/decisions.md, D3](docs/decisions.md#d3-how-runs-are-scored-2026-12-03).
 
 ## Design decisions
 
