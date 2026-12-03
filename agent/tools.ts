@@ -155,7 +155,7 @@ export function buildTools(
     rec.current = { phase: input.phase, intent: input.intent, action, observation, outcome, result, finding_ids: [] };
     rec.remember(observation);
     rec.outcomes.set(rec.step, { outcome, result, errors: [...observation.console_errors, ...observation.failed_requests] });
-    const snap = withSnapshot && browser.activeRole ? await browser.snapshot().catch((e) => `(snapshot failed: ${e.message})`) : "";
+    const snap = withSnapshot && browser.activeRole ? await browser.snapshot(action.type === "snapshot" ? "full" : "auto").catch((e) => `(snapshot failed: ${e.message})`) : "";
     return [`[step ${rec.step}] ${result}`, ...signals, snap].filter(Boolean).join("\n\n");
   }
 
@@ -258,7 +258,7 @@ export function buildTools(
     }),
     snapshot: tool({
       description:
-        "Re-read the current page, e.g. after something finished loading. Every action already returns its result, any new console/network errors and the updated page snapshot. Snapshots older than your last few actions are removed from the conversation, so mention anything you will need later in your intent.",
+        "Re-read the whole current page, e.g. after something finished loading. Every action already returns its result and any new console/network errors, plus either the full page or, when you stay on the same page, only the lines that changed (use this tool to see everything). Snapshots older than your last few actions are removed from the conversation, so mention anything you will need later in your intent.",
       inputSchema: z.object(base),
       execute: async (i) => act(i, { type: "snapshot", target: null, value: null }, async () => "Current page:"),
     }),

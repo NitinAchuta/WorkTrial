@@ -22,7 +22,7 @@ const { values: args } = parseArgs({
     target: { type: "string", default: "erpnext" },
     // Which database snapshot the app was reset to (recorded for scoring; reset is done by the harness).
     snapshot: { type: "string", default: "unknown" },
-    budget: { type: "string", default: "3.00" },
+    budget: { type: "string", default: "5.00" },
     minutes: { type: "string", default: "25" },
     "max-steps": { type: "string", default: "150" },
     task: { type: "string" },
@@ -33,7 +33,7 @@ const { values: args } = parseArgs({
     memory: { type: "string", default: "cold" },
     // Model and effort can be varied per run (Phase 2 experiments); every run records what it used.
     model: { type: "string" },
-    effort: { type: "string", default: "medium" },
+    effort: { type: "string", default: "high" },
     "memory-dir": { type: "string", default: "memory" },
   },
 });
@@ -181,7 +181,7 @@ try {
           effort: EFFORT,
           disableParallelToolUse: true, // one action per step keeps the trace one-to-one
           // Server-side context editing: once the prompt passes 70k tokens, clear old tool
-          // results (stale page snapshots), keeping the 3 most recent. Each clearing breaks
+          // results (stale page snapshots), keeping the 4 most recent. Each clearing breaks
           // the prompt cache, so it clears rarely and in big chunks: a 30k trigger cleared
           // every ~3 steps and cost more than no clearing. clearAtLeast must stay below what
           // is clearable at the trigger (~70k minus ~22k kept), or the clearing is skipped.
@@ -191,7 +191,7 @@ try {
               {
                 type: "clear_tool_uses_20250919",
                 trigger: { type: "input_tokens", value: 70_000 },
-                keep: { type: "tool_uses", value: 3 },
+                keep: { type: "tool_uses", value: 4 }, // >= 1 full page is always among them (diffs come at most twice in a row)
                 clearAtLeast: { type: "input_tokens", value: 40_000 },
               },
             ],
