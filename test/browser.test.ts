@@ -3,7 +3,7 @@ import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import type { Server } from "node:http";
-import { BrowserSessions, compactSnapshot } from "../agent/browser.js";
+import { BrowserSessions, compactSnapshot, lineDiff } from "../agent/browser.js";
 import { explainActionError } from "../agent/tools.js";
 import { html, refOf, startFakeApp } from "./fake-app.js";
 
@@ -56,6 +56,21 @@ test("compacts snapshots by dropping only bare wrappers and re-indenting their c
     compactSnapshot(full),
     ['- textbox "Customer" [ref=e4]', "- generic [ref=e5]: Total 392.57", "- generic [ref=e6] [cursor=pointer]", '- button "Save" [ref=e7]'].join("\n"),
   );
+});
+
+test("on the same page, actions get only the changed lines; a full page comes back regularly", async () => {
+  await browser.page().goto("http://localhost:8099/desk");
+  const full = await browser.snapshot("full");
+  assert.match(full, /textbox "Customer"/);
+  await browser.locator(refOf(full, 'textbox "Customer"')).fill("Acme");
+  const d1 = await browser.snapshot("auto");
+  assert.match(d1, /Changes on this page since the previous snapshot/);
+  assert.match(d1, /^- textbox "Customer" \[ref=[a-z0-9]+\]$/m);
+  assert.match(d1, /^\+ textbox "Customer" (\[active\] )?\[ref=[a-z0-9]+\]: Acme$/m);
+  assert.ok(!d1.includes('button "Save"'), "unchanged lines are omitted");
+  assert.match(await browser.snapshot("auto"), /No visible change on the page/);
+  assert.match(await browser.snapshot("auto"), /button "Save"/, "after two diffs in a row the full page is sent again");
+  assert.deepEqual(lineDiff(["a", "b", "b"], ["b", "c"]), { added: ["c"], removed: ["a", "b"] });
 });
 
 test("explains why an action failed instead of only 'Timeout exceeded'", async () => {

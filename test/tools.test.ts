@@ -46,7 +46,8 @@ test("reload discards unsaved input", async () => {
   assert.ok(snap.includes("unsaved text"));
   const after = await d.call("reload");
   assert.match(after, /Reloaded \/order/);
-  assert.ok(!after.includes("unsaved text"));
+  assert.match(after, /^- textbox "Note".*unsaved text$/m, "the diff shows the unsaved text was removed");
+  assert.doesNotMatch(after, /^\+ .*unsaved text/m);
 });
 
 test("new_tab and switch_tab keep the same login and list the tabs", async () => {

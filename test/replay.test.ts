@@ -26,8 +26,9 @@ before(async () => {
   snap = await d.call("click", { ref: refOf(snap, 'link "New Order"') }); // 2
   await d.call("click", { ref: "e999" }); // 3: failed detour
   snap = await d.call("snapshot"); // 4
-  snap = await d.call("type", { ref: refOf(snap, 'textbox "Qty"'), text: "3" }); // 5
-  await d.call("click", { ref: refOf(snap, 'button "Save"') }); // 6
+  const page = snap; // full page from the snapshot step; refs stay valid while on this page
+  await d.call("type", { ref: refOf(page, 'textbox "Qty"'), text: "3" }); // 5 (result is a diff)
+  await d.call("click", { ref: refOf(page, 'button "Save"') }); // 6
   await d.call("report_finding", {
     phase: "review", title: "Order total omits 6% tax", severity: "major", category: "data", role: "sales",
     steps: ["Log in", "Open New Order", "Enter Qty 3", "Save"], expected: "Total 392.57", actual: "Total 370.35", confidence: 0.9,

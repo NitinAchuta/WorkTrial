@@ -26,6 +26,25 @@ const SNAPSHOT_LINE = /^\s*- (\w+)(?: "((?:[^"\\]|\\.)*)")?/;
 const UNNAMEABLE_ROLES = new Set(["generic", "text", "group", "none", "paragraph"]);
 const unescapeName = (s: string) => s.replace(/\\(.)/g, "$1");
 
+const MAX_DIFFS_IN_A_ROW = 2;
+const MAX_DIFF_SHARE = 0.4; // above this share of changed lines, a full page is clearer than a diff
+
+// Lines only in `after` (added) and only in `before` (removed), counting duplicates.
+export function lineDiff(before: string[], after: string[]) {
+  // Each line of one side "uses up" one identical line of the other; what is left over changed.
+  const unmatched = (lines: string[], other: string[]) => {
+    const available = new Map<string, number>();
+    for (const l of other) available.set(l, (available.get(l) ?? 0) + 1);
+    return lines.filter((l) => {
+      const n = available.get(l) ?? 0;
+      if (n === 0) return true;
+      available.set(l, n - 1);
+      return false;
+    });
+  };
+  return { added: unmatched(after, before), removed: unmatched(before, after) };
+}
+
 // A container with no name, no text and nothing to click: pure nesting.
 const BARE_WRAPPER = /^- generic(?: \[(?:ref=[^\]]+|active)\])*:?$/;
 
@@ -60,6 +79,8 @@ export class BrowserSessions {
   private requestStarts = new WeakMap<object, number>();
   private lastDocStatus: number | null = null;
   private lastSnapshot = "";
+  private lastView: { key: string; lines: string[] } | null = null; // what the agent was last shown
+  private diffsInARow = 0;
 
   // Headless by default (container); headed opens a visible, slowed-down window for watching locally.
   async start({ headed = false } = {}) {
@@ -166,12 +187,36 @@ export class BrowserSessions {
       .then(() => true, () => false);
   }
 
-  async snapshot(): Promise<string> {
+  // "full" returns the whole (compacted) page. "auto" returns only the lines that changed since the
+  // previous snapshot when the agent is still on the same page, which is most actions (typing a
+  // field changes a few lines but the page is thousands). A full page is sent again after
+  // navigation, after large changes, or after MAX_DIFFS_IN_A_ROW diffs, so a recent complete copy
+  // always remains within the tool results that context clearing keeps.
+  async snapshot(mode: "auto" | "full" = "full"): Promise<string> {
     const page = this.page();
     const snap = await page.ariaSnapshot({ mode: "ai" });
     this.lastSnapshot = snap; // full, untruncated: used to turn refs into stable locators
     const header = `URL: ${page.url()}\nTitle: ${await page.title()}\n`;
     const compact = compactSnapshot(snap);
+    const lines = compact.split("\n");
+    const s = this.sessions.get(this.active!)!;
+    const key = `${this.active}|${s.tab}|${page.url()}`;
+
+    if (mode === "auto" && this.lastView?.key === key && this.diffsInARow < MAX_DIFFS_IN_A_ROW) {
+      const { added, removed } = lineDiff(this.lastView.lines, lines);
+      if (added.length + removed.length <= Math.max(20, lines.length * MAX_DIFF_SHARE)) {
+        this.lastView = { key, lines };
+        this.diffsInARow++;
+        if (!added.length && !removed.length) return header + "(No visible change on the page.)";
+        return (
+          header +
+          "Changes on this page since the previous snapshot (unchanged parts omitted; use the snapshot tool for the full page):\n" +
+          [...removed.map((l) => `- ${l.trim().replace(/^- /, "")}`), ...added.map((l) => `+ ${l.trim().replace(/^- /, "")}`)].join("\n")
+        );
+      }
+    }
+    this.lastView = { key, lines };
+    this.diffsInARow = 0;
     return header + (compact.length > SNAPSHOT_CHAR_LIMIT ? compact.slice(0, SNAPSHOT_CHAR_LIMIT) + "\n... (truncated)" : compact);
   }
 

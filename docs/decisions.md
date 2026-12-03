@@ -204,3 +204,19 @@ Trade-off: the journey status is still self-reported; the harness's API-based jo
 
 ### D7 revised again (2026-12-03): "blocked" must be shown, not claimed
 In `probe_cold_4` / `probe_warm_4` both agents marked every journey `blocked` and finished at ~$0.45 of $3, one explaining that page snapshots "used up my budget". A blocked journey now needs an `evidence_step`: a step of this run with an action error, a console/network error, or a result showing the app refused or lacked something. Reasons about budget, time, context or page size are rejected, since the harness owns those. The trace now records every journey's claimed status, reason and evidence step.
+
+## D9. Send only what changed on the page; Sonnet at effort high, $5 per run (2026-12-03)
+
+### Problem
+In the best probe run (`probe5_sonnet_high`: 59 steps, $2.62, stopped by budget at 2/9 milestones) 95% of each step's cost was input: ~50k tokens read per step against ~230 written, because every action returned the whole page again even when typing one field changed two lines. The budget, not the agent's willingness, had become the limit.
+
+### Decision
+- **Diffs:** when the agent stays on the same page (same role, tab and URL), an action returns only the lines added and removed since the previous snapshot. A full page is sent after navigation, when more than ~40% of lines changed, on the explicit `snapshot` tool, and after two diffs in a row, so that a complete copy is always among the 4 most recent tool results kept by context clearing (raised from 3). Refs stay valid within a page, so earlier refs remain usable.
+- **Model settings:** Sonnet 5.5 at effort `high` for every configuration (Opus 5.5 did about as well per dollar at twice the token price; Sonnet at `high` never tried to stop early and used two roles). **$5 per run** for every model-driven configuration, up from $3, because $3 ran out partway through J1.
+
+### Result (measured on the real quotation form)
+Typing a customer: 20,312-character page → 1,106 characters received; picking it: 3,181; over a short sequence roughly half the reading.
+
+### Trade-offs accepted
+- The agent must combine a diff with the last full page it saw. If it loses track, the `snapshot` tool gives the full page.
+- Higher effort and budget raise the cost of the evaluation (~$75–100 instead of ~$50).
