@@ -1,0 +1,23 @@
+{
+  "run_id": "eval/naive_2",
+  "config": "naive",
+  "target": "erpnext",
+  "snapshot": "v1",
+  "git_sha": "c6d395e",
+  "model": "claude-sonnet-5-5",
+  "task": "test this app and report bugs",
+  "budget_usd": 3,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 0.0905,
+  "steps": 7,
+  "stop_reason": "completed",
+  "elapsed_s": 19,
+  "finish_summary": "I tested only as the sales user, and only lightly: I opened the Sales Order list and the new Sales Order form. I reported one finding (F-001, minor). The Sales Order list throws the JS error \"Cannot read properties of undefined (reading 'get_value')\" on load. Every page also logs a socket.io \"Invalid origin\" error. That one is probably an environment or configuration problem, so I did not file it separately. Saving the empty form left it unsaved and showed no error, which looks like normal validation, but I didn't check for an error message. I never created or submitted an order, and I did not test the stock or accounts roles.",
+  "findings": [
+    "F-001 [minor] JS page error on Sales Order list load: Cannot read properties of undefined (reading 'get_value')"
+  ],
+  "memory": {
+    "mode": "none"
+  }
+}

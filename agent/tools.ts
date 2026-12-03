@@ -72,6 +72,7 @@ export function explainActionError(e: unknown): string {
 
 // An action that takes longer than this to finish loading is called out to the model as slow.
 const SLOW_ACTION_MS = 3_000;
+const AUTOCOMPLETE_WAIT_MS = 600;
 
 // Clicks n times in immediate succession (milliseconds apart, no model call in between).
 // Later clicks may legitimately miss (the button became disabled or the page moved on); that's reported, not an error.
@@ -207,6 +208,9 @@ export function buildTools(
           async () => {
             const field = browser.locator(i.ref);
             await field.fill(i.text, { timeout: 8_000 });
+            // Autocomplete lists usually appear after a short debounce; let them render before the
+            // snapshot, so the refs the agent sees are the ones it can still click.
+            await browser.page().waitForTimeout(AUTOCOMPLETE_WAIT_MS);
             if (i.press_enter) await field.press("Enter");
           },
           true,
@@ -244,7 +248,7 @@ export function buildTools(
     }),
     snapshot: tool({
       description:
-        "Re-read the current page, e.g. after something finished loading. Every action already returns its result, any new console/network errors and the updated page snapshot. Snapshots older than your last few actions are cleared from the conversation to save cost, so mention anything you will need later in your intent.",
+        "Re-read the current page, e.g. after something finished loading. Every action already returns its result, any new console/network errors and the updated page snapshot. Snapshots older than your last few actions are removed from the conversation, so mention anything you will need later in your intent.",
       inputSchema: z.object(base),
       execute: async (i) => act(i, { type: "snapshot", target: null, value: null }, async () => "Current page:"),
     }),
