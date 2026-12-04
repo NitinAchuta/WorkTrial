@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import type { Page } from "playwright";
-import { BrowserSessions, findStable, type StableLocator } from "./browser.js";
+import { BrowserSessions, resolveStable, type StableLocator } from "./browser.js";
 import { ACCOUNTS, TARGET_NAME, type Role } from "./config.js";
 import { clickTimes } from "./tools.js";
 
@@ -127,7 +127,7 @@ async function evaluateCheck(check: ReplayCheck, page: Page, consoleErrors: stri
 
 async function perform(browser: BrowserSessions, a: ReplayAction) {
   const page = browser.page();
-  const find = (l: StableLocator) => findStable(page, l);
+  const find = (l: StableLocator) => resolveStable(page, l);
   switch (a.type) {
     case "login":
       if (browser.activeRole !== a.role) await browser.login(a.role); // the first login already happened
@@ -139,7 +139,7 @@ async function perform(browser: BrowserSessions, a: ReplayAction) {
       await page.goto(new URL(a.path, page.url()).toString());
       return;
     case "click":
-      await clickTimes(find(a.locator), a.times ?? 1);
+      await clickTimes(await find(a.locator), a.times ?? 1);
       return;
     case "reload":
       await browser.reload();
@@ -151,11 +151,11 @@ async function perform(browser: BrowserSessions, a: ReplayAction) {
       browser.switchTab(a.tab);
       return;
     case "type":
-      await find(a.locator).fill(a.text, { timeout: 10_000 });
-      if (a.press_enter) await find(a.locator).press("Enter");
+      await (await find(a.locator)).fill(a.text, { timeout: 10_000 });
+      if (a.press_enter) await (await find(a.locator)).press("Enter");
       return;
     case "select":
-      await find(a.locator).selectOption({ label: a.option }, { timeout: 10_000 });
+      await (await find(a.locator)).selectOption({ label: a.option }, { timeout: 10_000 });
       return;
     case "press_key":
       await page.keyboard.press(a.key);
