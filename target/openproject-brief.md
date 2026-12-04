@@ -9,7 +9,7 @@ Sign in with the login below in the **Username** field.
 | Role in Website Relaunch | Login | Password | Must not be able to |
 |---|---|---|---|
 | Project admin (Paula Manager) | pm@test.com | #Pm1234567 | Nothing in this project (she is also the only member of HR Portal) |
-| Member (Devon Developer) | dev@test.com | #Dev123456 | Delete work packages, change project settings, see labour costs or budget amounts, see HR Portal |
+| Member (Devon Developer) | dev@test.com | #Dev123456 | Delete work packages, change project settings, see labour costs or real budget amounts (he can open budgets, but every amount shows 0 €), see HR Portal |
 | Reader (Vic Viewer) | viewer@test.com | #Viewer1234 | Create or change work packages, log time, open budgets or cost reports, see HR Portal |
 
 **Starting data:** project *Website Relaunch* (types Task, Bug, Milestone; version *Sprint 1*) and the private project *HR Portal*, which holds the confidential *Salary review 2027*. Hourly rates: Paula 80 €, Devon 50 €. Budget *Relaunch Budget*: 40 h of Devon's labour = 2,000.00 €. Work packages, all New and on Relaunch Budget: *Set up staging server* (Task, Devon, 8 h estimate), *Write privacy policy page* (Task, Paula, 4 h), *Homepage hero image is blurry* (Bug, unassigned).
@@ -27,7 +27,7 @@ Sign in with the login below in the **Username** field.
 ## Rules (must always hold)
 1. A work package's spent time is the sum of the hours logged on it; its labour cost is each entry's hours × the hourly rate of the user who logged them.
 2. A budget's spent amount is the labour cost logged on its work packages, and available = planned − spent. Logging, changing or deleting time updates both.
-3. Labour costs, hourly rates and budget amounts are shown only to the project admin.
+3. Labour costs, hourly rates and budget amounts are shown only to the project admin. A Member may open budgets, but every amount there shows 0 €.
 4. Private projects and their work packages are invisible to non-members, in lists, search and typed URLs.
 5. Users see and do only what their role allows, whether through menus or typed URLs.
 
