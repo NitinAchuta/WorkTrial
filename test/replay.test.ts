@@ -1,4 +1,6 @@
 // Findings and replays: automatic evidence, duplicate check, replay exit codes 1 / 0 / 2, and the session fallback.
+import { fullSteps } from "../agent/tools.js";
+import { actionsFromTrace } from "../harness/rebuild-replays.js";
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -90,4 +92,32 @@ test("a replay that ends on a different page than the defect's counts as broken,
   mode = "fixed";
   assert.equal((await runReplay({ ...s, expect_title: "Somewhere else" })).code, 0, "the title only matters when the check fails");
   mode = "bug";
+});
+
+test("full replays switch roles like the run did and end on the finding's role", async () => {
+  const click = (name: string) => ({ type: "click" as const, locator: { role: "button", name, nth: 0 } });
+  const actions = [
+    { step: 1, role: "sales", ok: true, login: true, action: null },
+    { step: 2, role: "sales", ok: true, login: false, action: click("A") },
+    { step: 3, role: "stock", ok: true, login: true, action: null },
+    { step: 4, role: "stock", ok: false, login: false, action: click("failed") },
+    { step: 5, role: "sales", ok: true, login: false, action: click("B") },
+    { step: 6, role: "stock", ok: true, login: false, action: null }, // no stable locator: left out
+    { step: 9, role: "sales", ok: true, login: false, action: click("after the finding") },
+  ];
+  assert.deepEqual(fullSteps(actions, "stock", 8), [
+    { type: "login", role: "sales" }, click("A"), { type: "login", role: "stock" }, { type: "switch_role", role: "sales" }, click("B"), { type: "switch_role", role: "stock" },
+  ]);
+
+  // The same list rebuilt from a trace: login/switch steps set the role, failed steps are kept but marked.
+  const t = (step: number, type: string, target: string | null, extra: object = {}) => ({ step, outcome: "ok", action: { type, target, value: null, ...extra } }) as any;
+  const fromTrace = actionsFromTrace([t(1, "login", "sales"), t(2, "click", "e1", { locator: { role: "button", name: "A", nth: 0 } }), t(3, "snapshot", null), t(4, "switch_role", "stock"), t(5, "navigate", "/desk")]);
+  assert.deepEqual(fromTrace.map((a) => [a.step, a.role, a.login, a.action?.type ?? null]), [[1, "sales", true, null], [2, "sales", false, "click"], [5, "stock", false, "navigate"]]);
+
+  // Run on the fake app: sales opens the order, stock logs in, back to sales to save (the defect shows).
+  mode = "bug";
+  const s = spec();
+  const full = [{ type: "login", role: "sales" }, ...s.steps.slice(0, 2), { type: "login", role: "stock" }, { type: "switch_role", role: "sales" }, s.steps[2]];
+  assert.equal((await runReplay({ ...s, full_steps: full }, { full: true })).code, 1);
+  assert.equal((await runReplay({ ...s, full_steps: undefined }, { full: true })).code, 2, "no full history: broken, not passing");
 });

@@ -1,4 +1,5 @@
 // Runs every finding's replay on the snapshot its run used (and optionally on "clean"), caching results in eval/replays.json.
+// A short replay that breaks is retried as the full multi-role history on a freshly reset app.
 //   npm run validate-replays -- [--runs runs/eval] [--clean-check] [--force]
 import { TARGET_NAME } from "../agent/config.js";
 import { resetTarget } from "./reset-target.js";
@@ -52,7 +53,15 @@ async function pass(label: "bugged" | "clean", snapshotOf: (j: Job) => string, n
   for (const [snapshot, group] of bySnapshot) {
     for (const [i, job] of group.entries()) {
       if (i % RESET_EVERY === 0) reset(snapshot);
-      const result = await runReplay(job.spec);
+      let result = await runReplay(job.spec);
+      // The short replay can't rebuild what other roles made first; the full multi-role history can, on a fresh app.
+      if (result.code === 2 && job.spec.full_steps?.length) {
+        const short = result.detail;
+        reset(snapshot);
+        result = await runReplay(job.spec, { full: true });
+        result = { ...result, detail: `full replay (${job.spec.full_steps.length} steps): ${result.detail} [short replay: ${short}]` };
+        reset(snapshot); // the full replay made records; don't let them leak into the next replay
+      }
       const prev = cache[job.key];
       cache[job.key] =
         label === "bugged"
