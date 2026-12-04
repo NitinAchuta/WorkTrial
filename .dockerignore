@@ -7,3 +7,4 @@ memory
 memory-*
 eval/*.state.json
 target/*.pdf
+targets

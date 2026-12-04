@@ -1,15 +1,35 @@
-# One command to run the agent unattended in a container: `docker compose run --rm agent` (the full evaluation plan).
-#   One run instead:  docker compose run --rm agent agent/run.ts --run-id dev/docker_run
+# The one command: `docker compose run --rm agent`
+# Starts ERPNext and OpenProject with the evaluation's data (first boot takes ~10 minutes), waits until both are
+# healthy, then runs the agent once on ERPNext v1 and writes its report to runs/demo/. Other runs, same command:
+#   docker compose run --rm agent npx tsx harness/demo.ts --target openproject
+#   docker compose run --rm agent npx tsx harness/eval.ts --plan eval/plan.json          (the full v1 evaluation)
+# Apps in a browser: http://localhost:8080 (ERPNext) and http://localhost:8081 (OpenProject). Stop: docker compose down
+name: worktrial
+
+include:
+  - targets/erpnext/compose.yaml
+  - targets/openproject/compose.yaml
+
 services:
   agent:
     build: .
-    env_file: .env
+    env_file:
+      - path: .env # ANTHROPIC_API_KEY and the test accounts; copy .env.example and add your key
+        required: true
     environment:
-      ERP_BASE_URL: http://host.docker.internal:8080
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      # Fixed for the bundled stack, whatever .env says (it may point at apps on the host).
+      ERP_BASE_URL: http://localhost:8080
+      OP_BASE_URL: http://localhost:8081
+      RESET_BACKEND_CONTAINER: worktrial-erpnext-backend
+      OP_CONTAINER: worktrial-openproject
+    networks: [frappe_network, default]
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock # to reset ERPNext between runs
+      - /var/run/docker.sock:/var/run/docker.sock # resets run `docker exec` in the app containers
       - ./runs:/app/runs
       - ./memory:/app/memory
       - ./eval:/app/eval
+    depends_on:
+      frontend:
+        condition: service_healthy
+      openproject:
+        condition: service_healthy

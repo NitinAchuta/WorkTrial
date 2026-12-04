@@ -17,7 +17,7 @@ The agent may use the browser, the page's console and network traffic, and the b
 | Scripted crawler baseline (`baselines/crawler.ts`) | Done |
 | Second app: OpenProject (`--target openproject`, `target/openproject-brief.md`) | Agent, crawler and runner support done; seeded bugs and runs pending |
 | Run viewer, QA summary, charts (`npm run report`, `npm run charts`) | Done |
-| Docker one-command run (`docker compose run --rm agent`) | Done |
+| One-command run with both apps bundled (`docker compose run --rm agent`, `targets/`) | Built; fresh-machine test pending |
 
 ## Architecture
 
@@ -107,16 +107,37 @@ npm run agent -- --run-id dev/op_run --target openproject   # the second app
 | `--memory` | `cold` | `cold` = no memory; `warm` = read `memory/` and update it after the run ([D5](docs/decisions.md#d5-memory-across-runs-2026-12-03)) |
 | `--snapshot` | `unknown` | Which database snapshot the app was reset to (recorded for scoring) |
 
-### In a container (one command)
+## Run it in one command
 
-With ERPNext running on the host and `.env` filled in:
+Works the same on macOS (Intel or Apple Silicon), Linux and Windows. You need **Docker** (Docker Desktop, or Docker Engine with Compose v2.20+), about **8 GB of free RAM** for both apps, free ports **8080** and **8081**, and an **Anthropic API key**.
 
 ```bash
-docker compose run --rm agent                                               # the full evaluation plan, unattended
-docker compose run --rm agent agent/run.ts --run-id dev/docker_run          # or a single run
+git clone <this repo> && cd WorkTrial
+cp .env.example .env          # then put your key in ANTHROPIC_API_KEY=
+docker compose run --rm agent
 ```
 
-The image (`Dockerfile`) is Playwright's official image plus this repo and the Docker CLI. The container reaches the app at `host.docker.internal:8080`, resets ERPNext between runs through the host's Docker socket (`docker exec frappe_docker-backend-1 ...`), and writes `runs/`, `memory/` and `eval/` back to the host through mounted folders. Secrets come from `.env` at run time and are never baked into the image.
+That one command:
+1. builds the agent's image and starts **ERPNext** and **OpenProject** with the exact data the evaluation used (`targets/`). The **first start takes about 10-15 minutes**: ERPNext creates its site and OpenProject seeds itself. Later starts take about a minute.
+2. waits until both apps answer their health checks,
+3. resets ERPNext to snapshot `v1` (with the seeded defects), runs the agent once (at most **$5** and 25 minutes), and writes its report.
+
+When it finishes it prints where the results are, on your machine under `runs/demo/<run>/`:
+- `summary.html`: one-page summary for a QA lead (coverage, top findings, cost, what to test next)
+- `index.html`: run viewer (findings with evidence, coverage, cost by phase and model, every step with its screenshot)
+- `findings.json`, `trace.jsonl`, and `replays/` (each finding's replay: `docker compose run --rm agent npm run replay -- runs/demo/<run>/replays/F-001.json`)
+
+Other runs with the same command:
+
+```bash
+docker compose run --rm agent npx tsx harness/demo.ts --target openproject     # the second app
+docker compose run --rm agent npx tsx harness/demo.ts --snapshot v2            # ERPNext v2
+docker compose run --rm agent npx tsx harness/eval.ts --plan eval/plan.json    # the full v1 evaluation (13 runs, ~$30, ~2 h)
+```
+
+The apps stay up for browsing at http://localhost:8080 (ERPNext, `Administrator` / `admin`) and http://localhost:8081 (OpenProject, `admin` / `Admin1234!`); the test accounts are in each brief. `docker compose down` stops everything; add `-v` to delete the apps' data too.
+
+**How it fits together.** The root `compose.yaml` includes `targets/erpnext/compose.yaml` (frappe_docker's evaluation stack pinned to v16.61, plus the settings outside the database the evaluation relies on: server scripts, the socket.io fix) and `targets/openproject/compose.yaml` (17.9.7). Each target's `snapshots/` folder holds the database snapshots (`clean`, `v1`, `v2` for ERPNext; `clean`, `v1` for OpenProject), mounted into the app containers. The agent's container reaches the apps at `localhost:8080` / `:8081` like a laptop would (`harness/container-entry.ts` forwards those ports; OpenProject only answers to the host name it was set up with) and resets them between runs with `docker exec` through the Docker socket. The passwords and OpenProject's `SECRET_KEY_BASE` in these files protect a local, throwaway test stack only; the only real secret is your API key in `.env`, which never goes into the image.
 
 ## Output
 

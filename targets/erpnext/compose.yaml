@@ -1,0 +1,202 @@
+# Target A: ERPNext v16.61, pinned. Based on frappe_docker's pwd.yml (throwaway evaluation stack), plus what our
+# evaluation relies on that lives outside the database: server scripts on (the seeded defects use them), the
+# socket.io settings and nginx Origin fix (otherwise every page logs "Invalid origin"), and the saved snapshots.
+# Included by the repo's compose.yaml; http://localhost:8080, site "frontend", Administrator / admin.
+x-erpnext: &erpnext
+  image: frappe/erpnext:v16.61.0
+  networks: [frappe_network]
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+    # Database snapshots clean / v1 / v2, restored by harness/reset.ts before every run.
+    - ./snapshots:/home/frappe/frappe-bench/sites/baselines:ro
+
+services:
+  erpnext-backend:
+    <<: *erpnext
+    container_name: worktrial-erpnext-backend # harness/reset.ts runs `docker exec` on this name
+    restart: on-failure
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      MYSQL_ROOT_PASSWORD: admin
+      MARIADB_ROOT_PASSWORD: admin
+    depends_on:
+      erpnext-configurator:
+        condition: service_completed_successfully
+
+  erpnext-configurator:
+    <<: *erpnext
+    restart: "no"
+    entrypoint: [bash, -c]
+    command:
+      - >
+        ls -1 apps > sites/apps.txt;
+        bench set-config -g db_host $$DB_HOST;
+        bench set-config -gp db_port $$DB_PORT;
+        bench set-config -g redis_cache "redis://$$REDIS_CACHE";
+        bench set-config -g redis_queue "redis://$$REDIS_QUEUE";
+        bench set-config -g redis_socketio "redis://$$REDIS_QUEUE";
+        bench set-config -gp socketio_port $$SOCKETIO_PORT;
+        bench set-config -gp server_script_enabled 1;
+        bench set-config -g webserver_host frontend;
+        bench set-config -gp webserver_port 8080;
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      REDIS_CACHE: redis-cache:6379
+      REDIS_QUEUE: redis-queue:6379
+      SOCKETIO_PORT: "9000"
+
+  # First boot only: creates the site (a few minutes), then loads the "clean" snapshot so the app opens on the
+  # brief's starting data. Every agent run restores its own snapshot anyway.
+  erpnext-create-site:
+    <<: *erpnext
+    restart: "no"
+    entrypoint: [bash, -c]
+    command:
+      - >
+        wait-for-it -t 120 db:3306;
+        wait-for-it -t 120 redis-cache:6379;
+        wait-for-it -t 120 redis-queue:6379;
+        export start=`date +%s`;
+        until [[ -n `grep -hs ^ sites/common_site_config.json | jq -r ".db_host // empty"` ]] &&
+          [[ -n `grep -hs ^ sites/common_site_config.json | jq -r ".redis_cache // empty"` ]] &&
+          [[ -n `grep -hs ^ sites/common_site_config.json | jq -r ".redis_queue // empty"` ]];
+        do
+          echo "Waiting for sites/common_site_config.json";
+          sleep 5;
+          if (( `date +%s`-start > 120 )); then echo "common_site_config.json not ready"; exit 1; fi;
+        done;
+        if [ -d sites/frontend ]; then
+          echo "Site frontend already exists";
+        else
+          bench new-site --mariadb-user-host-login-scope='%' --admin-password=admin --db-root-username=root --db-root-password=admin --install-app erpnext --set-default frontend &&
+          bench --site frontend set-config -p server_script_enabled 1 &&
+          bench --site frontend set-config host_name http://localhost:8080 &&
+          bench --site frontend restore sites/baselines/clean/database.sql.gz --db-root-username root --db-root-password admin &&
+          bench --site frontend clear-cache;
+        fi
+    depends_on:
+      erpnext-configurator:
+        condition: service_completed_successfully
+
+  db:
+    image: mariadb:11.8
+    networks: [frappe_network]
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 5s
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --innodb-snapshot-isolation=OFF
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MARIADB_ROOT_PASSWORD: admin
+    volumes:
+      - db-data:/var/lib/mysql
+
+  # Service name "frontend" matters: it is the site name header and the socket.io callback host.
+  frontend:
+    <<: *erpnext
+    restart: on-failure
+    command: [nginx-entrypoint.sh]
+    stop_signal: SIGQUIT
+    stop_grace_period: 10s
+    environment:
+      BACKEND: erpnext-backend:8000
+      FRAPPE_SITE_NAME_HEADER: frontend
+      SOCKETIO: erpnext-websocket:9000
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+      PROXY_READ_TIMEOUT: 120
+      CLIENT_MAX_BODY_SIZE: 50m
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      # socket.io Origin fix (see the file's comment)
+      - ./frappe-nginx.conf.template:/templates/nginx/frappe.conf.template:ro
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/api/method/ping >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+    depends_on:
+      erpnext-websocket:
+        condition: service_started
+      erpnext-backend:
+        condition: service_started
+      erpnext-create-site:
+        condition: service_completed_successfully
+
+  erpnext-queue-long:
+    <<: *erpnext
+    restart: on-failure
+    command: [bench, worker, --queue, "long,default,short"]
+    environment:
+      FRAPPE_REDIS_CACHE: redis://redis-cache:6379
+      FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
+    depends_on:
+      erpnext-configurator:
+        condition: service_completed_successfully
+
+  erpnext-queue-short:
+    <<: *erpnext
+    restart: on-failure
+    command: [bench, worker, --queue, "short,default"]
+    environment:
+      FRAPPE_REDIS_CACHE: redis://redis-cache:6379
+      FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
+    depends_on:
+      erpnext-configurator:
+        condition: service_completed_successfully
+
+  erpnext-scheduler:
+    <<: *erpnext
+    restart: on-failure
+    command: [bench, schedule]
+    depends_on:
+      erpnext-configurator:
+        condition: service_completed_successfully
+
+  erpnext-websocket:
+    <<: *erpnext
+    restart: on-failure
+    command: [node, /home/frappe/frappe-bench/apps/frappe/socketio.js]
+    environment:
+      FRAPPE_REDIS_CACHE: redis://redis-cache:6379
+      FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
+    depends_on:
+      erpnext-configurator:
+        condition: service_completed_successfully
+
+  redis-queue:
+    image: redis:6.2-alpine
+    networks: [frappe_network]
+    restart: on-failure
+    volumes:
+      - redis-queue-data:/data
+
+  redis-cache:
+    image: redis:6.2-alpine
+    networks: [frappe_network]
+    restart: on-failure
+
+volumes:
+  db-data:
+  redis-queue-data:
+  sites:
+  logs:
+
+networks:
+  frappe_network:
