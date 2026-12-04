@@ -55,7 +55,7 @@ agent/       the agent: loop, tools, browser layer, trace, pricing, config
 harness/     ERPNext setup, snapshot reset, API client (evaluation harness to come)
 baselines/   crawler.ts: the scripted no-model baseline (the naive baseline is `--config naive`)
 target/      brief.md (agent input) and brief.tex (printable)
-docs/        decisions.md: design decisions with the options compared and trade-offs; plan.md: remaining work
+docs/        decisions.md: design decisions with the options compared and trade-offs; architecture, development and evaluation guides
 test/        offline test suite (npm test) with fake local apps
 infra/       frappe_docker nginx template with the socket.io Origin fix
 runs/        evaluation runs (committed); runs/dev/ for test runs (ignored)

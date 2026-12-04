@@ -46,6 +46,14 @@ Sonnet 5.5, $5 and 25 minutes per run in every configuration; mean [min-max]; ev
 - **New defects:** on v2 it found 1 of the 4 new defects (in a cold run); memory steers it toward what it has seen.
 - **Cost:** the crawler is free and finds more problems in raw numbers, just not the business-logic ones.
 
+## Seeded bugs and ground truth
+
+All of it is in [`eval/ground-truth/`](eval/ground-truth/README.md), written outside the repo while the agent ran (so it could never see it) and moved in afterwards:
+- **Answer keys:** `erpnext/answer-key.md` (17 seeded bugs; 13 active in v1 and 13 in v2, of which 4 were fixed and 4 added in v2) and `openproject/answer-key.md` (8 bugs). Each bug: what it is, how to reproduce it, severity, the line of the brief it breaks, and which versions have it.
+- **How they were planted** (`seed.py`, `seed.rb`) on the clean baseline to build the `v1` / `v2` snapshots in `targets/`.
+- **Verification** (`verify/`): every bug checked as the real test users, with scripts, logs and screenshots.
+- **Hand triage** (`triage/`): the verdict on every finding of every evaluation run (seeded bug, real but unseeded, false positive or duplicate), which recall and precision are computed from.
+
 ## Evaluation runs and what the agent retained
 
 Every evaluation run is in `runs/`, one folder per run with its trace (`trace.jsonl`), findings and replays, screenshots, run viewer (`index.html`) and one-page QA summary (`summary.html`).
@@ -80,4 +88,4 @@ Cold, naive and crawler runs have no memory folders: they retain nothing by desi
 
 ## More
 
-[Architecture](docs/architecture.md) · [Development and local runs](docs/development.md) · [Evaluation and results](docs/evaluation.md) · [Design decisions](docs/decisions.md) · Ground truth (answer keys, seeding, hand triage): `eval/ground-truth/`
+[Architecture](docs/architecture.md) · [Development and local runs](docs/development.md) · [Evaluation and results](docs/evaluation.md) · [Design decisions](docs/decisions.md)

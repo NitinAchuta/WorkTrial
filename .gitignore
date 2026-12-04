@@ -20,3 +20,4 @@ eval/reproduced/
 runs/demo/
 runs/rerun-*
 eval/rerun-*
+__pycache__/
