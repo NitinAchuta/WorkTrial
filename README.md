@@ -19,6 +19,8 @@ docker compose run --build --rm agent     # = demo; --build keeps the image in s
 | `reproduce` | Recomputes every number below from the shipped runs, answer keys and hand triage; redraws the charts; rebuilds every run's report | $0, ~1 min |
 | `full` | Re-runs the whole evaluation (v1, v2, OpenProject, ~25 runs) into `runs/rerun-<date>/`, then replays and reports | ~$60, ~6 h |
 
+`reproduce` recomputes every number from the shipped replay results, so it matches the tables exactly; it does not re-test the replays. `reproduce --replays` re-runs them against the apps (hours); v1's replays were recorded with a bug that was fixed before v2, so re-running them gives different replay numbers than the reported ones.
+
 Use a mode with `docker compose run --build --rm agent reproduce`. Options: `demo --target openproject`, `demo --snapshot v2`. Stop everything with `docker compose down`.
 
 ## Results
@@ -44,6 +46,22 @@ Sonnet 5.5, $5 and 25 minutes per run in every configuration; mean [min-max]; ev
 - **New defects:** on v2 it found 1 of the 4 new defects (in a cold run); memory steers it toward what it has seen.
 - **Cost:** the crawler is free and finds more problems in raw numbers, just not the business-logic ones.
 
+## Evaluation runs and what the agent retained
+
+Every evaluation run is in `runs/`, one folder per run with its trace (`trace.jsonl`), findings and replays, screenshots, run viewer (`index.html`) and one-page QA summary (`summary.html`).
+
+| Folder | What it is |
+|---|---|
+| `runs/eval/` | **ERPNext v1**: the four configurations, 3 runs each (`warmup_0` then `warm_1-3`, `cold_1-3`, `naive_1-3`, `crawler_1-3`) |
+| `runs/eval-v2/` | **ERPNext v2**: `warm_1-2` (continuing from v1's memory) and `cold_1-2` |
+| `runs/eval-op/` | **OpenProject**, the second app: `transfer_1-2` (starting from the generic lessons learned on ERPNext) and `cold_1-2` |
+
+**What the agent retained** is saved inside each warm and transfer run's folder:
+- `memory_before/` and `memory_after/`: the agent's memory at the start and end of that run: `generic.md` (lessons for any app), `<app>.notes.md` (where things are and how to do them in this app) and `<app>.recheck.md` (defects it reported before, to re-check next time).
+- `memory_diff.md`: what changed during the run, in plain text. Example: [`runs/eval/warm_3/memory_diff.md`](runs/eval/warm_3/memory_diff.md).
+
+Cold, naive and crawler runs have no memory folders: they retain nothing by design. The memory at the end of each chain is the `memory_after/` of its last run (`runs/eval/warm_3`, `runs/eval-v2/warm_2`, `runs/eval-op/transfer_1` and `transfer_2`).
+
 ## Design decisions (details and trade-offs: [docs/decisions.md](docs/decisions.md), D1-D12)
 
 - Own thin loop on the Vercel AI SDK, so the trace schema, per-step cost and the budget stop are first-class; every action states its phase and intent.
@@ -62,4 +80,4 @@ Sonnet 5.5, $5 and 25 minutes per run in every configuration; mean [min-max]; ev
 
 ## More
 
-[Architecture](docs/architecture.md) · [Development and local runs](docs/development.md) · [Evaluation and results](docs/evaluation.md) · [Design decisions](docs/decisions.md) · Ground truth (answer keys, seeding, hand triage): `eval/ground-truth/` · Every evaluation run (trace, findings, replays, memory before/after, reports): `runs/eval`, `runs/eval-v2`, `runs/eval-op`
+[Architecture](docs/architecture.md) · [Development and local runs](docs/development.md) · [Evaluation and results](docs/evaluation.md) · [Design decisions](docs/decisions.md) · Ground truth (answer keys, seeding, hand triage): `eval/ground-truth/`
