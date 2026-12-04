@@ -24,6 +24,12 @@ services:
     depends_on:
       erpnext-configurator:
         condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
 
   erpnext-configurator:
     <<: *erpnext
@@ -80,6 +86,12 @@ services:
     depends_on:
       erpnext-configurator:
         condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
 
   db:
     image: mariadb:11.8
@@ -138,6 +150,14 @@ services:
         condition: service_started
       erpnext-create-site:
         condition: service_completed_successfully
+      # Not needed to serve pages, but the app is incomplete without them. Declared here because
+      # `docker compose run agent` starts only what the agent depends on, unlike `docker compose up`.
+      erpnext-queue-long:
+        condition: service_started
+      erpnext-queue-short:
+        condition: service_started
+      erpnext-scheduler:
+        condition: service_started
 
   erpnext-queue-long:
     <<: *erpnext
@@ -179,6 +199,10 @@ services:
     depends_on:
       erpnext-configurator:
         condition: service_completed_successfully
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
 
   redis-queue:
     image: redis:6.2-alpine

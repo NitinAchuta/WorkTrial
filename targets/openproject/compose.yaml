@@ -19,7 +19,8 @@ services:
     volumes:
       - pgdata:/var/openproject/pgdata
       - assets:/var/openproject/assets
-      - ./snapshots:/var/openproject/assets/snapshots:ro
+      # Outside /var/openproject/assets: the image takes ownership of everything there at start, which fails read-only.
+      - ./snapshots:/snapshots:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -fs http://localhost:80/health_checks/default >/dev/null"]
       interval: 15s

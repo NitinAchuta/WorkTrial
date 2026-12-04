@@ -1,4 +1,4 @@
-# The one command: `docker compose run --rm agent [demo|reproduce|full]`
+# The one command: `docker compose run --build --rm agent [demo|reproduce|full]`
 # Starts ERPNext and OpenProject with the evaluation's data (first boot takes ~10 minutes), waits until both are
 # healthy, then:
 #   demo       (default) one agent run on ERPNext v1 and its report in runs/demo/        <= $5, ~20 min
@@ -23,6 +23,7 @@ services:
       OP_BASE_URL: http://localhost:8081
       RESET_BACKEND_CONTAINER: worktrial-erpnext-backend
       OP_CONTAINER: worktrial-openproject
+      OP_SNAPSHOT_DIR: /snapshots
     networks: [frappe_network, default]
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock # resets run `docker exec` in the app containers

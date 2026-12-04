@@ -16,7 +16,8 @@ ENV ERP_BASE_URL=http://localhost:8080 \
     OP_BASE_URL=http://localhost:8081 \
     FORWARD=8080=frontend:8080,8081=openproject:80 \
     RESET_BACKEND_CONTAINER=worktrial-erpnext-backend \
-    OP_CONTAINER=worktrial-openproject
+    OP_CONTAINER=worktrial-openproject \
+    OP_SNAPSHOT_DIR=/snapshots
 
 ENTRYPOINT ["npx", "tsx", "harness/container-entry.ts"]
 CMD ["demo"]

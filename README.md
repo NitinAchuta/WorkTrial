@@ -10,7 +10,7 @@ Needs Docker (Compose v2.20+), about 8 GB free RAM, free ports 8080 and 8081, an
 
 ```bash
 cp .env.example .env              # put your key in ANTHROPIC_API_KEY=
-docker compose run --rm agent     # = demo
+docker compose run --build --rm agent     # = demo; --build keeps the image in step with the code
 ```
 
 | Mode | What it does | Cost, time |
@@ -19,7 +19,7 @@ docker compose run --rm agent     # = demo
 | `reproduce` | Recomputes every number below from the shipped runs, answer keys and hand triage; redraws the charts; rebuilds every run's report | $0, ~1 min |
 | `full` | Re-runs the whole evaluation (v1, v2, OpenProject, ~25 runs) into `runs/rerun-<date>/`, then replays and reports | ~$60, ~6 h |
 
-Use a mode with `docker compose run --rm agent reproduce`. Options: `demo --target openproject`, `demo --snapshot v2`. Stop everything with `docker compose down`.
+Use a mode with `docker compose run --build --rm agent reproduce`. Options: `demo --target openproject`, `demo --snapshot v2`. Stop everything with `docker compose down`.
 
 ## Results
 

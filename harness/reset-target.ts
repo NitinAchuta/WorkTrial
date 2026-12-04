@@ -4,7 +4,9 @@ import { execFileSync, spawnSync } from "node:child_process";
 
 // The container's name: the bundled stack names it worktrial-openproject (see targets/openproject/compose.yaml).
 const OPENPROJECT_CONTAINER = process.env.OP_CONTAINER ?? "openproject-openproject-1";
-const SNAPSHOT_DIR = "/var/openproject/assets/snapshots";
+// Where the snapshots are inside the container: the bundled stack mounts them at /snapshots; the original setup kept
+// them in the assets volume.
+const SNAPSHOT_DIR = process.env.OP_SNAPSHOT_DIR ?? "/var/openproject/assets/snapshots";
 
 // Returns the exit status (0 = restored).
 export function resetTarget(target: string, snapshot: string): number | null {
