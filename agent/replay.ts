@@ -1,5 +1,5 @@
 // Replays a finding in a fresh browser and checks the expected behaviour: exit 0 = holds, 1 = defect present, 2 = replay broke.
-//   npm run replay -- runs/<run_id>/replays/F-001.json [--fallback] [--headed]
+//   npm run replay -- runs/<run_id>/replays/F-001.json [--full | --fallback] [--headed]   (--full: on a freshly reset app)
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -19,7 +19,10 @@ export type ReplayAction =
   | { type: "go_back" }
   | { type: "reload" }
   | { type: "new_tab"; path: string | null }
-  | { type: "switch_tab"; tab: number };
+  | { type: "switch_tab"; tab: number }
+  // Multi-role replays (full_steps): log in as a role, or return to a role already logged in.
+  | { type: "login"; role: Role }
+  | { type: "switch_role"; role: Role };
 
 // The *expected* (correct) behaviour. The defect is present when it does not hold.
 export type ReplayCheck =
@@ -40,21 +43,28 @@ export type ReplaySpec = {
   // Page title when the defect was reported. A replay that ends on a differently titled page did not reach the
   // defect (e.g. a record created during the run doesn't exist after a reset), so it counts as broken, not as proof.
   expect_title?: string | null;
+  // Every successful action of every role from the start of the run up to the finding, with the role changes. Records
+  // other roles made earlier (e.g. the sales order a Stock defect needs) are rebuilt; run it on a freshly reset app,
+  // since it reopens records by the names they got in the original run.
+  full_steps?: ReplayAction[];
 };
 
 export type ReplayResult = { code: 0 | 1 | 2; detail: string };
 
-export async function runReplay(spec: ReplaySpec, { fallback = false, headed = false } = {}): Promise<ReplayResult> {
+export async function runReplay(spec: ReplaySpec, { fallback = false, full = false, headed = false } = {}): Promise<ReplayResult> {
   if (!ACCOUNTS[spec.role]) return { code: 2, detail: `role "${spec.role}" is not an account of target ${TARGET_NAME}; run with the matching --target` };
-  const steps = fallback ? spec.fallback_steps : spec.steps;
+  if (full && !spec.full_steps?.length) return { code: 2, detail: "no full_steps in this replay" };
+  const steps = full ? spec.full_steps! : fallback ? spec.fallback_steps : spec.steps;
   const browser = new BrowserSessions();
   const scratch = mkdtempSync(join(tmpdir(), "replay-"));
   await browser.start({ headed });
   try {
+    // A full replay starts with its own login; the others start logged in as the finding's role.
+    const firstRole = steps[0]?.type === "login" ? steps[0].role : spec.role;
     try {
-      await browser.login(spec.role);
+      await browser.login(firstRole);
     } catch (e) {
-      return { code: 2, detail: `login as ${spec.role} failed: ${firstLine(e)}` };
+      return { code: 2, detail: `login as ${firstRole} failed: ${firstLine(e)}` };
     }
     await browser.observe(scratch, 0); // discard errors from the login itself
     const consoleErrors: string[] = [];
@@ -119,6 +129,12 @@ async function perform(browser: BrowserSessions, a: ReplayAction) {
   const page = browser.page();
   const find = (l: StableLocator) => findStable(page, l);
   switch (a.type) {
+    case "login":
+      if (browser.activeRole !== a.role) await browser.login(a.role); // the first login already happened
+      return;
+    case "switch_role":
+      browser.switchTo(a.role);
+      return;
     case "navigate":
       await page.goto(new URL(a.path, page.url()).toString());
       return;
@@ -152,18 +168,24 @@ async function perform(browser: BrowserSessions, a: ReplayAction) {
 
 const verdict = (ok: boolean, detail: string): ReplayResult =>
   ok ? { code: 0, detail: `expected behaviour holds (${detail})` } : { code: 1, detail: `DEFECT PRESENT: ${detail}` };
-// Titles may carry an unread-notification count, e.g. "(3) Quotation".
-const normTitle = (t: string) => t.replace(/^\(\d+\)\s*/, "").trim();
+// Titles may carry an unread-notification count ("(3) Quotation"), generated names of unsaved records
+// ("new-sales-invoice-pwrzchqefu") and record numbers that differ between runs ("ACC-SINV-2026-00003"); compare without them.
+const normTitle = (t: string) =>
+  t
+    .replace(/^\(\d+\)\s*/, "")
+    .replace(/new-[a-z-]+-[a-z]{6,}/gi, "new")
+    .replace(/[\w-]*\d[\w-]*/g, "#")
+    .trim();
 const firstLine = (e: unknown) => String((e as Error)?.message ?? e).replace(/\x1b\[[0-9;]*m/g, "").split("\n")[0];
 
 // CLI entry point
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? "")).href) {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { fallback: { type: "boolean", default: false }, headed: { type: "boolean", default: false }, target: { type: "string", default: "erpnext" } }, // target is read by agent/config.ts
+    options: { fallback: { type: "boolean", default: false }, full: { type: "boolean", default: false }, headed: { type: "boolean", default: false }, target: { type: "string", default: "erpnext" } }, // target is read by agent/config.ts
   });
   if (!positionals[0]) {
-    console.error("Usage: npm run replay -- <path/to/F-001.json> [--fallback] [--headed]");
+    console.error("Usage: npm run replay -- <path/to/F-001.json> [--full | --fallback] [--headed]  (--full: reset the app first)");
     process.exit(2);
   }
   const spec = JSON.parse(readFileSync(positionals[0], "utf8")) as ReplaySpec;

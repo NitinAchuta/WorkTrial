@@ -254,3 +254,12 @@ Trade-offs: it only finds pages reachable by links (ERPNext's search bar and but
 **Still a limit.** A replay runs as one role. A defect that needs records made by other roles first (e.g. an invoice from Accounts after Sales and Stock steps) can't be rebuilt by it, and is now honestly reported as broken (exit 2) rather than passing or failing by accident. Multi-role replays would fix this.
 
 **Effect on results.** Replays are recorded when the agent runs, so the v1 replays keep their v1 locators; these fixes apply to runs made with this code.
+
+### D12 revision: multi-role replays (2026-12-03)
+v2 validation still broke 16 of 21 replays. 6 of the 7 that failed at step 2 were cross-role: a Stock finding whose replay opened the sales order the Sales user had created earlier in the run, which doesn't exist after a reset. 4 more failed the title guard only because titles carry generated names (`new-sales-invoice-pwrzchqefu`, `ACC-SINV-2026-00003`).
+
+- Each replay now also has `full_steps`: every successful action of every role from the start of the run up to the finding, with `login` / `switch_role` steps where the run changed role, ending on the finding's role. The validator tries the agent's short replay first; if it breaks, it resets the app and runs the full history (record names line up only on a freshly reset app), then resets again. A developer runs it with `npm run replay -- <spec> --full` after a reset.
+- The trace now stores each action's replayable form, and `harness/rebuild-replays.ts` adds `full_steps` to replays recorded before this change, from their traces (no model calls). v2 and OpenProject runs have full locators in their traces; v1 traces lack locators for unnamed fields, so v1 replays are not rebuilt.
+- The title guard ignores notification counts, generated names of unsaved records, and any token with digits.
+
+Trade-off: a full replay is long (up to ~150 actions, 2-4 minutes) and includes the agent's successful detours, so it is a faithful but not minimal reproduction. The short replay stays first, and the steps in each finding remain the human-readable version.

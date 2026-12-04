@@ -19,7 +19,7 @@ const role = z.enum(ROLES);
 export type StepRecord = {
   phase: string;
   intent: string;
-  action: { type: string; target: string | null; value: string | null; locator?: StableLocator | null };
+  action: { type: string; target: string | null; value: string | null; locator?: StableLocator | null; replay?: ReplayAction | null };
   observation: Observation;
   outcome: string;
   result: string;
@@ -83,6 +83,32 @@ export function checkUserUrl(url: URL) {
   if (url.origin !== new URL(BASE_URL).origin) throw new Error("Navigation outside the app under test is not allowed.");
 }
 
+// A multi-role replay: every successful action of every role before `beforeStep`, logging in or switching role where
+// the run did, and ending on `role` (the finding's account). Actions without a stable locator are left out.
+export function fullSteps(actions: RecordedAction[], role: Role, beforeStep: number): ReplayAction[] {
+  const steps: ReplayAction[] = [];
+  const loggedIn = new Set<Role>();
+  let current: Role | null = null;
+  for (const a of actions) {
+    if (a.step >= beforeStep || !a.ok || !a.role) continue;
+    if (a.login) {
+      steps.push({ type: "login", role: a.role });
+      loggedIn.add(a.role);
+      current = a.role;
+      continue;
+    }
+    if (!a.action) continue;
+    if (a.role !== current) {
+      steps.push(loggedIn.has(a.role) ? { type: "switch_role", role: a.role } : { type: "login", role: a.role });
+      loggedIn.add(a.role);
+      current = a.role;
+    }
+    steps.push(a.action);
+  }
+  if (current !== role) steps.push(loggedIn.has(role) ? { type: "switch_role", role } : { type: "login", role });
+  return steps;
+}
+
 export async function clickTimes(target: Locator, times: number): Promise<string | void> {
   await target.click({ timeout: 8_000 });
   const missed: string[] = [];
@@ -144,6 +170,8 @@ export function buildTools(
       outcome = "action_error";
     }
     const duration_ms = Date.now() - started;
+    // The trace keeps the replayable form too, so replays can be rebuilt from a trace later (harness/rebuild-replays.ts).
+    if (replay && replay !== "login") action.replay = replay;
     if (replay !== undefined)
       rec.actions.push({ step: rec.step, role: browser.activeRole, ok: outcome === "ok", login: replay === "login", action: replay === "login" ? null : replay });
     const observation = await browser.observe(shotsDir, rec.step, { duration_ms, settled });
@@ -394,6 +422,7 @@ export function buildTools(
           check: i.check,
           unreplayable_steps: unreplayable,
           expect_title: await browser.titleOf(i.role),
+          full_steps: fullSteps(rec.actions, i.role, rec.step + 1),
         };
         findings.attachReplay(finding, spec);
 
