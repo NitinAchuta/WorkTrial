@@ -73,7 +73,7 @@ Journey coverage is not counted for OpenProject (the milestone counter reads ERP
 
 - **Business-logic defects.** Every agent configuration found wrong totals, status errors and permission leaks that the crawler cannot see: its 15% recall is the two seeded defects visible without understanding the app (a console error and a slow page).
 - **Memory pays.** Warm beats cold on v1 recall (56% vs 44%) at two-thirds of the cost per run and half the cost per valid finding, and on v2 (46% vs 35%) too.
-- **Precision.** 100% for every agent run: no false positives and no duplicates after triage.
+- **Precision.** No false positives in any agent run. The only loss is one duplicate report in an OpenProject transfer run (94% for that configuration); every other agent configuration is at 100%.
 - **Copes with v2.** Memory let warm runs re-test known defects and correctly drop the fixed ones.
 
 ### Where it loses
