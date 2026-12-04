@@ -1,0 +1,8 @@
+{
+  "runs": [
+    {"id": "eval-op/cold_1", "config": "agent", "target": "openproject", "snapshot": "v1", "args": ["--memory", "cold"]},
+    {"id": "eval-op/transfer_1", "config": "agent", "target": "openproject", "snapshot": "v1", "args": ["--memory", "warm", "--memory-dir", "memory-transfer-1"]},
+    {"id": "eval-op/cold_2", "config": "agent", "target": "openproject", "snapshot": "v1", "args": ["--memory", "cold"]},
+    {"id": "eval-op/transfer_2", "config": "agent", "target": "openproject", "snapshot": "v1", "args": ["--memory", "warm", "--memory-dir", "memory-transfer-2"]}
+  ]
+}
