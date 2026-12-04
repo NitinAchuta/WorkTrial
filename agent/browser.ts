@@ -39,6 +39,16 @@ export function findStable(page: Page, l: StableLocator) {
   }
   return page.getByRole(l.role as Parameters<Page["getByRole"]>[0], { name: l.name, exact: true }).nth(l.nth);
 }
+
+// Like findStable, but when an anchored selector with text finds nothing (its anchor was a name the app generates
+// per page load, e.g. ERPNext's new-quotation-item-atfkrjwubo), falls back to the element's tag and exact text.
+export async function resolveStable(page: Page, l: StableLocator, waitMs = 3_000) {
+  const primary = findStable(page, l);
+  if (!("css" in l) || !l.text || !l.css.includes(" ")) return primary;
+  if (await primary.waitFor({ state: "visible", timeout: waitMs }).then(() => true, () => false)) return primary;
+  const relaxed = findStable(page, { css: l.css.split(" ").at(-1)!, text: l.text, nth: 0 });
+  return (await relaxed.count()) > l.nth ? findStable(page, { ...l, css: l.css.split(" ").at(-1)! }) : relaxed;
+}
 const SNAPSHOT_LINE = /^\s*- (\w+)(?: "((?:[^"\\]|\\.)*)")?/;
 const UNNAMEABLE_ROLES = new Set(["generic", "text", "group", "none", "paragraph"]);
 const unescapeName = (s: string) => s.replace(/\\(.)/g, "$1");
@@ -328,7 +338,9 @@ const ATTRIBUTE_PREFERENCE = ["data-testid", "data-test", "data-test-id", "id", 
 // Playwright's codegen does, then counts its position among visible matches. Generated-looking values are skipped.
 function cssLocatorFor(el: Element, prefer: string[]): { css: string; text?: string; nth: number } | null {
   // Counters and hashes differ between sessions (e.g. awesomplete_list_49), so values with digit runs are skipped.
-  const generated = (v: string) => !v || v.length > 60 || /\d{2,}|[_-]\d+$|[0-9a-f]{8,}|^[0-9]/i.test(v) || /\s{2,}/.test(v);
+  // Also skipped: dashed names ending in a long random segment (ERPNext's unsaved rows: new-quotation-item-atfkrjwubo).
+  const generated = (v: string) =>
+    !v || v.length > 60 || /\d{2,}|[_-]\d+$|[0-9a-f]{8,}|^[0-9]/i.test(v) || /\s{2,}/.test(v) || /^(?:[a-z]+-){2,}[a-z]{8,}$/i.test(v);
   const anchorOf = (e: Element): string | null => {
     const names = [...prefer, ...e.getAttributeNames().filter((n) => n.startsWith("data-") && !prefer.includes(n))];
     for (const n of names) {
