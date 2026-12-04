@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
-import { BrowserSessions, type StableLocator } from "./browser.js";
+import { BrowserSessions, findStable, type StableLocator } from "./browser.js";
 import type { Role } from "./config.js";
 import { clickTimes } from "./tools.js";
 
@@ -36,6 +36,9 @@ export type ReplaySpec = {
   fallback_steps: ReplayAction[]; // every successful action since that role's last login
   check: ReplayCheck;
   unreplayable_steps: number[]; // cited steps that had no stable locator or did not succeed
+  // Page title when the defect was reported. A replay that ends on a differently titled page did not reach the
+  // defect (e.g. a record created during the run doesn't exist after a reset), so it counts as broken, not as proof.
+  expect_title?: string | null;
 };
 
 export type ReplayResult = { code: 0 | 1 | 2; detail: string };
@@ -72,6 +75,9 @@ export async function runReplay(spec: ReplaySpec, { fallback = false, headed = f
 
     const check = spec.check;
     const page = browser.page();
+    const title = await page.title();
+    if (spec.expect_title && normTitle(title) !== normTitle(spec.expect_title))
+      return { code: 2, detail: `replay ended on "${title}", not on "${spec.expect_title}" where the defect was seen` };
     switch (check.kind) {
       case "text_visible":
       case "text_absent": {
@@ -102,7 +108,7 @@ export async function runReplay(spec: ReplaySpec, { fallback = false, headed = f
 
 async function perform(browser: BrowserSessions, a: ReplayAction) {
   const page = browser.page();
-  const find = (l: StableLocator) => page.getByRole(l.role as Parameters<typeof page.getByRole>[0], { name: l.name, exact: true }).nth(l.nth);
+  const find = (l: StableLocator) => findStable(page, l);
   switch (a.type) {
     case "navigate":
       await page.goto(new URL(a.path, page.url()).toString());
@@ -137,6 +143,8 @@ async function perform(browser: BrowserSessions, a: ReplayAction) {
 
 const verdict = (ok: boolean, detail: string): ReplayResult =>
   ok ? { code: 0, detail: `expected behaviour holds (${detail})` } : { code: 1, detail: `DEFECT PRESENT: ${detail}` };
+// Titles may carry an unread-notification count, e.g. "(3) Quotation".
+const normTitle = (t: string) => t.replace(/^\(\d+\)\s*/, "").trim();
 const firstLine = (e: unknown) => String((e as Error)?.message ?? e).replace(/\x1b\[[0-9;]*m/g, "").split("\n")[0];
 
 // CLI entry point

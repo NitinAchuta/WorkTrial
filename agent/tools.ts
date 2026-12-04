@@ -202,7 +202,7 @@ export function buildTools(
         times: z.number().int().min(1).max(3).default(1).describe("2 or 3 clicks in immediate succession, like an impatient user double-submitting."),
       }),
       execute: async (i) => {
-        const locator = browser.describe(i.ref);
+        const locator = await browser.stableLocator(i.ref);
         return act(
           i,
           { type: "click", target: i.ref, value: i.times > 1 ? `x${i.times}` : null, locator },
@@ -217,7 +217,7 @@ export function buildTools(
         "Replace the content of a text field (by ref from the newest snapshot) with text. Set press_enter to submit or confirm. Autocomplete fields may show a list of options after typing: click the right option to select it.",
       inputSchema: z.object({ ...base, ref: z.string(), text: z.string(), press_enter: z.boolean().default(false) }),
       execute: async (i) => {
-        const locator = browser.describe(i.ref);
+        const locator = await browser.stableLocator(i.ref);
         return act(
           i,
           { type: "type", target: i.ref, value: i.text, locator },
@@ -238,7 +238,7 @@ export function buildTools(
       description: "Choose an option in a native <select> dropdown (by ref from the newest snapshot) using the option's visible label.",
       inputSchema: z.object({ ...base, ref: z.string(), option: z.string() }),
       execute: async (i) => {
-        const locator = browser.describe(i.ref);
+        const locator = await browser.stableLocator(i.ref);
         return act(
           i,
           { type: "select", target: i.ref, value: i.option, locator },
@@ -327,7 +327,7 @@ export function buildTools(
           .array(z.number().int())
           .default([])
           .describe(
-            "Step numbers of your actions, in order, that lead from logging in as this role to the defect. Leave out detours and failed attempts. Empty = replay every action since that login.",
+            "Step numbers of your actions, in order, that lead from logging in as this role to the defect. The replay starts from a freshly reset app, so include the steps that create the records it needs (opening a record by its URL alone fails: it will not exist). Leave out detours and failed attempts. Empty = replay every action since that login.",
           ),
         check: z
           .discriminatedUnion("kind", [
@@ -393,6 +393,7 @@ export function buildTools(
           fallback_steps: fallback,
           check: i.check,
           unreplayable_steps: unreplayable,
+          expect_title: browser.activeRole ? await browser.page().title().catch(() => null) : null,
         };
         findings.attachReplay(finding, spec);
 

@@ -180,7 +180,7 @@ async function fuzz(role: Role, path: string) {
   step++;
   const started = Date.now();
   for (const ref of boxes) {
-    const locator = browser.describe(ref);
+    const locator = await browser.stableLocator(ref);
     await browser.locator(ref).fill(value, { timeout: 3_000 }).then(
       () => locator && steps.push({ type: "type", locator, text: value, press_enter: false }),
       () => {},
@@ -189,7 +189,7 @@ async function fuzz(role: Role, path: string) {
   const button = [...snap.matchAll(/- button "([^"]+)"[^\n]*\[ref=([a-z0-9]+)\]/g)].find((m) => SUBMIT.test(m[1].trim()));
   let submitted = "Enter";
   if (button) {
-    const locator: StableLocator | null = browser.describe(button[2]);
+    const locator: StableLocator | null = await browser.stableLocator(button[2]);
     await browser.locator(button[2]).click({ timeout: 3_000 }).catch(() => {});
     if (locator) steps.push({ type: "click", locator });
     submitted = `"${button[1]}"`;
