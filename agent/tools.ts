@@ -78,12 +78,9 @@ const AUTOCOMPLETE_WAIT_MS = 600;
 
 // Clicks n times in immediate succession (milliseconds apart, no model call in between).
 // Later clicks may legitimately miss (the button became disabled or the page moved on); that's reported, not an error.
-// Black-box rule: the agent tests through the app's pages like a user, so typed URLs may not reach other sites or the
-// app's REST API (seen in evaluation runs: reading stock tables and calling server methods by URL).
+// Typed URLs stay on the app under test. Its own API URLs are allowed: a user who knows one can type it too (D11).
 export function checkUserUrl(url: URL) {
   if (url.origin !== new URL(BASE_URL).origin) throw new Error("Navigation outside the app under test is not allowed.");
-  if (/^\/api(\/|$)/i.test(url.pathname))
-    throw new Error("API endpoints (/api/...) are not allowed. Test through the app's pages, as a real user would: find the data or action in the app's screens instead.");
 }
 
 export async function clickTimes(target: Locator, times: number): Promise<string | void> {
@@ -180,7 +177,7 @@ export function buildTools(
     }),
     navigate: tool({
       description:
-        "Go to a page of the app under test, e.g. / or /some/page?x=1. Other sites and the app's API endpoints (/api/...) are not allowed: reach data and actions through the app's pages, as a real user would.",
+        "Go to a path in the app under test, e.g. / or /some/page?x=1. Other sites are not allowed.",
       inputSchema: z.object({ ...base, path: z.string() }),
       execute: async (i) => {
         const url = new URL(i.path, BASE_URL);
