@@ -7,3 +7,5 @@ memory
 memory-*
 eval/*.state.json
 target/*.pdf
+targets
+eval/ground-truth

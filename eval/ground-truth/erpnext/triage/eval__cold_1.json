@@ -1,0 +1,37 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval/cold_1",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of \"Submit\"",
+      "verdict": "seeded:B13",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Sales User can create and save a Sales Invoice (forbidden by role)",
+      "verdict": "seeded:B02",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Stock User can create and save a Payment Entry (forbidden by role)",
+      "verdict": "seeded:B01",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Sales Invoice tax recalculated at 6.5% on save: grand total 394.42 instead of 392.57",
+      "verdict": "seeded:B03",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended from 3 to 1 unit",
+      "verdict": "seeded:B06",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Sales Order stays 100% delivered after a delivery return of 1 of 2 units",
+      "verdict": "seeded:B05",
+      "note": ""
+    }
+  }
+}

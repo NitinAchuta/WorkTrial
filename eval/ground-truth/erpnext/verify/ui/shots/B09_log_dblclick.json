@@ -1,0 +1,120 @@
+{
+  "label": "B09-dblclick",
+  "who": "sales",
+  "console": [
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=KjZwregkmUKhvXhFAABO' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    }
+  ],
+  "pageerrors": [],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/login",
+      "status": 200,
+      "ms": 80,
+      "at": "2026-12-03T06:54:28.051Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 28,
+      "at": "2026-12-03T06:54:28.641Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796280868361",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T06:54:28.641Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.desk_page.getpage",
+      "status": 200,
+      "ms": 33,
+      "at": "2026-12-03T06:54:28.665Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796280868362",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T06:54:28.673Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/app/customer/new",
+      "status": 301,
+      "ms": 7,
+      "at": "2026-12-03T06:54:30.013Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T06:54:30.158Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1796280870056",
+      "status": 200,
+      "ms": 24,
+      "at": "2026-12-03T06:54:30.173Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=new&_=1796280870057",
+      "status": 200,
+      "ms": 179,
+      "at": "2026-12-03T06:54:30.370Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796280870058",
+      "status": 200,
+      "ms": 183,
+      "at": "2026-12-03T06:54:30.374Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.search.get_link_title",
+      "status": 200,
+      "ms": 14,
+      "at": "2026-12-03T06:54:30.384Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.save.savedocs",
+      "status": 200,
+      "ms": 195,
+      "at": "2026-12-03T06:54:33.841Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.selling.doctype.customer.customer_overview.get_customer_companies",
+      "status": 200,
+      "ms": 16,
+      "at": "2026-12-03T06:54:33.874Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get_list?filters=%7B%22customer_name%22%3A%22UI%20Dbl%20dblclick%20O8UHF%22%7D&fields=%5B%22name%22%2C%22creation%22%5D&limit=50&doctype=Customer&_=1796280870059",
+      "status": 200,
+      "ms": 11,
+      "at": "2026-12-03T06:54:36.869Z"
+    }
+  ],
+  "landing": "http://localhost:8080/desk"
+}

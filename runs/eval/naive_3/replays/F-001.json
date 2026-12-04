@@ -1,0 +1,137 @@
+{
+  "finding_id": "F-001",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/customer?view=report"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "combobox",
+        "name": "Item Code",
+        "nth": 0
+      },
+      "text": "a",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "100",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Delivery Date",
+        "nth": 0
+      },
+      "text": "12-31-2026",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/customer?view=report"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "combobox",
+        "name": "Item Code",
+        "nth": 0
+      },
+      "text": "a",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "100",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Delivery Date",
+        "nth": 0
+      },
+      "text": "12-31-2026",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "check": {
+    "kind": "text_absent",
+    "text": "Permanently Cancel"
+  },
+  "unreplayable_steps": [
+    5,
+    9,
+    10,
+    11,
+    13
+  ]
+}

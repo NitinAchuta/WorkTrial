@@ -1,0 +1,219 @@
+[
+  {
+    "id": "F-001",
+    "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of \"Permanently Submit\"",
+    "severity": "minor",
+    "category": "copy",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as Sales",
+      "Open a draft Sales Order or Quotation",
+      "Click Submit",
+      "Dialog reads 'Permanently Cancel SAL-ORD-...?'"
+    ],
+    "expected": "Dialog reads \"Permanently Submit <doc>?\"",
+    "actual": "Dialog reads \"Permanently Cancel SAL-ORD-2026-00001?\" while submitting",
+    "confidence": 0.7,
+    "evidence": {
+      "trace_steps": [
+        25,
+        26
+      ],
+      "screenshots": [
+        "shots/025.png",
+        "shots/026.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order/SAL-ORD-2026-00001",
+    "reported_at_step": 26,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/warmup_0/replays/F-001.json"
+  },
+  {
+    "id": "F-002",
+    "title": "Stock User can create and save a Payment Entry (Create > Payment offered on Sales Order)",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Log in as Stock User (user3)",
+      "Open a submitted Sales Order, e.g. /desk/sales-order/SAL-ORD-2026-00001",
+      "Click Create > Payment",
+      "Enter a Cheque/Reference No and press Ctrl+S",
+      "Payment Entry ACC-PAY-2026-00001 is saved as Draft with a Submit button"
+    ],
+    "expected": "Stock User is not allowed to create payments: menu item hidden and save refused with a permission error",
+    "actual": "Payment Entry form opens and saves as Draft by Stock User (ACC-PAY-2026-00001) with Submit button available",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        31,
+        33,
+        34
+      ],
+      "screenshots": [
+        "shots/031.png",
+        "shots/033.png",
+        "shots/034.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/payment-entry/ACC-PAY-2026-00001",
+    "reported_at_step": 34,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/warmup_0/replays/F-002.json"
+  },
+  {
+    "id": "F-003",
+    "title": "Sales Invoice created from Sales Order recalculates tax at 6.5% on save: tax 24.07, grand total 394.42 instead of 22.22 / 392.57",
+    "severity": "critical",
+    "category": "data",
+    "account": {
+      "role": "accounts",
+      "user": "user2@test.com"
+    },
+    "steps": [
+      "Log in as Accounts; open submitted Sales Order (3 x Test Item @123.45, delivered)",
+      "Create > Sales Invoice; unsaved form shows tax 6% = 22.22, grand total 392.57",
+      "Press Ctrl+S to save",
+      "Saved invoice shows tax rate 6.500, tax 24.07, grand total 394.42, outstanding 394.42"
+    ],
+    "expected": "Net 370.35, tax 22.22, grand total 392.57 (6%) as in the order and delivery note",
+    "actual": "After save the tax row rate becomes 6.500, tax 24.07, grand total/outstanding 394.42",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        51,
+        52,
+        53
+      ],
+      "screenshots": [
+        "shots/051.png",
+        "shots/052.png",
+        "shots/053.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-invoice/ACC-SINV-2026-00001",
+    "reported_at_step": 53,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/warmup_0/replays/F-003.json"
+  },
+  {
+    "id": "F-004",
+    "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after its order is cancelled and amended to 1 of 3 units",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as Sales; submit a quotation for 3 x Test Item @123.45 (e.g. SAL-QTN-2026-00002)",
+      "Create > Sales Order, set delivery date, save and submit",
+      "Cancel the sales order, then Amend it, change qty to 1, save and submit (SAL-ORD-2026-00002-1: net 123.45, grand total 130.86)",
+      "Open Quotation list and check status of the quotation"
+    ],
+    "expected": "Quotation status is Partially Ordered (1 of 3 units ordered, amended order links to original)",
+    "actual": "Quotation list shows status Ordered with grand total 392.57",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        91,
+        92
+      ],
+      "screenshots": [
+        "shots/091.png",
+        "shots/092.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation?name=SAL-QTN-2026-00002",
+    "reported_at_step": 92,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/warmup_0/replays/F-004.json"
+  },
+  {
+    "id": "F-005",
+    "title": "Sales Order still shows 100% delivered after a delivery return is submitted",
+    "severity": "major",
+    "category": "data",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Complete a Sales Order of 3 units: delivered (MAT-DN-2026-00001) and invoiced",
+      "As Stock User open the delivery note, Create > Sales Return, set qty -1, save and submit (MAT-DN-2026-00002)",
+      "Open Sales Order list filtered on the order and read % Delivered and status"
+    ],
+    "expected": "% Delivered drops (3 delivered - 1 returned = 66.67%) and order no longer Completed",
+    "actual": "% Delivered remains 100 and status shows Submitted (no re-computation of delivery)",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        110,
+        111
+      ],
+      "screenshots": [
+        "shots/110.png",
+        "shots/111.png"
+      ],
+      "console_errors": [
+        "pageerror: Cannot read properties of undefined (reading 'get_value')"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order?name=SAL-ORD-2026-00001",
+    "reported_at_step": 111,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/warmup_0/replays/F-005.json"
+  },
+  {
+    "id": "F-006",
+    "title": "Sales User can open a new Sales Invoice form via typed URL (Save available) and sees Sales Invoice in sidebar",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as Sales User (user1)",
+      "Navigate to /desk/sales-invoice/new",
+      "A blank New Sales Invoice form opens with Save button; customer can be filled in; sidebar lists Sales Invoice"
+    ],
+    "expected": "Sales User cannot create invoices: access denied / 'Not permitted' on the new form",
+    "actual": "New Sales Invoice form is fully editable with a Save button for the Sales User (did not complete a save)",
+    "confidence": 0.55,
+    "evidence": {
+      "trace_steps": [
+        113,
+        115,
+        116
+      ],
+      "screenshots": [
+        "shots/113.png",
+        "shots/115.png",
+        "shots/116.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/sales-invoice/new-sales-invoice-svazurpkda",
+    "reported_at_step": 116,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/warmup_0/replays/F-006.json"
+  }
+]

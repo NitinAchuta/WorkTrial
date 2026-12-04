@@ -1,0 +1,43 @@
+{
+  "run_id": "eval-op/transfer_2",
+  "config": "agent",
+  "target": "openproject",
+  "snapshot": "v1",
+  "git_sha": "59a82a4",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "task": "Find as many real defects in this application as you can. Use the key journeys in the product brief as your guide to what matters: work through each one as the roles shown, and look for defects along the way and around them (wrong inputs, permissions, edge cases, what real users do). Call finish only when you have worked through every journey and have nothing left worth trying, with a summary of what you tested and what you would test next.",
+  "budget_usd": 5,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 2.2028,
+  "steps": 85,
+  "stop_reason": "completed",
+  "elapsed_s": 388,
+  "finish_summary": "I worked through J1, J2 and J3 as Devon, Paula and Vic and reported 7 findings. Four are high-confidence: Devon sees labour costs and real budget amounts, Devon can delete a work package, Vic can log time, and Devon's labour cost is calculated at 55 €/h instead of 50 €/h. The other three are lower-confidence: changing the assignee on the bug cleared its Budget, Devon's status menu has no Closed option, and Devon can open the wiki page under Project settings.\n\n- **J1:** Completed. Devon set Set up staging server to In progress and logged 3 h. The work package showed 165 € labour costs instead of 150 €, and Devon saw that figure too, which breaks rule 3.\n- **J2:** Completed with workarounds. Paula assigned the bug to Devon and set it to Confirmed. The assignee change removed the bug's Budget, so Paula had to set Relaunch Budget again. Devon set it to In progress, logged 2 h and commented. Devon's status list had no Closed option, so Paula closed it. The 2 h showed 110 € instead of 100 €. The budget showed 275 € spent and 1,725 € available, against the expected 250 € and 1,750 €.\n- **J3:** Completed.\n  - Vic: Budgets, /budgets/1 and cost reports were refused. Vic could open the Log time dialog, and the 1 h entry was saved (Paula later saw 4 h on the work package).\n  - HR Portal: /projects/hr-portal gave 404 for both Devon and Vic. Searching for \"Salary\" found nothing for either of them.\n  - Devon: The Delete option was offered and worked. /settings/general was refused, but /settings/wiki loaded.\n  - Not checked: I didn't try editing a work package as Vic or commenting as Vic. I only saw the fields looked read-only.\n\nNot tested, and what I would test next:\n- Whether editing or deleting a time entry updates the budget.\n- Invalid or empty hours, and double-submitting the Log time dialog.\n- Using two tabs on the same work package.",
+  "findings": [
+    "F-001 [major] Member (Devon) sees labour cost on work package and real budget amounts instead of 0 €",
+    "F-002 [major] Member can permanently delete work packages",
+    "F-003 [major] Changing a work package's assignee silently removes its Budget",
+    "F-004 [minor] Member cannot set a bug to Closed (status list lacks Closed)",
+    "F-005 [major] Labour cost computed at 55 €/h instead of Devon's 50 €/h; budget spent/available wrong",
+    "F-006 [major] Reader (Vic Viewer) can log time on a work package",
+    "F-007 [minor] Member can open Project settings (wiki settings page) and sees a toggle to change a project module"
+  ],
+  "memory": {
+    "mode": "warm",
+    "dir": "memory-transfer-2",
+    "entries_before": 2,
+    "entries_after": 14,
+    "added": 12,
+    "verified": 0,
+    "contradicted": 0,
+    "edited": 0,
+    "deleted": 0,
+    "expired": 0,
+    "evicted": 0,
+    "rejected": 0,
+    "reflection_cost_usd": 0.0204,
+    "prompt_chars": 566
+  }
+}

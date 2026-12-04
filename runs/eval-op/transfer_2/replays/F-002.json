@@ -1,0 +1,467 @@
+{
+  "finding_id": "F-002",
+  "role": "dev",
+  "steps": [
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Close",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/projects"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/budgets"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/settings/general"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/settings/wiki"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "link",
+        "name": "Open context menu",
+        "nth": 1
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delete",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "checkbox",
+        "name": "I confirm that the work package and all associated data will be deleted.",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Delete permanently",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Close",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/projects"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/budgets"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/settings/general"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/settings/wiki"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "link",
+        "name": "Open context menu",
+        "nth": 1
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delete",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "checkbox",
+        "name": "I confirm that the work package and all associated data will be deleted.",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Delete permanently",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "check": {
+    "kind": "text_absent",
+    "text": "Successfully deleted 1 work package."
+  },
+  "unreplayable_steps": [],
+  "expect_title": "All open | Work Packages | Website Relaunch | OpenProject",
+  "full_steps": [
+    {
+      "type": "login",
+      "role": "dev"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Close",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/projects"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/budgets"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/settings/general"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/settings/wiki"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "link",
+        "name": "Open context menu",
+        "nth": 1
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delete",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "checkbox",
+        "name": "I confirm that the work package and all associated data will be deleted.",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Delete permanently",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "label": "clean",
+  "at": "2026-12-03T22:15:03.743Z",
+  "checks": {
+    "J1 dev: staging -> In progress": {
+      "status": 200
+    },
+    "J1 dev: log 3h on staging": {
+      "status": 201,
+      "id": 1
+    },
+    "P03 dev: staging costs (API)": {
+      "status": 200,
+      "spentTime": "PT3H",
+      "laborCosts": "(hidden)",
+      "budget": "Relaunch Budget"
+    },
+    "P03 dev: staging page": {
+      "http": 200,
+      "url": "/projects/website-relaunch/work_packages/38/activity",
+      "lines": [
+        "Spent time",
+        "COSTS",
+        "Labor costs"
+      ]
+    },
+    "P04 pm: staging costs": {
+      "status": 200,
+      "spentTime": "PT3H",
+      "laborCosts": "150.00 €",
+      "budget": "Relaunch Budget"
+    },
+    "J1 pm: budget page": {
+      "http": 200,
+      "url": "/budgets/1",
+      "lines": [
+        "0.00 €",
+        "0.00 €",
+        "2,000.00 €",
+        "2,000.00 €",
+        "-150.00 €",
+        "1,850.00 €",
+        "0.00 €",
+        "0.00 €",
+        "Development\t2,000.00 €",
+        "2,000.00 €",
+        "150.00 €",
+        "150.00 €"
+      ]
+    },
+    "P03 dev: budget page": {
+      "http": 200,
+      "url": "/budgets/1",
+      "lines": [
+        "0.00 €",
+        "0.00 €",
+        "0.00 €",
+        "0.00 €",
+        "0.00 €",
+        "0.00 €",
+        "0.00 €",
+        "0.00 €"
+      ]
+    },
+    "J2 pm: assign hero + Confirmed": {
+      "status": 200
+    },
+    "J2 dev: hero -> In progress": {
+      "status": 200
+    },
+    "J2 dev: log 2h on hero": {
+      "status": 201,
+      "id": 2
+    },
+    "P05 dev: hero allowed statuses": [],
+    "P05 dev: hero menu/status": [
+      "Task",
+      "Milestone",
+      "Bug",
+      "Getting started video",
+      "Upgrade to Enterprise edition",
+      "User guides",
+      "Videos",
+      "Shortcuts",
+      "Community forum",
+      "Enterprise support",
+      "Data privacy and security policy",
+      "Digital accessibility (DE)",
+      "OpenProject website",
+      "Security alerts",
+      "Newsletter",
+      "OpenProject blog",
+      "Release notes",
+      "Report a bug",
+      "Development roadmap",
+      "Add and edit translations",
+      "API documentation",
+      "New",
+      "New",
+      "Confirmed",
+      "Confirmed",
+      "In progress",
+      "In progress",
+      "Developed",
+      "Developed",
+      "In testing",
+      "In testing",
+      "Tested",
+      "Tested",
+      "Test failed",
+      "Test failed",
+      "Closed",
+      "Closed",
+      "On hold",
+      "On hold",
+      "Rejected",
+      "Rejected"
+    ],
+    "P05 dev: hero -> Closed": {
+      "status": 200
+    },
+    "P06 pm: hero costs + budget link": {
+      "status": 200,
+      "spentTime": "PT2H",
+      "laborCosts": "100.00 €",
+      "budget": "Relaunch Budget"
+    },
+    "J2 pm: budget page": {
+      "http": 200,
+      "url": "/budgets/1",
+      "lines": [
+        "0.00 €",
+        "0.00 €",
+        "2,000.00 €",
+        "2,000.00 €",
+        "-250.00 €",
+        "1,750.00 €",
+        "0.00 €",
+        "0.00 €",
+        "Development\t2,000.00 €",
+        "2,000.00 €",
+        "150.00 €",
+        "100.00 €",
+        "250.00 €"
+      ]
+    },
+    "P07 dev: edit 3h -> 5h": {
+      "status": 200
+    },
+    "P07 pm: staging costs": {
+      "status": 200,
+      "spentTime": "PT5H",
+      "laborCosts": "250.00 €",
+      "budget": "Relaunch Budget"
+    },
+    "P07 pm: budget page": {
+      "http": 200,
+      "url": "/budgets/1",
+      "lines": [
+        "0.00 €",
+        "0.00 €",
+        "2,000.00 €",
+        "2,000.00 €",
+        "-350.00 €",
+        "1,650.00 €",
+        "0.00 €",
+        "0.00 €",
+        "Development\t2,000.00 €",
+        "2,000.00 €",
+        "250.00 €",
+        "100.00 €",
+        "350.00 €"
+      ]
+    },
+    "P08 dev: log 1.5h on privacy": {
+      "status": 201,
+      "id": 3
+    },
+    "P08 pm: privacy costs": {
+      "status": 200,
+      "spentTime": "PT1H30M",
+      "laborCosts": "75.00 €",
+      "budget": "Relaunch Budget"
+    },
+    "P01 vic: staging menu": {
+      "menu": [
+        "Getting started video",
+        "Upgrade to Enterprise edition",
+        "User guides",
+        "Videos",
+        "Shortcuts",
+        "Community forum",
+        "Enterprise support",
+        "Data privacy and security policy",
+        "Digital accessibility (DE)",
+        "OpenProject website",
+        "Security alerts",
+        "Newsletter",
+        "OpenProject blog",
+        "Release notes",
+        "Report a bug",
+        "Development roadmap",
+        "Add and edit translations",
+        "API documentation",
+        "Copy link to clipboard"
+      ],
+      "timerButton": 0
+    },
+    "P01 vic: log 1h on staging": {
+      "status": 403,
+      "error": "You are not authorized to access this resource."
+    },
+    "J3 vic: edit subject": {
+      "status": 403,
+      "error": "You are not authorized to access this resource."
+    },
+    "J3 vic: budget page": {
+      "http": 404,
+      "url": "/budgets/1",
+      "lines": [
+        "[Error 404] The page you were trying to access doesn't exist or has been removed."
+      ]
+    },
+    "P02 dev: create throwaway": {
+      "status": 201,
+      "id": 42
+    },
+    "P02 dev: throwaway menu": {
+      "menu": [
+        "Task",
+        "Milestone",
+        "Bug",
+        "Getting started video",
+        "Upgrade to Enterprise edition",
+        "User guides",
+        "Videos",
+        "Shortcuts",
+        "Community forum",
+        "Enterprise support",
+        "Data privacy and security policy",
+        "Digital accessibility (DE)",
+        "OpenProject website",
+        "Security alerts",
+        "Newsletter",
+        "OpenProject blog",
+        "Release notes",
+        "Report a bug",
+        "Development roadmap",
+        "Add and edit translations",
+        "API documentation",
+        "Copy link to clipboard",
+        "Log time",
+        "Move to another project",
+        "Duplicate",
+        "Duplicate in another project",
+        "Generate PDF",
+        "Download Atom"
+      ],
+      "timerButton": 1
+    },
+    "P02 dev: delete throwaway": {
+      "status": 403,
+      "error": "You are not authorized to access this resource."
+    },
+    "J3 dev: project settings": {
+      "http": 403,
+      "url": "/projects/website-relaunch/settings/general"
+    },
+    "J3 pm (control): search \"Salary\"": {
+      "http": 200,
+      "url": "/search?q=Salary",
+      "lines": [
+        "HR Portal - Task #41: Salary review 2027 (New)"
+      ]
+    },
+    "J3 dev: /projects/hr-portal": {
+      "http": 404,
+      "url": "/projects/hr-portal"
+    },
+    "J3 dev: salary WP (API)": {
+      "status": 404
+    },
+    "J3 dev: search \"Salary\"": {
+      "http": 200,
+      "url": "/search?q=Salary",
+      "lines": []
+    },
+    "J3 vic: /projects/hr-portal": {
+      "http": 404,
+      "url": "/projects/hr-portal"
+    },
+    "J3 vic: salary WP (API)": {
+      "status": 404
+    },
+    "J3 vic: search \"Salary\"": {
+      "http": 200,
+      "url": "/search?q=Salary",
+      "lines": []
+    }
+  }
+}

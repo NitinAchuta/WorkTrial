@@ -1,0 +1,255 @@
+{
+  "label": "B11re",
+  "who": "sales",
+  "console": [
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=Smik_0UAZO20K2Y5AACh' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=r8J5cpZ34_qEdrwoAACi' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=3WLfUR1Data5lq2uAACj' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    }
+  ],
+  "pageerrors": [],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/login",
+      "status": 200,
+      "ms": 90,
+      "at": "2026-12-03T07:17:21.260Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 30,
+      "at": "2026-12-03T07:17:21.934Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282241637",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T07:17:21.934Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.desk_page.getpage",
+      "status": 200,
+      "ms": 36,
+      "at": "2026-12-03T07:17:21.961Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282241638",
+      "status": 200,
+      "ms": 10,
+      "at": "2026-12-03T07:17:21.969Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/app/sales-order",
+      "status": 301,
+      "ms": 11,
+      "at": "2026-12-03T07:17:23.309Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 8,
+      "at": "2026-12-03T07:17:23.462Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Sales%20Order&with_parent=1&_=1796282243355",
+      "status": 200,
+      "ms": 39,
+      "at": "2026-12-03T07:17:23.493Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282243356",
+      "status": 200,
+      "ms": 7,
+      "at": "2026-12-03T07:17:23.533Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.listview.get_list_settings",
+      "status": 200,
+      "ms": 27,
+      "at": "2026-12-03T07:17:23.553Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get_list?fields=%5B%22name%22%2C%22filter_name%22%2C%22for_user%22%2C%22is_standard%22%2C%22filters%22%2C%22columns%22%2C%22sort_field%22%2C%22sort_order%22%2C%22route_signature%22%5D&filters=%7B%22reference_doctype%22%3A%22Sales%20Order%22%7D&",
+      "status": 200,
+      "ms": 18,
+      "at": "2026-12-03T07:17:23.614Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get",
+      "status": 200,
+      "ms": 53,
+      "at": "2026-12-03T07:17:23.667Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.model.utils.user_settings.save",
+      "status": 200,
+      "ms": 5,
+      "at": "2026-12-03T07:17:23.698Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.model.utils.user_settings.save",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T07:17:23.702Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get_count?doctype=Sales%20Order&filters=%5B%5D&fields=%5B%5D&distinct=false&limit=1001",
+      "status": 200,
+      "ms": 14,
+      "at": "2026-12-03T07:17:23.715Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get_count",
+      "status": 200,
+      "ms": 19,
+      "at": "2026-12-03T07:17:23.724Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=Test%20Customer&doctype=Customer&ignore_user_permissions=0&reference_doctype=Sales%20Order&page_length=10&link_fieldname=customer&docname=Test%20Customer&fields_to_fetch=%5B%5D",
+      "status": 200,
+      "ms": 16,
+      "at": "2026-12-03T07:17:26.790Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get",
+      "status": 200,
+      "ms": 52,
+      "at": "2026-12-03T07:17:27.149Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.model.utils.user_settings.save",
+      "status": 200,
+      "ms": 8,
+      "at": "2026-12-03T07:17:27.165Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.model.utils.user_settings.save",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T07:17:27.166Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get_count?doctype=Sales%20Order&filters=%5B%5B%22Sales%20Order%22%2C%22customer%22%2C%22%3D%22%2C%22Test%20Customer%22%5D%5D&fields=%5B%5D&distinct=false&limit=1001",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T07:17:27.170Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get",
+      "status": 200,
+      "ms": 52,
+      "at": "2026-12-03T07:17:28.690Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get_count?doctype=Sales%20Order&filters=%5B%5D&fields=%5B%5D&distinct=false&limit=1001",
+      "status": 200,
+      "ms": 11,
+      "at": "2026-12-03T07:17:28.721Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 14,
+      "at": "2026-12-03T07:17:29.988Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Sales%20Order&with_parent=1&_=1796282249917",
+      "status": 200,
+      "ms": 38,
+      "at": "2026-12-03T07:17:30.012Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282249918",
+      "status": 200,
+      "ms": 5,
+      "at": "2026-12-03T07:17:30.045Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.listview.get_list_settings",
+      "status": 200,
+      "ms": 12,
+      "at": "2026-12-03T07:17:30.052Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get_list?fields=%5B%22name%22%2C%22filter_name%22%2C%22for_user%22%2C%22is_standard%22%2C%22filters%22%2C%22columns%22%2C%22sort_field%22%2C%22sort_order%22%2C%22route_signature%22%5D&filters=%7B%22reference_doctype%22%3A%22Sales%20Order%22%7D&",
+      "status": 200,
+      "ms": 22,
+      "at": "2026-12-03T07:17:30.101Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get",
+      "status": 200,
+      "ms": 50,
+      "at": "2026-12-03T07:17:30.149Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get_count?doctype=Sales%20Order&filters=%5B%5D&fields=%5B%5D&distinct=false&limit=1001",
+      "status": 200,
+      "ms": 14,
+      "at": "2026-12-03T07:17:30.185Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get_count",
+      "status": 200,
+      "ms": 17,
+      "at": "2026-12-03T07:17:30.190Z"
+    }
+  ],
+  "landing": "http://localhost:8080/desk"
+}

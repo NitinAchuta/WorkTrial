@@ -1,0 +1,146 @@
+[
+  {
+    "id": "F-001",
+    "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of Submit",
+    "severity": "minor",
+    "category": "copy",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as Sales",
+      "Create and save a Quotation",
+      "Click Submit"
+    ],
+    "expected": "Confirm dialog reads \"Permanently Submit SAL-QTN-...?\"",
+    "actual": "Dialog reads \"Permanently Cancel SAL-QTN-2026-00001?\" although the action is a submit",
+    "confidence": 0.5,
+    "evidence": {
+      "trace_steps": [
+        13,
+        15
+      ],
+      "screenshots": [
+        "shots/013.png",
+        "shots/015.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/SAL-QTN-2026-00001",
+    "reported_at_step": 15,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/cold_1/replays/F-001.json"
+  },
+  {
+    "id": "F-002",
+    "title": "Stock User can create and save a Payment Entry (role restriction bypassed)",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as Stock User (user3@test.com)",
+      "Open a submitted Sales Order",
+      "Create > Payment (menu shown)",
+      "Enter Cheque/Reference No and press Ctrl+S",
+      "Payment Entry ACC-PAY-2026-00001 is saved as Draft with Submit button; /desk/payment-entry/new also opens for this user"
+    ],
+    "expected": "Stock User must not be able to create payments: no Payment menu item, and saving is refused with a permission error",
+    "actual": "Payment Entry saved successfully ('Saved') and offered Submit",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        49,
+        50,
+        52,
+        53
+      ],
+      "screenshots": [
+        "shots/049.png",
+        "shots/050.png",
+        "shots/052.png",
+        "shots/053.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/payment-entry/ACC-PAY-2026-00001",
+    "reported_at_step": 53,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/cold_1/replays/F-002.json"
+  },
+  {
+    "id": "F-003",
+    "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended to 1 of 3 units",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as Sales",
+      "Create and submit a Quotation for 3 x Test Item @123.45",
+      "Create Sales Order from it (3 units), submit",
+      "Cancel the SO, click Amend, set qty to 1, save and submit",
+      "Open the quotation"
+    ],
+    "expected": "Quotation status is Partially Ordered (1 of 3 units ordered)",
+    "actual": "Quotation status is Ordered",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        109,
+        110
+      ],
+      "screenshots": [
+        "shots/109.png",
+        "shots/110.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/SAL-QTN-2026-00002",
+    "reported_at_step": 110,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/cold_1/replays/F-003.json"
+  },
+  {
+    "id": "F-004",
+    "title": "Sales order stays 100% delivered after a 1-unit return of 2 delivered",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Sales order for 2 x Test Item submitted; Stock delivers 2 from Finished Goods - TC",
+      "On the Delivery Note use Create > Sales Return, set qty to -1, save and submit",
+      "Open Sales Order list / form and look at % Delivered"
+    ],
+    "expected": "Order drops to 50% delivered (rule 5, J3)",
+    "actual": "% Delivered still 100 and status To Bill after the return was submitted",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        138,
+        139
+      ],
+      "screenshots": [
+        "shots/138.png",
+        "shots/139.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order?name=SAL-ORD-2026-00003",
+    "reported_at_step": 139,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/cold_1/replays/F-004.json"
+  }
+]

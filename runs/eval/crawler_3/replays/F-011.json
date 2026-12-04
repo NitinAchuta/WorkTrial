@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-011",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/selling/customer-group"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/selling/customer-group"
+    }
+  ],
+  "check": {
+    "kind": "no_axe_violation",
+    "rule": "listitem"
+  },
+  "unreplayable_steps": []
+}

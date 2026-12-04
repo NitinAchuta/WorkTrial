@@ -1,0 +1,86 @@
+{
+  "finding_id": "F-001",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/new"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Tab"
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "check": {
+    "kind": "text_absent",
+    "text": "Permanently Cancel"
+  },
+  "unreplayable_steps": []
+}

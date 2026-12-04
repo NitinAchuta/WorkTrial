@@ -1,0 +1,32 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval/cold_3",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of \"Submit\"",
+      "verdict": "seeded:B13",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Sales Invoice created from Sales Order changes tax rate to 6.5% on save (tax 24.07, grand total 394.42 instead of 22.22 / 392.57)",
+      "verdict": "seeded:B03",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended to 1 of 3 units",
+      "verdict": "seeded:B06",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Stock User can view Payment Entries and open the New Payment Entry form (should have no access to payments)",
+      "verdict": "seeded:B01",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Sales order stays \"To Bill\" (100% delivered) after delivery return of 1 of 2 units",
+      "verdict": "seeded:B05",
+      "note": ""
+    }
+  }
+}

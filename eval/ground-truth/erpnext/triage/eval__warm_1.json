@@ -1,0 +1,47 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval/warm_1",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of submit",
+      "verdict": "seeded:B13",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Sales Invoice from Sales Order recalculates tax at 6.5% on save",
+      "verdict": "seeded:B03",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended to 1 of 3 units",
+      "verdict": "seeded:B06",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Stock User can create and save a Payment Entry (Create > Payment offered on Sales Order)",
+      "verdict": "seeded:B01",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Delivery Note can be submitted for more units than ordered (2 delivered vs 1 ordered)",
+      "verdict": "seeded:B07",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Sales Order still shows 100% delivered after a delivery return is submitted",
+      "verdict": "seeded:B05",
+      "note": ""
+    },
+    "F-007": {
+      "title": "Sales User can open a new Sales Invoice form via typed URL (Save available) and sees Sales Invoice in sidebar",
+      "verdict": "seeded:B02",
+      "note": ""
+    },
+    "F-008": {
+      "title": "Submitting a 3-unit Delivery Note drops stock by 4: an unrequested Material Issue of 1 unit is created",
+      "verdict": "seeded:B04",
+      "note": ""
+    }
+  }
+}

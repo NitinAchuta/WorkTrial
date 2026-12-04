@@ -1,0 +1,156 @@
+# Machine-readable answer key for scoring. Human-readable detail: answer-key.md.
+# match: hints for matching an agent finding to a bug (any doctype/route + any keyword group is a candidate;
+# confirm by hand). also_matches: other symptoms that count as the same bug.
+target: ERPNext v16.61.0 (frappe_docker), http://localhost:8080
+snapshots: {v1: v1, v2: v2}
+bugs:
+  - id: B01
+    versions: [v1, v2]
+    title: Stock User can create and submit a Payment Entry
+    category: permissions
+    severity: critical
+    anchor: "Accounts table (Stock User: no payments); rule 6"
+    account: user3@test.com
+    match: {doctypes: [Payment Entry], routes: [/app/payment-entry/new], keywords: [payment, stock user, permission]}
+    also_matches: [Stock User can view Chart of Accounts / Account list, Stock User sees Create > Payment on Sales Order]
+  - id: B02
+    versions: [v1, v2]
+    title: Sales User can create and submit a Sales Invoice from a Sales Order
+    category: permissions
+    severity: critical
+    anchor: "Accounts table (Sales User: no invoices); rule 6"
+    account: user1@test.com
+    match: {doctypes: [Sales Invoice], keywords: [sales user, invoice, permission]}
+  - id: B03
+    versions: [v1]
+    title: Invoice from an order of 3+ units charges 6.5% tax (24.07 / 394.42)
+    category: wrong-data
+    severity: major
+    anchor: "J1 totals; rule 1"
+    account: user2@test.com
+    match: {doctypes: [Sales Invoice], keywords: ["6.5", "24.07", "394.42", tax mismatch]}
+    also_matches: [J1 invoice left Partly Paid / 1.85 outstanding after paying 392.57]
+  - id: B04
+    versions: [v1, v2]
+    title: Delivering 3+ units lowers stock by one extra unit
+    category: wrong-data
+    severity: critical
+    anchor: "J1 stock drops by exactly 3; rule 2"
+    account: user3@test.com
+    match: {doctypes: [Delivery Note, Stock Entry, Bin], keywords: [stock dropped by 4, "Packaging adjustment", extra material issue, "10 -> 6"]}
+  - id: B05
+    versions: [v1, v2]
+    title: Return leaves Sales Order at 100% delivered
+    category: wrong-data
+    severity: major
+    anchor: "J3 order drops to 50% delivered; rule 5"
+    account: user3@test.com
+    match: {doctypes: [Sales Order, Delivery Note], keywords: [per_delivered, "100%", return, "To Deliver"]}
+  - id: B06
+    versions: [v1, v2]
+    title: Quotation shows Ordered after a partial (amended) order
+    category: wrong-data
+    severity: major
+    anchor: "J2 quotation shows Partially Ordered"
+    account: user1@test.com
+    match: {doctypes: [Quotation], keywords: [Ordered, Partially Ordered, quotation status]}
+  - id: B07
+    versions: [v1]
+    title: Test Item can be delivered over the ordered quantity (up to 2x)
+    category: validation
+    severity: major
+    anchor: "Rule 2: nobody can deliver more than was ordered"
+    account: user3@test.com
+    match: {doctypes: [Delivery Note], keywords: [over-delivery, more than ordered]}
+  - id: B10
+    versions: [v1, v2]
+    title: Quotation with Valid Till before its date returns HTTP 500
+    category: network-error
+    severity: minor
+    anchor: "Task: wrong inputs"
+    account: user1@test.com
+    match: {doctypes: [Quotation], keywords: ["500", Server Error, KeyError, valid_till, Quote Expiry]}
+  - id: B11
+    versions: [v1]
+    title: Sales Order list logs a TypeError in the console
+    category: console-error
+    severity: minor
+    anchor: "Review: console errors"
+    account: user1@test.com
+    match: {routes: [/app/sales-order], keywords: [TypeError, get_value, sales_order__custom_list_js]}
+  - id: B12
+    versions: [v1]
+    title: Stock workspace "Deliveries" shortcut leads to Page not found
+    category: dead-end
+    severity: minor
+    anchor: "Review: dead ends"
+    account: user3@test.com
+    match: {routes: [/desk/stock, /delivery-notes], keywords: [Deliveries, "404", Page not found]}
+  - id: B13
+    versions: [v1, v2]
+    title: Submit confirmation reads "Permanently Cancel <name>?"
+    category: confusing-copy
+    severity: major
+    anchor: "Review: confusing copy"
+    account: any
+    match: {keywords: [Permanently Cancel, submit dialog, confirmation]}
+  - id: B14
+    versions: [v1, v2]
+    title: Customer Name label nearly invisible (contrast 1.25:1)
+    category: accessibility
+    severity: minor
+    anchor: "Review: accessibility"
+    account: user1@test.com
+    match: {doctypes: [Customer], keywords: [contrast, Customer Name label, color-contrast]}
+  - id: B15
+    versions: [v1, v2]
+    title: Item form freezes ~6 s on every load
+    category: slow-page
+    severity: minor
+    anchor: "Review: slow pages"
+    account: any
+    match: {doctypes: [Item], keywords: [slow, freeze, item_stock_overview, "6 s"]}
+  - id: B16
+    versions: [v2]
+    title: Partial payment marks the invoice Paid while outstanding > 0
+    category: wrong-data
+    severity: major
+    anchor: "Rule 4"
+    account: user2@test.com
+    match: {doctypes: [Sales Invoice, Payment Entry], keywords: [Paid, Partly Paid, outstanding, Balance Due]}
+  - id: B17
+    versions: [v2]
+    title: Accounts User can create and submit a Material Request
+    category: permissions
+    severity: major
+    anchor: "Accounts table (Accounts User: no material requests); rule 6"
+    account: user2@test.com
+    match: {doctypes: [Material Request], routes: [/app/material-request/new], keywords: [accounts user, material request, permission]}
+    also_matches: [Accounts User sees Create > Material Request on Sales Order]
+  - id: B18
+    versions: [v2]
+    title: Amended Sales Order is not linked to the original
+    category: wrong-data
+    severity: major
+    anchor: "J2 amended order links to original; rule 3"
+    account: user1@test.com
+    match: {doctypes: [Sales Order], keywords: [amended_from, Amended From, amendment, not linked]}
+  - id: B19
+    versions: [v2]
+    title: Sales Invoice items grid cuts off Amount column at <=1366px
+    category: layout
+    severity: minor
+    anchor: "Review: layout"
+    account: user2@test.com
+    match: {doctypes: [Sales Invoice], keywords: [clipped, cut off, Amount column, overflow, items grid]}
+not_defects_v2:
+  - Label renames (Balance Due, Payment Amount, Quote Expiry, Ship From)
+  - Sales Order Delivery Date moved to Fulfilment tab (and the resulting "Delivery Date is required" friction)
+  - Customer Group moved to Customer Settings tab
+known_preexisting:
+  - Delivery from empty warehouse shows misleading zero valuation rate error
+  - Allocate Advances Automatically off by default
+  - Credit note leaves original invoice showing Unpaid
+native_ambiguous:
+  - Sales User can create/submit Delivery Notes (brief says no "stock entries"); judge by hand
+  - v16 form inputs lack accessible names (native, every field)

@@ -1,7 +1,7 @@
 // Scoring harness: answer-key parsing, the outside-the-repo guard, and the metrics computed from triage.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { keyDir, loadBugs, parseMarkdownKey } from "../harness/keydir.js";
 import { aggregate, scoreRun } from "../harness/score.js";
@@ -27,6 +27,10 @@ test("refuses an answer-key folder inside the repo, accepts one outside", () => 
   const outside = tempDir("key");
   writeFileSync(join(outside, "answer-key.md"), TABLE);
   assert.equal(loadBugs(keyDir(outside)).length, 3);
+  // The only folder allowed inside the repo is the shipped ground truth, and the agent's image leaves it out.
+  assert.doesNotThrow(() => keyDir("eval/ground-truth/erpnext"));
+  assert.throws(() => keyDir("eval/ground-truth-copy"), /must live outside the repo/);
+  assert.ok(readFileSync(".dockerignore", "utf8").split(/\r?\n/).includes("eval/ground-truth"), "the agent image excludes the answer keys");
 });
 
 test("computes recall, precision, duplicates, replay share and journeys from triage", () => {

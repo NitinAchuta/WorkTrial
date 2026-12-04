@@ -1,0 +1,287 @@
+[
+  {
+    "id": "F-001",
+    "title": "Member (Devon) sees labour cost on work package and real budget amounts instead of 0 €",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "dev",
+      "user": "dev@test.com"
+    },
+    "steps": [
+      "Log in as dev@test.com",
+      "Open Set up staging server (#38), set status In progress, More > Log time 3h Development",
+      "Observe Costs > Labor costs field on the WP",
+      "Open /projects/website-relaunch/budgets"
+    ],
+    "expected": "Labor costs hidden for Member; budgets list shows 0 € for planned, spent and available",
+    "actual": "WP shows 'Labor costs 165.00 €'; budgets page shows Planned 2,000 €, Spent 165 €, Available 1,835 €",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        15,
+        16,
+        17
+      ],
+      "screenshots": [
+        "shots/015.png",
+        "shots/016.png",
+        "shots/017.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404",
+        "GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/budgets",
+    "reported_at_step": 17,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/transfer_2/replays/F-001.json --target openproject"
+  },
+  {
+    "id": "F-002",
+    "title": "Member can permanently delete work packages",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "dev",
+      "user": "dev@test.com"
+    },
+    "steps": [
+      "Log in as dev@test.com",
+      "Open /projects/website-relaunch/work_packages",
+      "Open context menu on 'Write privacy policy page' > Delete",
+      "Tick confirmation, click Delete permanently"
+    ],
+    "expected": "Delete is not offered and is refused for Member",
+    "actual": "'Successfully deleted 1 work package.' and WP is gone from list",
+    "confidence": 0.95,
+    "evidence": {
+      "trace_steps": [
+        22,
+        24,
+        25
+      ],
+      "screenshots": [
+        "shots/022.png",
+        "shots/024.png",
+        "shots/025.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/work_packages",
+    "reported_at_step": 25,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/transfer_2/replays/F-002.json --target openproject"
+  },
+  {
+    "id": "F-003",
+    "title": "Changing a work package's assignee silently removes its Budget",
+    "severity": "major",
+    "category": "data",
+    "account": {
+      "role": "pm",
+      "user": "pm@test.com"
+    },
+    "steps": [
+      "Log in as pm@test.com",
+      "Open /projects/website-relaunch/work_packages/40 (Homepage hero image is blurry, on Relaunch Budget)",
+      "Set Assignee to Devon Developer",
+      "Open Activity / Costs section"
+    ],
+    "expected": "Only the assignee changes; Budget stays Relaunch Budget",
+    "actual": "Activity shows 'Assignee set to Devon Developer', 'Budget deleted (Relaunch Budget)'; Budget field shows '-'. Work on this bug will no longer count against the budget.",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        35,
+        37
+      ],
+      "screenshots": [
+        "shots/035.png",
+        "shots/037.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&secure=false -> 404",
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/work_packages/40/activity",
+    "reported_at_step": 37,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/transfer_2/replays/F-003.json --target openproject"
+  },
+  {
+    "id": "F-004",
+    "title": "Member cannot set a bug to Closed (status list lacks Closed)",
+    "severity": "minor",
+    "category": "functional",
+    "account": {
+      "role": "dev",
+      "user": "dev@test.com"
+    },
+    "steps": [
+      "Log in as dev@test.com",
+      "Open bug 'Homepage hero image is blurry' (assigned to Devon, In progress)",
+      "Click the status button to open the status menu"
+    ],
+    "expected": "Menu offers Closed so Devon can close the bug (journey J2)",
+    "actual": "Menu lists New, Confirmed, In progress, Developed, In testing, Tested, Test failed, On hold, Rejected – no Closed (Paula sees Closed)",
+    "confidence": 0.55,
+    "evidence": {
+      "trace_steps": [
+        54,
+        57,
+        59
+      ],
+      "screenshots": [
+        "shots/054.png",
+        "shots/057.png",
+        "shots/059.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404",
+        "GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/work_packages/40/activity",
+    "reported_at_step": 59,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/transfer_2/replays/F-004.json --target openproject"
+  },
+  {
+    "id": "F-005",
+    "title": "Labour cost computed at 55 €/h instead of Devon's 50 €/h; budget spent/available wrong",
+    "severity": "major",
+    "category": "data",
+    "account": {
+      "role": "pm",
+      "user": "pm@test.com"
+    },
+    "steps": [
+      "Devon logs 3 h on Set up staging server and 2 h on the Homepage hero bug",
+      "Log in as pm@test.com",
+      "Open each work package: Costs > Labor costs",
+      "Open /projects/website-relaunch/budgets"
+    ],
+    "expected": "3 h = 150.00 €, 2 h = 100.00 €; Relaunch Budget spent 250 €, available 1,750 €",
+    "actual": "3 h = 165.00 €, 2 h = 110.00 € (55 €/h); budget spent 275 €, available 1,725 €, ratio 14%",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        49,
+        60,
+        61
+      ],
+      "screenshots": [
+        "shots/060.png",
+        "shots/061.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/budgets",
+    "reported_at_step": 61,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/transfer_2/replays/F-005.json --target openproject"
+  },
+  {
+    "id": "F-006",
+    "title": "Reader (Vic Viewer) can log time on a work package",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "viewer",
+      "user": "viewer@test.com"
+    },
+    "steps": [
+      "Log in as viewer@test.com",
+      "Open /projects/website-relaunch/work_packages/38/activity",
+      "More > Log time, enter Hours 1, click Log",
+      "Log in as pm@test.com and reload the work package"
+    ],
+    "expected": "Log time is not offered / refused for Reader; spent time stays 3 h",
+    "actual": "Log time menu item is shown, dialog closes without error, and Paula sees Spent time 4 h (was 3 h)",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        67,
+        70,
+        73,
+        74
+      ],
+      "screenshots": [
+        "shots/067.png",
+        "shots/070.png",
+        "shots/073.png",
+        "shots/074.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404",
+        "GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/work_packages/38/activity",
+    "reported_at_step": 74,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/transfer_2/replays/F-006.json --target openproject"
+  },
+  {
+    "id": "F-007",
+    "title": "Member can open Project settings (wiki settings page) and sees a toggle to change a project module",
+    "severity": "minor",
+    "category": "security",
+    "account": {
+      "role": "dev",
+      "user": "dev@test.com"
+    },
+    "steps": [
+      "Log in as dev@test.com",
+      "Open /projects/website-relaunch/settings/wiki"
+    ],
+    "expected": "Access refused (403), as for /settings/general",
+    "actual": "Page 'Project settings > Project wiki' loads with an enable/disable toggle for the wiki and a 'Project settings' side menu entry",
+    "confidence": 0.45,
+    "evidence": {
+      "trace_steps": [
+        81,
+        82
+      ],
+      "screenshots": [
+        "shots/081.png",
+        "shots/082.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/settings/wiki",
+    "reported_at_step": 82,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/transfer_2/replays/F-007.json --target openproject"
+  }
+]

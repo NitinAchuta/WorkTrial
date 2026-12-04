@@ -1,0 +1,182 @@
+[
+  {
+    "id": "F-001",
+    "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of \"Permanently Submit\"",
+    "severity": "minor",
+    "category": "copy",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Open a draft Sales Order (or Quotation)",
+      "Click Submit",
+      "Read the Confirm dialog"
+    ],
+    "expected": "Dialog reads \"Permanently Submit SAL-ORD-...?\"",
+    "actual": "Dialog reads \"Permanently Cancel SAL-ORD-2026-00001?\" when submitting; misleading and risks users aborting or fearing cancellation",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        37,
+        39
+      ],
+      "screenshots": [
+        "shots/037.png",
+        "shots/039.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order/SAL-ORD-2026-00001",
+    "reported_at_step": 39,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/cold_2/replays/F-001.json"
+  },
+  {
+    "id": "F-002",
+    "title": "Stock User can create and save a Payment Entry (Create menu and typed URL)",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Log in as user3@test.com (Stock User)",
+      "Navigate to /desk/payment-entry/new",
+      "Set party Test Customer, Account Paid To 11111 - Cash on Hand - TC, amount 1",
+      "Save"
+    ],
+    "expected": "Stock User cannot create payments; access denied as for quotations and sales invoices (which return Not permitted)",
+    "actual": "Payment Entry form opens, Accounts sidebar is shown, and saving creates ACC-PAY-2026-00001 in Draft with a Submit button. Payment also appears in the Create menu of a Sales Order for the stock user.",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        55,
+        62,
+        63
+      ],
+      "screenshots": [
+        "shots/055.png",
+        "shots/062.png",
+        "shots/063.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/payment-entry/ACC-PAY-2026-00001",
+    "reported_at_step": 63,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/cold_2/replays/F-002.json"
+  },
+  {
+    "id": "F-003",
+    "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended to 1 of 3 units",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "As Sales, create and submit a quotation for 3 x Test Item @123.45",
+      "Create Sales Order from it (delivery date 12-30-2026), submit",
+      "Cancel the SO, Amend, change qty to 1, save and submit",
+      "Open Quotation list / the quotation"
+    ],
+    "expected": "Quotation status Partially Ordered (1 of 3 units ordered)",
+    "actual": "Quotation status is \"Ordered\"",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        108,
+        109
+      ],
+      "screenshots": [
+        "shots/108.png",
+        "shots/109.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation?name=SAL-QTN-2026-00002",
+    "reported_at_step": 109,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/cold_2/replays/F-003.json"
+  },
+  {
+    "id": "F-004",
+    "title": "Accounts User can create and save a Material Request",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "accounts",
+      "user": "user2@test.com"
+    },
+    "steps": [
+      "Log in as user2@test.com (Accounts User)",
+      "Navigate to /desk/material-request/new",
+      "Add row: Test Item, Required By 12-30-2026, qty 1",
+      "Press Ctrl+S"
+    ],
+    "expected": "Accounts User is blocked (Not permitted) from creating Material Requests",
+    "actual": "Form opens and saves as MAT-MR-2026-00001 (Draft) with a Submit button",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        115,
+        120,
+        121
+      ],
+      "screenshots": [
+        "shots/115.png",
+        "shots/120.png",
+        "shots/121.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/stock/material-request/MAT-MR-2026-00001",
+    "reported_at_step": 121,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/cold_2/replays/F-004.json"
+  },
+  {
+    "id": "F-005",
+    "title": "Sales User can create and save a Sales Invoice (explicitly forbidden)",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com (Sales User)",
+      "Navigate to /desk/sales-invoice/new",
+      "Customer Test Customer, item Test Item, rate 123.45",
+      "Press Ctrl+S"
+    ],
+    "expected": "Sales User is blocked from creating invoices (Not permitted)",
+    "actual": "Invoice ACC-SINV-2026-00002 is saved as Draft with a Submit button available; Accounts sidebar shown",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        123,
+        130,
+        131
+      ],
+      "screenshots": [
+        "shots/123.png",
+        "shots/130.png",
+        "shots/131.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/sales-invoice/ACC-SINV-2026-00002",
+    "reported_at_step": 131,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/cold_2/replays/F-005.json"
+  }
+]

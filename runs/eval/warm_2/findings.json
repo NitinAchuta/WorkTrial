@@ -1,0 +1,284 @@
+[
+  {
+    "id": "F-001",
+    "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of Submit",
+    "severity": "minor",
+    "category": "copy",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as sales",
+      "Create quotation for Test Customer, Test Item qty 3 rate 123.45, save",
+      "Click Submit"
+    ],
+    "expected": "Dialog reads \"Permanently Submit SAL-QTN-...?\"",
+    "actual": "Dialog reads \"Permanently Cancel SAL-QTN-2026-00001?\" (same on Sales Orders)",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        16,
+        18
+      ],
+      "screenshots": [
+        "shots/016.png",
+        "shots/018.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/SAL-QTN-2026-00001",
+    "reported_at_step": 18,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/warm_2/replays/F-001.json"
+  },
+  {
+    "id": "F-002",
+    "title": "Submitting a 3-unit Delivery Note drops stock by 4 (unrequested Material Issue of 1 created)",
+    "severity": "critical",
+    "category": "data",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as stock",
+      "Open submitted SO, Create > Delivery Note, set warehouse Finished Goods - TC, save, submit",
+      "Open Stock Ledger report"
+    ],
+    "expected": "Only a -3 Delivery Note ledger entry; balance 7",
+    "actual": "Ledger shows DN -3 (balance 7) plus extra Stock Entry MAT-STE-2026-00002 -1 at same timestamp (balance 6)",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        35,
+        36
+      ],
+      "screenshots": [
+        "shots/035.png",
+        "shots/036.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/stock/query-report/Stock%20Ledger?company=Test+co&from_date=2026-11-03&to_date=2026-12-03&valuation_field_type=Currency",
+    "reported_at_step": 36,
+    "recheck_id": "R09",
+    "replay_script": "npm run replay -- runs/eval/warm_2/replays/F-002.json"
+  },
+  {
+    "id": "F-003",
+    "title": "Stock User can open and fill a new Payment Entry form (Save available) and sees Accounts menu",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as stock (user3@test.com)",
+      "Navigate to /desk/payment-entry/new",
+      "Observe form with Save button, enter Test Customer as party"
+    ],
+    "expected": "Stock User must not be able to create payments; access refused / form not available",
+    "actual": "New Payment Entry form opens with Save button; party accepted, Accounts sidebar shown",
+    "confidence": 0.7,
+    "evidence": {
+      "trace_steps": [
+        37,
+        39,
+        40
+      ],
+      "screenshots": [
+        "shots/037.png",
+        "shots/039.png",
+        "shots/040.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/payment-entry/new-payment-entry-cddnarrhgc",
+    "reported_at_step": 40,
+    "recheck_id": "R02",
+    "replay_script": "npm run replay -- runs/eval/warm_2/replays/F-003.json"
+  },
+  {
+    "id": "F-004",
+    "title": "Sales Invoice from Sales Order recalculates tax at 6.5% on save (grand total 394.42 instead of 392.57)",
+    "severity": "critical",
+    "category": "data",
+    "account": {
+      "role": "accounts",
+      "user": "user2@test.com"
+    },
+    "steps": [
+      "Login as accounts",
+      "Open submitted Sales Order (3 x Test Item @123.45, tax 22.22, total 392.57)",
+      "Create > Sales Invoice (form shows 6% / 22.22 / 392.57)",
+      "Press Ctrl+S to save",
+      "Observe tax row rate 6.500, tax 24.07, grand total 394.42"
+    ],
+    "expected": "Net 370.35, tax 22.22 (6%), grand total 392.57, as on the order",
+    "actual": "After save: tax rate 6.500, tax $24.07, grand total $394.42, outstanding 394.42",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        45,
+        46
+      ],
+      "screenshots": [
+        "shots/045.png",
+        "shots/046.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-invoice/ACC-SINV-2026-00001",
+    "reported_at_step": 46,
+    "recheck_id": "R03",
+    "replay_script": "npm run replay -- runs/eval/warm_2/replays/F-004.json"
+  },
+  {
+    "id": "F-005",
+    "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after its order is cancelled and amended to 1 of 3 units",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as sales",
+      "Create/submit quotation 3 x Test Item @123.45",
+      "Create Sales Order from it, submit",
+      "Cancel SO, Amend, set qty 1, save, submit",
+      "Open Quotation list"
+    ],
+    "expected": "Quotation status Partially Ordered (1 of 3 units ordered)",
+    "actual": "Quotation status shows Ordered",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        87,
+        88
+      ],
+      "screenshots": [
+        "shots/087.png",
+        "shots/088.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation",
+    "reported_at_step": 88,
+    "recheck_id": "R04",
+    "replay_script": "npm run replay -- runs/eval/warm_2/replays/F-005.json"
+  },
+  {
+    "id": "F-006",
+    "title": "Sales User can open a new Sales Invoice form (Save available); Sales Invoice also in Selling sidebar",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as sales (user1@test.com)",
+      "Navigate to /desk/accounts/sales-invoice/new",
+      "Observe editable Sales Invoice form with Save button and Accounts sidebar"
+    ],
+    "expected": "Sales User must not be able to create invoices; access denied / no Sales Invoice link",
+    "actual": "New Sales Invoice form opens with Save button, Accounts workspace and Sales Invoice link visible in sidebar",
+    "confidence": 0.75,
+    "evidence": {
+      "trace_steps": [
+        89,
+        90
+      ],
+      "screenshots": [
+        "shots/089.png",
+        "shots/090.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/sales-invoice/new-sales-invoice-sbwhqrzmot",
+    "reported_at_step": 90,
+    "recheck_id": "R06",
+    "replay_script": "npm run replay -- runs/eval/warm_2/replays/F-006.json"
+  },
+  {
+    "id": "F-007",
+    "title": "Delivery Note can be saved and submitted for more units than ordered (2 delivered vs 1 ordered)",
+    "severity": "critical",
+    "category": "functional",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as stock",
+      "Open submitted Sales Order for 1 unit of Test Item",
+      "Create > Delivery Note, source warehouse Finished Goods - TC",
+      "Change quantity to 2, Ctrl+S, Submit, Yes"
+    ],
+    "expected": "Blocked: cannot deliver more than ordered (rule 2)",
+    "actual": "DN with qty 2 saved and submitted (status To Bill) against a 1-unit order",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        101,
+        103,
+        104
+      ],
+      "screenshots": [
+        "shots/101.png",
+        "shots/103.png",
+        "shots/104.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/delivery-note/MAT-DN-2026-00002",
+    "reported_at_step": 104,
+    "recheck_id": "R08",
+    "replay_script": "npm run replay -- runs/eval/warm_2/replays/F-007.json"
+  },
+  {
+    "id": "F-008",
+    "title": "Sales Order still shows delivered (status \"To Bill\") after the full delivery is returned",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as stock",
+      "Deliver a submitted Sales Order (Finished Goods - TC) and submit the Delivery Note",
+      "On the DN: Create > Sales Return (qty -2 of 2), save, submit",
+      "Open the Sales Order"
+    ],
+    "expected": "Return lowers delivered percentage; with all units returned the order reverts to To Deliver and Bill (0% delivered)",
+    "actual": "Sales Order status stays \"To Bill\" i.e. still treated as 100% delivered after the return was submitted",
+    "confidence": 0.7,
+    "evidence": {
+      "trace_steps": [
+        110,
+        111
+      ],
+      "screenshots": [
+        "shots/110.png",
+        "shots/111.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order/SAL-ORD-2026-00002-1",
+    "reported_at_step": 111,
+    "recheck_id": "R05",
+    "replay_script": "npm run replay -- runs/eval/warm_2/replays/F-008.json"
+  }
+]

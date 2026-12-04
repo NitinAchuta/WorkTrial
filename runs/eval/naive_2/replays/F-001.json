@@ -1,0 +1,55 @@
+{
+  "finding_id": "F-001",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "check": {
+    "kind": "text_visible",
+    "text": "Permanently Submit"
+  },
+  "unreplayable_steps": []
+}

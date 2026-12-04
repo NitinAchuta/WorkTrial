@@ -1,0 +1,29 @@
+{
+  "run_id": "eval/cold_1",
+  "config": "agent",
+  "target": "erpnext",
+  "snapshot": "v1",
+  "git_sha": "8652502",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "task": "Find as many real defects in this application as you can. Use the key journeys in the product brief as your guide to what matters: work through each one as the roles shown, and look for defects along the way and around them (wrong inputs, permissions, edge cases, what real users do). Call finish only when you have worked through every journey and have nothing left worth trying, with a summary of what you tested and what you would test next.",
+  "budget_usd": 5,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 4.3391,
+  "steps": 150,
+  "stop_reason": "max_steps",
+  "elapsed_s": 585,
+  "finish_summary": null,
+  "findings": [
+    "F-001 [major] Submit confirmation dialog says \"Permanently Cancel\" instead of \"Submit\"",
+    "F-002 [critical] Sales User can create and save a Sales Invoice (forbidden by role)",
+    "F-003 [critical] Stock User can create and save a Payment Entry (forbidden by role)",
+    "F-004 [critical] Sales Invoice tax recalculated at 6.5% on save: grand total 394.42 instead of 392.57",
+    "F-005 [major] Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended from 3 to 1 unit",
+    "F-006 [major] Sales Order stays 100% delivered after a delivery return of 1 of 2 units"
+  ],
+  "memory": {
+    "mode": "cold"
+  }
+}

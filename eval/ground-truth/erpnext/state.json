@@ -1,0 +1,16 @@
+{
+  "custom_perms_before": {
+    "Payment Entry": false,
+    "Sales Invoice": false,
+    "Material Request": false,
+    "Account": false,
+    "Mode of Payment": false,
+    "Bank Account": false
+  },
+  "settings_before": {
+    "Setting:Item:Test Item:over_delivery_receipt_allowance": 0.0
+  },
+  "custom_workspace_before": {
+    "Stock": false
+  }
+}

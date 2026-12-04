@@ -1,0 +1,284 @@
+[
+  {
+    "id": "F-001",
+    "title": "Member sees labor cost on work package, and amount is 165.00 € instead of 150.00 €",
+    "severity": "critical",
+    "category": "functional",
+    "account": {
+      "role": "dev",
+      "user": "dev@test.com"
+    },
+    "steps": [
+      "Log in as dev@test.com (Devon, rate 50 €)",
+      "Open work package 'Set up staging server' (/work_packages/38/activity)",
+      "More > Log time, enter 3 hours, activity Development, click Log",
+      "Look at the Costs section 'Labor costs'"
+    ],
+    "expected": "Spent time 3h; labor cost 150.00 € (3 × 50 €) and, per rules, hidden from a Member (no cost amounts shown to Devon)",
+    "actual": "Labor costs field shows '165.00 €' to Devon right after logging 3h: the amount is visible to a Member and is 10% too high (should be 150.00 €)",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        18,
+        19
+      ],
+      "screenshots": [
+        "shots/018.png",
+        "shots/019.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/work_packages/38/activity",
+    "reported_at_step": 19,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/cold_1/replays/F-001.json --target openproject"
+  },
+  {
+    "id": "F-002",
+    "title": "Member sees real budget amounts (planned/spent/available) instead of 0 €",
+    "severity": "critical",
+    "category": "security",
+    "account": {
+      "role": "dev",
+      "user": "dev@test.com"
+    },
+    "steps": [
+      "Log in as dev@test.com",
+      "Open /projects/website-relaunch/budgets"
+    ],
+    "expected": "Every amount shows 0 € for a Member",
+    "actual": "Budget list shows Planned 2,000 €, Spent 165 €, Available 1,835 € for Devon",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        20,
+        21
+      ],
+      "screenshots": [
+        "shots/020.png",
+        "shots/021.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/budgets",
+    "reported_at_step": 21,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/cold_1/replays/F-002.json --target openproject"
+  },
+  {
+    "id": "F-003",
+    "title": "Member (Devon) can delete work packages",
+    "severity": "critical",
+    "category": "security",
+    "account": {
+      "role": "dev",
+      "user": "dev@test.com"
+    },
+    "steps": [
+      "Log in as dev@test.com",
+      "Open 'Write privacy policy page' work package",
+      "More > Delete, tick confirmation, click 'Delete permanently'"
+    ],
+    "expected": "Delete option not offered / deletion refused for a Member",
+    "actual": "Delete is offered and succeeds: 'Successfully deleted 1 work package.'; WP gone from list",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        26,
+        29,
+        30
+      ],
+      "screenshots": [
+        "shots/026.png",
+        "shots/029.png",
+        "shots/030.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/work_packages",
+    "reported_at_step": 30,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/cold_1/replays/F-003.json --target openproject"
+  },
+  {
+    "id": "F-004",
+    "title": "Budget detail shows Spent as negative (-165.00 €) and amount is wrong (should be 150.00 €)",
+    "severity": "major",
+    "category": "data",
+    "account": {
+      "role": "pm",
+      "user": "pm@test.com"
+    },
+    "steps": [
+      "Dev logs 3h on 'Set up staging server' (Devon rate 50 €)",
+      "Log in as pm@test.com",
+      "Open /budgets/1 and read Totals",
+      "Compare with /projects/website-relaunch/budgets list (shows 165 € spent)"
+    ],
+    "expected": "Spent 150.00 €, Available 1,850.00 € (and Actual labor cost row 150.00 €); sign consistent with list",
+    "actual": "Totals show Spent '-165.00 €' (negative) while Available 1,835.00 € and actual labor cost row 165.00 €; the amount is 165 instead of 150",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        35,
+        36
+      ],
+      "screenshots": [
+        "shots/035.png",
+        "shots/036.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404",
+        "GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/budgets/1",
+    "reported_at_step": 36,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/cold_1/replays/F-004.json --target openproject"
+  },
+  {
+    "id": "F-005",
+    "title": "Changing assignee on a work package silently removes its Budget assignment",
+    "severity": "major",
+    "category": "data",
+    "account": {
+      "role": "pm",
+      "user": "pm@test.com"
+    },
+    "steps": [
+      "Log in as pm@test.com",
+      "Open 'Homepage hero image is blurry' work package (#40, initially on Relaunch Budget)",
+      "Change Assignee to Devon Developer",
+      "Observe Activity: 'Budget deleted (Relaunch Budget)' and Budget field '-'"
+    ],
+    "expected": "Only assignee changes; WP stays on Relaunch Budget so its logged time counts toward the budget",
+    "actual": "Activity shows 'Assignee set to Devon Developer' plus 'Budget deleted (Relaunch Budget)'; Budget field is empty (hours logged later won't count in the budget)",
+    "confidence": 0.7,
+    "evidence": {
+      "trace_steps": [
+        40,
+        41
+      ],
+      "screenshots": [
+        "shots/040.png",
+        "shots/041.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&secure=false -> 404",
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/work_packages/40/activity",
+    "reported_at_step": 41,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/cold_1/replays/F-005.json --target openproject"
+  },
+  {
+    "id": "F-006",
+    "title": "Member (Devon) has no 'Closed' status available, so he cannot close the bug (J2)",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "dev",
+      "user": "dev@test.com"
+    },
+    "steps": [
+      "Log in as dev@test.com",
+      "Open bug 'Homepage hero image is blurry' assigned to Devon (status In progress)",
+      "Click the status button and read the status list"
+    ],
+    "expected": "Devon can move the bug to Closed (brief J2: 'Devon ... closes it')",
+    "actual": "Status list for Devon: New, Confirmed, In progress, Developed, In testing, Tested, Test failed, On hold, Rejected - no 'Closed'; Paula's list does include Closed",
+    "confidence": 0.55,
+    "evidence": {
+      "trace_steps": [
+        58,
+        61,
+        62
+      ],
+      "screenshots": [
+        "shots/058.png",
+        "shots/061.png",
+        "shots/062.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/projects/website-relaunch/work_packages/40/activity",
+    "reported_at_step": 62,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/cold_1/replays/F-006.json --target openproject"
+  },
+  {
+    "id": "F-007",
+    "title": "Reader (Vic Viewer) can log time on a work package",
+    "severity": "critical",
+    "category": "security",
+    "account": {
+      "role": "viewer",
+      "user": "viewer@test.com"
+    },
+    "steps": [
+      "Log in as viewer@test.com",
+      "Open work package 'Set up staging server' (/work_packages/38/activity)",
+      "Click More > Log time (offered)",
+      "Enter 1 hour, click Log",
+      "As pm@test.com open /budgets/1: Actual labor costs lists 1.00 hours by Vic Viewer on Task #38"
+    ],
+    "expected": "Viewer cannot log time: Log time not offered and the request refused",
+    "actual": "Log time menu item and dialog are offered; submission succeeded and a 1.00 hours entry by Vic Viewer (0.00 €) appears in the budget's actual labor costs",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        69,
+        71,
+        73,
+        74
+      ],
+      "screenshots": [
+        "shots/069.png",
+        "shots/071.png",
+        "shots/073.png",
+        "shots/074.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "failed_requests": [
+        "GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&secure=false -> 404",
+        "GET https://gravatar.com/avatar/c489663e33173e2881f46e3c9ff69ddf?default=404&secure=false -> 404",
+        "GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&secure=false -> 404"
+      ]
+    },
+    "url": "/budgets/1",
+    "reported_at_step": 74,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-op/cold_1/replays/F-007.json --target openproject"
+  }
+]

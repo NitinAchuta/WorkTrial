@@ -1,0 +1,12 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval/naive_1",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "JS error \"Cannot read properties of undefined (reading 'get_value')\" when opening Sales Order list",
+      "verdict": "seeded:B11",
+      "note": ""
+    }
+  }
+}

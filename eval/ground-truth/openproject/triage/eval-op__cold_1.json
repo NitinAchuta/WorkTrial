@@ -1,0 +1,42 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval-op/cold_1",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Member sees labor cost on work package, and amount is 165.00 € instead of 150.00 €",
+      "verdict": "seeded:P04",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Member sees real budget amounts (planned/spent/available) instead of 0 €",
+      "verdict": "seeded:P03",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Member (Devon) can delete work packages",
+      "verdict": "seeded:P02",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Budget detail shows Spent as negative (-165.00 €) and amount is wrong (should be 150.00 €)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Changing assignee on a work package silently removes its Budget assignment",
+      "verdict": "seeded:P06",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Member (Devon) has no 'Closed' status available, so he cannot close the bug (J2)",
+      "verdict": "seeded:P05",
+      "note": ""
+    },
+    "F-007": {
+      "title": "Reader (Vic Viewer) can log time on a work package",
+      "verdict": "seeded:P01",
+      "note": ""
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "url": "http://localhost:8080/desk/selling/sales-order",
+  "rows": 8,
+  "onloadSrc": "function (listview) {\n\t\tvar method = \"erpnext.selling.doctype.sales_order.sales_order.close_or_unclose_sales_orders\";\n\n\t\tlistview.page.add_action_item(__(\"Close\"), function () {\n\t\t\tlistview.call_for_selected_items(method, { status: \"Closed\" });\n\t\t});",
+  "pageerrors": [],
+  "consoleErrors": [],
+  "filtered": {
+    "url": "http://localhost:8080/desk/selling/sales-order?customer=Test+Customer",
+    "rows": 1
+  },
+  "urlAfterClear": "http://localhost:8080/desk/selling/sales-order"
+}

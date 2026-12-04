@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-013",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/item/Test%20Item"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/item/Test%20Item"
+    }
+  ],
+  "check": {
+    "kind": "max_duration_ms",
+    "ms": 3000
+  },
+  "unreplayable_steps": []
+}

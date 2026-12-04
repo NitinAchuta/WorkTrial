@@ -1,0 +1,27 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval-v2/cold_1",
+  "snapshot": "v2",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of Submit",
+      "verdict": "seeded:B13",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Stock User can create and save a Payment Entry (role restriction bypassed)",
+      "verdict": "seeded:B01",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended to 1 of 3 units",
+      "verdict": "seeded:B06",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Sales order stays 100% delivered after a 1-unit return of 2 delivered",
+      "verdict": "seeded:B05",
+      "note": ""
+    }
+  }
+}

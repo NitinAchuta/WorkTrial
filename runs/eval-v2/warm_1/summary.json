@@ -1,0 +1,42 @@
+{
+  "run_id": "eval-v2/warm_1",
+  "config": "agent",
+  "target": "erpnext",
+  "snapshot": "v2",
+  "git_sha": "59a82a4",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "task": "Find as many real defects in this application as you can. Use the key journeys in the product brief as your guide to what matters: work through each one as the roles shown, and look for defects along the way and around them (wrong inputs, permissions, edge cases, what real users do). Call finish only when you have worked through every journey and have nothing left worth trying, with a summary of what you tested and what you would test next.",
+  "budget_usd": 5,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 3.2026,
+  "steps": 117,
+  "stop_reason": "completed",
+  "elapsed_s": 412,
+  "finish_summary": "J1 completed. J2 completed. J3 completed through delivery and return; credit note and final payment not exercised. Six defects reported: wrong submit dialog text, Stock User can save a Payment Entry, extra Material Issue on delivery note submit, quotation status Ordered instead of Partially Ordered, Sales User can open a new Sales Invoice form, and Sales Order still 100% delivered after a return. Not reproduced: invoice tax at 6.5% and over-delivery. Next I would test the credit note and payment flow, partial payments, double submit, and typed-URL restrictions.",
+  "findings": [
+    "F-001 [minor] Submit confirmation dialog says \"Permanently Cancel\" instead of submit",
+    "F-002 [major] Stock User can create and save a Payment Entry",
+    "F-003 [critical] Submitting a 3-unit Delivery Note drops stock by 4: extra Material Issue of 1 unit created",
+    "F-004 [major] Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order cancelled and amended to 1 of 3 units",
+    "F-005 [major] Sales User can open a new Sales Invoice form (Save available) and sees Accounts sidebar with Sales Invoice",
+    "F-006 [major] Sales Order still 100% / Fully Delivered after a delivery return is submitted"
+  ],
+  "memory": {
+    "mode": "warm",
+    "dir": "memory",
+    "entries_before": 17,
+    "entries_after": 22,
+    "added": 5,
+    "verified": 9,
+    "contradicted": 2,
+    "edited": 0,
+    "deleted": 0,
+    "expired": 0,
+    "evicted": 0,
+    "rejected": 0,
+    "reflection_cost_usd": 0.0268,
+    "prompt_chars": 3507
+  }
+}

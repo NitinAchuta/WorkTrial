@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QA summary eval/warmup_0</title><style>
+:root { --bg:#fbfbfa; --fg:#1d1d1b; --muted:#6b6b66; --line:#e4e3df; --card:#fff; --accent:#2d5bd7;
+  --critical:#b42318; --major:#c4540c; --minor:#8a6d00; --cosmetic:#5c6670; --ok:#1f7a3a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --fg:#ececea; --muted:#9a9a96; --line:#2e2e33; --card:#1f1f23;
+  --accent:#7d9cff; --critical:#ff8a80; --major:#ffab70; --minor:#e8c766; --cosmetic:#a9b4bf; --ok:#6fcf8f; } }
+* { box-sizing:border-box } body { margin:0; padding:24px 16px; background:var(--bg); color:var(--fg);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif } main { max-width:1100px; margin:0 auto }
+h1 { font-size:22px; margin:0 0 4px } h2 { font-size:16px; margin:28px 0 10px; border-bottom:1px solid var(--line); padding-bottom:4px }
+.muted { color:var(--muted) } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px }
+.stat b { display:block; font-size:18px } table { width:100%; border-collapse:collapse; background:var(--card) }
+th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top }
+th { font-weight:600; color:var(--muted); font-size:12px } td.num { text-align:right; font-variant-numeric:tabular-nums }
+.sev { font-weight:600; text-transform:uppercase; font-size:11px } .sev.critical{color:var(--critical)} .sev.major{color:var(--major)}
+.sev.minor{color:var(--minor)} .sev.cosmetic{color:var(--cosmetic)}
+.finding { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:10px }
+.finding h3 { margin:0 0 6px; font-size:15px } code, pre { font:12px/1.45 ui-monospace,Consolas,monospace }
+pre { white-space:pre-wrap; margin:4px 0; max-height:16em; overflow:auto; background:var(--bg); padding:6px; border-radius:4px }
+details summary { cursor:pointer; color:var(--accent) } a { color:var(--accent) } .err { color:var(--critical) }
+img.shot { max-width:100%; border:1px solid var(--line); border-radius:4px; margin-top:6px }
+.tag { display:inline-block; padding:0 6px; border-radius:4px; background:var(--bg); border:1px solid var(--line); font-size:12px }
+tr:target { outline:2px solid var(--accent) } .wrap { overflow-x:auto }</style></head><body><main><h1>eval/warmup_0</h1>
+<p class="muted">agent · claude-sonnet-5-5 (high) · snapshot v1 · code 8652502 · memory warm</p>
+<div class="grid">
+<div class="stat"><span class="muted">Cost</span><b>$3.30</b><span class="muted">of $5.00</span></div>
+<div class="stat"><span class="muted">Steps</span><b>120</b><span class="muted">completed</span></div>
+<div class="stat"><span class="muted">Time</span><b>8 min</b><span class="muted">472 s</span></div>
+<div class="stat"><span class="muted">Findings</span><b>6</b><span class="muted">5 critical/major</span></div>
+<div class="stat"><span class="muted">Journeys</span><b>8/9</b><span class="muted">milestones reached</span></div>
+<div class="stat"><span class="muted">Roles used</span><b>3</b><span class="muted">sales, stock, accounts</span></div>
+</div>
+<h2>Top findings</h2><table><tr><th>Severity</th><th>Finding</th><th>Role</th><th>Confidence</th></tr><tr><td><span class="sev critical">critical</span></td><td><a href="index.html#F-003">F-003</a> Sales Invoice created from Sales Order recalculates tax at 6.5% on save: tax 24.07, grand total 394.42 instead of 22.22 / 392.57</td><td>accounts</td><td class="num">0.9</td></tr><tr><td><span class="sev major">major</span></td><td><a href="index.html#F-002">F-002</a> Stock User can create and save a Payment Entry (Create &gt; Payment offered on Sales Order)</td><td>stock</td><td class="num">0.85</td></tr><tr><td><span class="sev major">major</span></td><td><a href="index.html#F-004">F-004</a> Quotation shows &quot;Ordered&quot; instead of &quot;Partially Ordered&quot; after its order is cancelled and amended to 1 of 3 units</td><td>sales</td><td class="num">0.8</td></tr><tr><td><span class="sev major">major</span></td><td><a href="index.html#F-005">F-005</a> Sales Order still shows 100% delivered after a delivery return is submitted</td><td>stock</td><td class="num">0.6</td></tr><tr><td><span class="sev major">major</span></td><td><a href="index.html#F-006">F-006</a> Sales User can open a new Sales Invoice form via typed URL (Save available) and sees Sales Invoice in sidebar</td><td>sales</td><td class="num">0.55</td></tr></table><p class="muted">1 more in the <a href="index.html">run viewer</a>.</p>
+<h2>Coverage</h2><table><tr><th>Journey</th><th>Milestones</th><th>Reached</th></tr><tr><td>J1</td><td class="num">5/5</td><td><span style="color:var(--ok)">complete</span></td></tr><tr><td>J2</td><td class="num">2/2</td><td><span style="color:var(--ok)">complete</span></td></tr><tr><td>J3</td><td class="num">1/2</td><td>return delivery submitted</td></tr></table>
+<p class="muted">29 distinct pages · roles: sales, stock, accounts</p>
+<h2>Cost</h2><p>$3.30 of $5.00 · 120 steps · $0.55 per finding · stopped: completed</p>
+<h2>What to test next</h2><ul><li>Finish J3 (1/2 milestones).</li><li>Agent&#39;s own suggestion: Next I would test:**
+- J3: the credit note and the payment that leaves a 130.86 credit.
+- Update Items, including lowering a quantity below what has been delivered.
+- Cancelling documents that others depend on, such as the delivery note after invoicing.
+- Over-delivery and over-billing.
+- Whether an Accounts User can create quotations, stock entries or material requests.
+- Partial payments.
+- Double submits and two-tab edits.</li></ul></main></body></html>

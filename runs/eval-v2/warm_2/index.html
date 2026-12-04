@@ -1,0 +1,734 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run eval-v2/warm_2</title><style>
+:root { --bg:#fbfbfa; --fg:#1d1d1b; --muted:#6b6b66; --line:#e4e3df; --card:#fff; --accent:#2d5bd7;
+  --critical:#b42318; --major:#c4540c; --minor:#8a6d00; --cosmetic:#5c6670; --ok:#1f7a3a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --fg:#ececea; --muted:#9a9a96; --line:#2e2e33; --card:#1f1f23;
+  --accent:#7d9cff; --critical:#ff8a80; --major:#ffab70; --minor:#e8c766; --cosmetic:#a9b4bf; --ok:#6fcf8f; } }
+* { box-sizing:border-box } body { margin:0; padding:24px 16px; background:var(--bg); color:var(--fg);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif } main { max-width:1100px; margin:0 auto }
+h1 { font-size:22px; margin:0 0 4px } h2 { font-size:16px; margin:28px 0 10px; border-bottom:1px solid var(--line); padding-bottom:4px }
+.muted { color:var(--muted) } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px }
+.stat b { display:block; font-size:18px } table { width:100%; border-collapse:collapse; background:var(--card) }
+th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top }
+th { font-weight:600; color:var(--muted); font-size:12px } td.num { text-align:right; font-variant-numeric:tabular-nums }
+.sev { font-weight:600; text-transform:uppercase; font-size:11px } .sev.critical{color:var(--critical)} .sev.major{color:var(--major)}
+.sev.minor{color:var(--minor)} .sev.cosmetic{color:var(--cosmetic)}
+.finding { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:10px }
+.finding h3 { margin:0 0 6px; font-size:15px } code, pre { font:12px/1.45 ui-monospace,Consolas,monospace }
+pre { white-space:pre-wrap; margin:4px 0; max-height:16em; overflow:auto; background:var(--bg); padding:6px; border-radius:4px }
+details summary { cursor:pointer; color:var(--accent) } a { color:var(--accent) } .err { color:var(--critical) }
+img.shot { max-width:100%; border:1px solid var(--line); border-radius:4px; margin-top:6px }
+.tag { display:inline-block; padding:0 6px; border-radius:4px; background:var(--bg); border:1px solid var(--line); font-size:12px }
+tr:target { outline:2px solid var(--accent) } .wrap { overflow-x:auto }</style></head><body><main><h1>eval-v2/warm_2</h1>
+<p class="muted">agent · claude-sonnet-5-5 (high) · snapshot v2 · code 59a82a4 · memory warm</p>
+<div class="grid">
+<div class="stat"><span class="muted">Cost</span><b>$3.43</b><span class="muted">of $5.00</span></div>
+<div class="stat"><span class="muted">Steps</span><b>114</b><span class="muted">completed</span></div>
+<div class="stat"><span class="muted">Time</span><b>6 min</b><span class="muted">345 s</span></div>
+<div class="stat"><span class="muted">Findings</span><b>6</b><span class="muted">6 critical/major</span></div>
+<div class="stat"><span class="muted">Journeys</span><b>7/9</b><span class="muted">milestones reached</span></div>
+<div class="stat"><span class="muted">Roles used</span><b>3</b><span class="muted">sales, stock, accounts</span></div>
+</div>
+<p><a href="summary.html">One-page QA summary</a></p>
+<h2>Findings (6)</h2><div class="finding" id="F-002">
+<h3><span class="sev critical">critical</span> F-002 · Submitting a 3-unit Delivery Note drops stock by 4 (unrequested Material Issue of 1)</h3>
+<p class="muted">data · as stock (user3@test.com) · confidence 0.9 · /desk/stock/query-report/Stock%20Ledger?company=Test+co&amp;from_date=2026-11-03&amp;to_date=2026-12-03&amp;valuation_field_type=Currency</p>
+<ol><li>Sales submits quotation and sales order for 3 x Test Item</li><li>Login as stock, open SO, Create &gt; Delivery Note, set warehouse Finished Goods - TC, save, submit</li><li>Open Stock Ledger report</li></ol>
+<p><b>Expected:</b> Only the Delivery Note entry of -3; balance 7<br><b>Actual:</b> Ledger shows DN -3 (balance 7) and an additional Stock Entry MAT-STE-2026-00002 of -1 (balance 6)</p>
+<p>Evidence: <a href="#step-35">step 35</a>, <a href="#step-36">step 36</a></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/036.png" alt="Screenshot for F-002"></details>
+<p>Replay: <code>npm run replay -- runs/eval-v2/warm_2/replays/F-002.json</code></p>
+</div><div class="finding" id="F-001">
+<h3><span class="sev major">major</span> F-001 · Submit confirmation dialog says &quot;Permanently Cancel&quot; instead of submit</h3>
+<p class="muted">copy · as sales (user1@test.com) · confidence 0.85 · /desk/selling/quotation/SAL-QTN-2026-00001</p>
+<ol><li>Login as sales</li><li>Create and save a Quotation for Test Customer</li><li>Click Submit</li><li>Read confirm dialog</li></ol>
+<p><b>Expected:</b> Dialog says &quot;Permanently Submit SAL-QTN-...?&quot;<br><b>Actual:</b> Dialog says &quot;Permanently Cancel SAL-QTN-2026-00001?&quot; when submitting</p>
+<p>Evidence: <a href="#step-12">step 12</a>, <a href="#step-13">step 13</a></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/013.png" alt="Screenshot for F-001"></details>
+<p>Replay: <code>npm run replay -- runs/eval-v2/warm_2/replays/F-001.json</code></p>
+</div><div class="finding" id="F-003">
+<h3><span class="sev major">major</span> F-003 · Sales Order still 100% / Fully Delivered after a delivery return is submitted</h3>
+<p class="muted">data · as stock (user3@test.com) · confidence 0.85 · /desk/selling/sales-order/view/report</p>
+<ol><li>Sales order for 3 x Test Item delivered in full (DN submitted)</li><li>As stock open DN, Create &gt; Sales Return, set qty -1, save, submit</li><li>Open Sales Order report view /desk/sales-order/view/report</li></ol>
+<p><b>Expected:</b> % Delivered drops (about 67% for 1 of 3 returned; 50% in the 2-unit journey) and Delivery Status becomes Partly Delivered<br><b>Actual:</b> Status is To Deliver but Delivery Status shows Fully Delivered and % Delivered stays 100%</p>
+<p>Evidence: <a href="#step-61">step 61</a>, <a href="#step-62">step 62</a></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/062.png" alt="Screenshot for F-003"></details>
+<p>Replay: <code>npm run replay -- runs/eval-v2/warm_2/replays/F-003.json</code></p>
+</div><div class="finding" id="F-006">
+<h3><span class="sev major">major</span> F-006 · Quotation shows &quot;Ordered&quot; instead of &quot;Partially Ordered&quot; after its order is cancelled and amended to 1 of 3 units</h3>
+<p class="muted">functional · as sales (user1@test.com) · confidence 0.85 · /desk/selling/quotation/view/report</p>
+<ol><li>Create and submit quotation for 3 x Test Item @123.45</li><li>Create Sales Order from it, set delivery date, submit</li><li>Cancel the order, Amend, change qty to 1, save and submit</li><li>Open /desk/quotation/view/report and read the quotation Status</li></ol>
+<p><b>Expected:</b> Quotation status is Partially Ordered (1 of 3 units ordered)<br><b>Actual:</b> Quotation status shows Ordered</p>
+<p>Evidence: <a href="#step-100">step 100</a>, <a href="#step-101">step 101</a></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/101.png" alt="Screenshot for F-006"></details>
+<p>Replay: <code>npm run replay -- runs/eval-v2/warm_2/replays/F-006.json</code></p>
+</div><div class="finding" id="F-004">
+<h3><span class="sev major">major</span> F-004 · Stock User can open a new Payment Entry form (Save available) and sees Accounts sidebar</h3>
+<p class="muted">security · as stock (user3@test.com) · confidence 0.8 · /desk/accounts/payment-entry/new-payment-entry-zrrveleztr</p>
+<ol><li>Login as stock (user3@test.com)</li><li>Navigate to /desk/payment-entry/new</li><li>Observe an editable Payment Entry form with Save button and Accounts sidebar (also Create &gt; Payment is offered on a Sales Order)</li></ol>
+<p><b>Expected:</b> Access denied / no create permission for Stock User on Payment Entry<br><b>Actual:</b> New Payment Entry form opens with Save button; earlier runs confirmed it can be saved</p>
+<p>Evidence: <a href="#step-64">step 64</a>, <a href="#step-65">step 65</a></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/065.png" alt="Screenshot for F-004"></details>
+<p>Replay: <code>npm run replay -- runs/eval-v2/warm_2/replays/F-004.json</code></p>
+</div><div class="finding" id="F-005">
+<h3><span class="sev major">major</span> F-005 · Sales User can open a new Sales Invoice form (Save available) via typed URL and sees Sales Invoice in sidebar</h3>
+<p class="muted">security · as sales (user1@test.com) · confidence 0.8 · /desk/accounts/sales-invoice/new-sales-invoice-oxoyxoslso</p>
+<ol><li>Login as sales (user1@test.com)</li><li>Navigate to /desk/sales-invoice/new</li><li>Observe editable New Sales Invoice form with Save button and Accounts sidebar; Selling sidebar also lists Sales Invoice</li></ol>
+<p><b>Expected:</b> Sales User cannot create invoices; access denied and no Sales Invoice link<br><b>Actual:</b> New Sales Invoice form opens with Save available</p>
+<p>Evidence: <a href="#step-67">step 67</a>, <a href="#step-68">step 68</a></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/068.png" alt="Screenshot for F-005"></details>
+<p>Replay: <code>npm run replay -- runs/eval-v2/warm_2/replays/F-005.json</code></p>
+</div>
+<h2>Coverage</h2>
+<table><tr><th>Journey</th><th>Milestones</th><th>Reached</th></tr><tr><td>J1</td><td class="num">5/5</td><td><span style="color:var(--ok)">complete</span></td></tr><tr><td>J2</td><td class="num">1/2</td><td>sales order cancelled</td></tr><tr><td>J3</td><td class="num">1/2</td><td>return delivery submitted</td></tr></table>
+<details><summary>27 pages visited</summary><pre>/desk
+/desk/selling/quotation/new-quotation-albdfxkxkr
+/desk/selling/quotation/SAL-QTN-2026-00001
+/desk/selling/sales-order/new-sales-order-hfdsqdjbhr
+/desk/selling/sales-order/SAL-ORD-2026-00001
+/desk/selling/delivery-note/new-delivery-note-lvwwqhwjon
+/desk/selling/delivery-note/MAT-DN-2026-00001
+/desk/stock/query-report/Stock%20Ledger
+/desk/stock/delivery-note/MAT-DN-2026-00001
+/desk/selling/sales-invoice/new-sales-invoice-btptugwwlq
+/desk/selling/sales-invoice/ACC-SINV-2026-00001
+/desk/selling/payment-entry/new-payment-entry-webyzcnhrh
+/desk/selling/payment-entry/ACC-PAY-2026-00001
+/desk/selling/sales-order/view/report
+/desk/stock/delivery-note/new-delivery-note-oiqxuxuiby
+/desk/stock/delivery-note/MAT-DN-2026-00002
+/desk/accounts/payment-entry/new-payment-entry-zrrveleztr
+/desk/accounts/sales-invoice/new-sales-invoice-oxoyxoslso
+/desk/selling/quotation/new-quotation-jwpomlwivg
+/desk/selling/quotation/SAL-QTN-2026-00002
+/desk/selling/sales-order/new-sales-order-ysjkmowtph
+/desk/selling/sales-order/SAL-ORD-2026-00002
+/desk/selling/sales-order/new-sales-order-yqazqfrcmd
+/desk/selling/sales-order/SAL-ORD-2026-00003
+/desk/selling/quotation/view/report
+/desk/selling/delivery-note/new-delivery-note-uhbzodmpux
+/desk/selling/delivery-note/MAT-DN-2026-00003</pre></details>
+<h2>Cost</h2><div class="grid" style="grid-template-columns:1fr 1fr"><table><tr><th>Phase</th><th>Steps</th><th>Cost</th></tr><tr><td>journey</td><td class="num">110</td><td class="num">$3.28</td></tr><tr><td>report</td><td class="num">3</td><td class="num">$0.0954</td></tr><tr><td>explore</td><td class="num">2</td><td class="num">$0.0588</td></tr></table><table><tr><th>Model</th><th>Steps</th><th>Cost</th></tr><tr><td>claude-sonnet-5-5</td><td class="num">115</td><td class="num">$3.43</td></tr></table></div>
+<h2>What it learned this run</h2><pre># Memory change in eval-v2/warm_2
+
+## Generic testing heuristics (transfer to any web app)
+  [G01] hits 3-&gt;4
+
+## Notes about this app (where things are, how to do things, quirks)
++ [A07] Cancel on submitted SO: first click may only open dialog; if second click is blocked by modal, press Enter to confirm. Amend then opens new draft where qty can be edited.
+
+## Defects I reported in earlier runs (re-check them)
+  [R01] hits 3-&gt;4
+  [R02] hits 8-&gt;10
+  [R04] hits 6-&gt;8
+  [R05] hits 8-&gt;10
+  [R06] hits 8-&gt;10
+  [R07] hits 7-&gt;9
+  [R08] hits 3-&gt;4
+  [R09] hits 6-&gt;8
+- [R03] Sales Invoice created from Sales Order recalculates tax at 6.5% on save: tax 24.07, grand total 394.42 instead of 22.22 / 392.57 (as accounts, at /desk/selling/sales-invoice/ACC-SINV-2026-00001)
+</pre>
+<h2>Agent's closing summary</h2><p>I worked through J1, J2 and J3 and reported six defects. J3 is incomplete: I did not issue the credit note or make the final payment.
+
+**What I tested**
+- **J1, quote to cash:** Sales created and submitted the quotation and order, Stock delivered, and Accounts invoiced and paid. The quotation, order and invoice all showed net 370.35, tax 22.22 and grand total 392.57. The order ended Completed.
+- **J2, change of mind:** I could not edit the quantity on the submitted order. I cancelled it and amended it to 1 unit, and the amendment links to the original. The cancelled order offered no Create menu to Stock, so delivery was blocked. I did not test Accounts on the cancelled order.
+- **J3, return:** Stock returned 1 unit from the delivery note. I did not issue the credit note or make the final payment.
+- **Permissions:** I checked typed URLs for Stock and for Sales.
+
+**Defects reported**
+1. The Submit confirmation dialog says &quot;Permanently Cancel&quot; (seen on the quotation, sales order, delivery note and return).
+2. Submitting a 3-unit delivery note drops stock by 4, because an extra Material Issue of 1 unit is created.
+3. The sales order still shows 100% and Fully Delivered after a delivery return is submitted.
+4. The quotation shows &quot;Ordered&quot; instead of &quot;Partially Ordered&quot; after the order is amended to 1 of 3 units.
+5. Stock User can open a new Payment Entry form with Save available.
+6. Sales User can open a new Sales Invoice form via typed URL with Save available.
+
+**Not reproduced or not confirmed**
+- **Invoice tax:** the 6.5% recalculation on the invoice no longer reproduces. The invoice showed 22.22 and 392.57 after saving.
+- **Over-delivery:** I saved a draft delivery note for 2 units against an order of 1, but submitting it failed with a 417. I could not tell whether that was the stock check or an over-delivery block, so I did not report it.
+
+**Next I would test**
+- The credit note and the final payment, and the 130.86 customer credit.
+- Partial payments and the Partly Paid status.
+- Cancelling a document that others depend on.
+- Accounts and Stock attempting to build documents from the cancelled order.
+- Over-delivery from Finished Goods, which I did not retest.
+- Over-billing.
+- Double submits and the same document open in two tabs.</p>
+<h2>Steps (115)</h2><div class="wrap"><table><tr><th>#</th><th>Phase</th><th>Intent / action</th><th>Outcome</th><th>Page</th><th>Cost</th><th>Shot</th></tr><tr id="step-1"><td class="num">1</td><td><span class="tag">explore</span></td>
+<td>Record plan<div class="muted"><code>test_plan · J1 quote to cash: sales quotation-&gt;SO, stock DN, accounts invoice+payment; verify totals, stock, statuses | J2 change of mind: edit submitted SO, ca</code></div></td>
+<td>ok<details><summary>result</summary><pre>Plan recorded (5 items). Work through it; finish will ask for the status of every key journey.</pre></details></td>
+<td><div class="muted">0.0 s</div></td>
+<td class="num">$0.0261<div class="muted">9429/255 tok</div></td>
+<td></td></tr><tr id="step-2"><td class="num">2</td><td><span class="tag">journey</span></td>
+<td>Login as sales<div class="muted"><code>login · sales</code></div></td>
+<td>ok<details><summary>result</summary><pre>Logged in as sales (user1@test.com). (Took 4.1 s to finish loading.)</pre></details></td>
+<td>/desk<div class="muted">4.1 s</div></td>
+<td class="num">$0.0036<div class="muted">9726/93 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/002.png" alt="Step 2 screenshot"></details></td></tr><tr id="step-3"><td class="num">3</td><td><span class="tag">journey</span></td>
+<td>New quotation<div class="muted"><code>navigate · /desk/quotation/new</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/quotation/new (HTTP 200)</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-albdfxkxkr<div class="muted">1.2 s</div></td>
+<td class="num">$0.0040<div class="muted">10162/101 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/003.png" alt="Step 3 screenshot"></details></td></tr><tr id="step-4"><td class="num">4</td><td><span class="tag">journey</span></td>
+<td>Customer<div class="muted"><code>type · f2e206 · Test Customer</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-albdfxkxkr<div class="muted">1.1 s</div></td>
+<td class="num">$0.0202<div class="muted">16754/173 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/004.png" alt="Step 4 screenshot"></details></td></tr><tr id="step-5"><td class="num">5</td><td><span class="tag">journey</span></td>
+<td>pick customer<div class="muted"><code>click · f2e633</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-albdfxkxkr<div class="muted">0.7 s</div></td>
+<td class="num">$0.0062<div class="muted">17507/95 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/005.png" alt="Step 5 screenshot"></details></td></tr><tr id="step-6"><td class="num">6</td><td><span class="tag">journey</span></td>
+<td>Click item code cell<div class="muted"><code>click · f2e675</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-albdfxkxkr<div class="muted">0.9 s</div></td>
+<td class="num">$0.0092<div class="muted">19361/103 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/006.png" alt="Step 6 screenshot"></details></td></tr><tr id="step-7"><td class="num">7</td><td><span class="tag">journey</span></td>
+<td>select Test Item<div class="muted"><code>click · f2e749</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-albdfxkxkr<div class="muted">0.8 s</div></td>
+<td class="num">$0.0224<div class="muted">26406/96 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/007.png" alt="Step 7 screenshot"></details></td></tr><tr id="step-8"><td class="num">8</td><td><span class="tag">journey</span></td>
+<td>qty 3<div class="muted"><code>type · f2e762 · 3</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-albdfxkxkr<div class="muted">1.1 s</div></td>
+<td class="num">$0.0101<div class="muted">27860/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/008.png" alt="Step 8 screenshot"></details></td></tr><tr id="step-9"><td class="num">9</td><td><span class="tag">journey</span></td>
+<td>rate<div class="muted"><code>type · f2e766 · 123.45</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-albdfxkxkr<div class="muted">1.1 s</div></td>
+<td class="num">$0.0080<div class="muted">28257/140 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/009.png" alt="Step 9 screenshot"></details></td></tr><tr id="step-10"><td class="num">10</td><td><span class="tag">journey</span></td>
+<td>rate retry<div class="muted"><code>type · f2e766 · 123.45</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-albdfxkxkr<div class="muted">1.1 s</div></td>
+<td class="num">$0.0246<div class="muted">35028/201 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/010.png" alt="Step 10 screenshot"></details></td></tr><tr id="step-11"><td class="num">11</td><td><span class="tag">journey</span></td>
+<td>Save<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/SAL-QTN-2026-00001<div class="muted">1.1 s</div></td>
+<td class="num">$0.0089<div class="muted">35407/94 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/011.png" alt="Step 11 screenshot"></details></td></tr><tr id="step-12"><td class="num">12</td><td><span class="tag">journey</span></td>
+<td>Submit quotation<div class="muted"><code>click · f2e918</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/SAL-QTN-2026-00001<div class="muted">0.6 s</div></td>
+<td class="num">$0.0268<div class="muted">42860/108 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/012.png" alt="Step 12 screenshot"></details></td></tr><tr id="step-13"><td class="num">13</td><td><span class="tag">journey</span></td>
+<td>Report wrong submit dialog text<div class="muted"><code>report_finding · copy · Submit confirmation dialog says &quot;Permanently Cancel&quot; instead of submit</code></div> <a href="#F-001">F-001</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-001. Replay has 10 steps.</pre></details></td>
+<td>/desk/selling/quotation/SAL-QTN-2026-00001</td>
+<td class="num">$0.0145<div class="muted">43304/483 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/013.png" alt="Step 13 screenshot"></details></td></tr><tr id="step-14"><td class="num">14</td><td><span class="tag">journey</span></td>
+<td>Yes<div class="muted"><code>click · f2e1134</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/SAL-QTN-2026-00001<div class="muted">1.0 s</div></td>
+<td class="num">$0.0113<div class="muted">43911/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/014.png" alt="Step 14 screenshot"></details></td></tr><tr id="step-15"><td class="num">15</td><td><span class="tag">journey</span></td>
+<td>Create menu<div class="muted"><code>click · f2e1144</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/SAL-QTN-2026-00001<div class="muted">0.6 s</div></td>
+<td class="num">$0.0286<div class="muted">51189/162 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/015.png" alt="Step 15 screenshot"></details></td></tr><tr id="step-16"><td class="num">16</td><td><span class="tag">journey</span></td>
+<td>Make SO<div class="muted"><code>click · f2e1346</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-hfdsqdjbhr<div class="muted">1.2 s</div></td>
+<td class="num">$0.0124<div class="muted">51587/117 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/016.png" alt="Step 16 screenshot"></details></td></tr><tr id="step-17"><td class="num">17</td><td><span class="tag">journey</span></td>
+<td>Save SO (see if delivery date required)<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-hfdsqdjbhr<div class="muted">0.6 s</div></td>
+<td class="num">$0.0332<div class="muted">60043/177 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/017.png" alt="Step 17 screenshot"></details></td></tr><tr id="step-18"><td class="num">18</td><td><span class="tag">journey</span></td>
+<td>Dismiss any validation dialog (SO draft needs delivery date; quotation SAL-QTN-2026-00001 submitted OK)<div class="muted"><code>press_key · Escape</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-hfdsqdjbhr<div class="muted">0.6 s</div></td>
+<td class="num">$0.0362<div class="muted">68639/270 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/018.png" alt="Step 18 screenshot"></details></td></tr><tr id="step-19"><td class="num">19</td><td><span class="tag">journey</span></td>
+<td>Close dialog again<div class="muted"><code>press_key · Escape</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-hfdsqdjbhr<div class="muted">0.6 s</div></td>
+<td class="num">$0.0169<div class="muted">69169/170 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/019.png" alt="Step 19 screenshot"></details></td></tr><tr id="step-20"><td class="num">20</td><td><span class="tag">journey</span></td>
+<td>Open item row to edit delivery date (Quotation SAL-QTN-2026-00001 is submitted; SO draft new-sales-order-hfdsqdjbhr)<div class="muted"><code>click · f2e2115</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-hfdsqdjbhr<div class="muted">0.6 s</div></td>
+<td class="num">$0.0163<div class="muted">69431/171 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/020.png" alt="Step 20 screenshot"></details></td></tr><tr id="step-21"><td class="num">21</td><td><span class="tag">journey</span></td>
+<td>Set delivery date<div class="muted"><code>type · f2e2324 · 12-20-2026</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-hfdsqdjbhr<div class="muted">1.1 s</div></td>
+<td class="num">$0.0769<div class="muted">30166/148 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/021.png" alt="Step 21 screenshot"></details></td></tr><tr id="step-22"><td class="num">22</td><td><span class="tag">journey</span></td>
+<td>Save SO<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00001<div class="muted">1.1 s</div></td>
+<td class="num">$0.0137<div class="muted">32851/96 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/022.png" alt="Step 22 screenshot"></details></td></tr><tr id="step-23"><td class="num">23</td><td><span class="tag">journey</span></td>
+<td>Submit SO<div class="muted"><code>click · f2e2462</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00001<div class="muted">0.6 s</div></td>
+<td class="num">$0.0288<div class="muted">41195/140 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/023.png" alt="Step 23 screenshot"></details></td></tr><tr id="step-24"><td class="num">24</td><td><span class="tag">journey</span></td>
+<td>Yes<div class="muted"><code>click · f2e2882</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00001<div class="muted">1.1 s</div></td>
+<td class="num">$0.0104<div class="muted">41673/95 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/024.png" alt="Step 24 screenshot"></details></td></tr><tr id="step-25"><td class="num">25</td><td><span class="tag">journey</span></td>
+<td>Login stock<div class="muted"><code>login · stock</code></div></td>
+<td>ok<details><summary>result</summary><pre>Logged in as stock (user3@test.com).</pre></details></td>
+<td>/desk<div class="muted">2.5 s</div></td>
+<td class="num">$0.0311<div class="muted">50067/173 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/025.png" alt="Step 25 screenshot"></details></td></tr><tr id="step-26"><td class="num">26</td><td><span class="tag">journey</span></td>
+<td>Open SO<div class="muted"><code>navigate · /desk/sales-order/SAL-ORD-2026-00001</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order/SAL-ORD-2026-00001 (HTTP 200)</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00001<div class="muted">1.2 s</div></td>
+<td class="num">$0.0124<div class="muted">50567/114 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/026.png" alt="Step 26 screenshot"></details></td></tr><tr id="step-27"><td class="num">27</td><td><span class="tag">journey</span></td>
+<td>Create menu<div class="muted"><code>click · f2e141</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00001<div class="muted">0.5 s</div></td>
+<td class="num">$0.0227<div class="muted">55213/95 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/027.png" alt="Step 27 screenshot"></details></td></tr><tr id="step-28"><td class="num">28</td><td><span class="tag">journey</span></td>
+<td>Delivery Note<div class="muted"><code>click · f2e540</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/new-delivery-note-lvwwqhwjon<div class="muted">1.0 s</div></td>
+<td class="num">$0.0137<div class="muted">55690/149 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/028.png" alt="Step 28 screenshot"></details></td></tr><tr id="step-29"><td class="num">29</td><td><span class="tag">journey</span></td>
+<td>Open item row to change warehouse (notes: QTN-00001, SO-00001 submitted; DN draft in progress)<div class="muted"><code>click · f2e738</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/new-delivery-note-lvwwqhwjon<div class="muted">0.6 s</div></td>
+<td class="num">$0.0340<div class="muted">63799/265 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/029.png" alt="Step 29 screenshot"></details></td></tr><tr id="step-30"><td class="num">30</td><td><span class="tag">journey</span></td>
+<td>Set warehouse to Finished Goods - TC. Context: QTN SAL-QTN-2026-00001 and SO SAL-ORD-2026-00001 submitted (3x123.45, total 392.57). Stock user DN draft new-delivery-note-lvwwqhwjon. Stock user sees Create&gt;Payment (R02). Submit dialog says Permanently Cancel (reported).<div class="muted"><code>type · f2e1171 · Finished Goods - TC</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/new-delivery-note-lvwwqhwjon<div class="muted">1.3 s</div></td>
+<td class="num">$0.0180<div class="muted">64724/277 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/030.png" alt="Step 30 screenshot"></details></td></tr><tr id="step-31"><td class="num">31</td><td><span class="tag">journey</span></td>
+<td>Choose Finished Goods. (State: QTN-2026-00001, SO SAL-ORD-2026-00001 submitted by sales; stock DN draft new-delivery-note-lvwwqhwjon)<div class="muted"><code>click · f2e1177</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/new-delivery-note-lvwwqhwjon<div class="muted">0.6 s</div></td>
+<td class="num">$0.0170<div class="muted">65542/184 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/031.png" alt="Step 31 screenshot"></details></td></tr><tr id="step-32"><td class="num">32</td><td><span class="tag">journey</span></td>
+<td>Save DN<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/MAT-DN-2026-00001<div class="muted">1.0 s</div></td>
+<td class="num">$0.0346<div class="muted">73700/96 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/032.png" alt="Step 32 screenshot"></details></td></tr><tr id="step-33"><td class="num">33</td><td><span class="tag">journey</span></td>
+<td>Submit DN (MAT-DN-2026-00001 for SAL-ORD-2026-00001)<div class="muted"><code>click · f2e1240</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/MAT-DN-2026-00001<div class="muted">0.6 s</div></td>
+<td class="num">$0.0837<div class="muted">32837/156 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/033.png" alt="Step 33 screenshot"></details></td></tr><tr id="step-34"><td class="num">34</td><td><span class="tag">journey</span></td>
+<td>Yes<div class="muted"><code>click · f2e1519</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/MAT-DN-2026-00001<div class="muted">1.2 s</div></td>
+<td class="num">$0.0090<div class="muted">33329/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/034.png" alt="Step 34 screenshot"></details></td></tr><tr id="step-35"><td class="num">35</td><td><span class="tag">journey</span></td>
+<td>Check Stock Ledger for extra movement (R09)<div class="muted"><code>navigate · /desk/query-report/Stock Ledger</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/query-report/Stock%20Ledger (HTTP 200)</pre></details></td>
+<td>/desk/stock/query-report/Stock%20Ledger?company=Test+co&amp;from_date=2026-11-03&amp;to_date=2026-12-03&amp;valuation_field_type=Currency<div class="muted">0.9 s</div></td>
+<td class="num">$0.0292<div class="muted">41770/140 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/035.png" alt="Step 35 screenshot"></details></td></tr><tr id="step-36"><td class="num">36</td><td><span class="tag">journey</span></td>
+<td>Report extra stock issue<div class="muted"><code>report_finding · data · Submitting a 3-unit Delivery Note drops stock by 4 (unrequested Material Issue of 1)</code></div> <a href="#F-002">F-002</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-002. Replay has 10 steps.</pre></details></td>
+<td>/desk/stock/query-report/Stock%20Ledger?company=Test+co&amp;from_date=2026-11-03&amp;to_date=2026-12-03&amp;valuation_field_type=Currency</td>
+<td class="num">$0.0356<div class="muted">50262/602 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/036.png" alt="Step 36 screenshot"></details></td></tr><tr id="step-37"><td class="num">37</td><td><span class="tag">journey</span></td>
+<td>Login accounts<div class="muted"><code>login · accounts</code></div></td>
+<td>ok<details><summary>result</summary><pre>Logged in as accounts (user2@test.com).</pre></details></td>
+<td>/desk<div class="muted">2.5 s</div></td>
+<td class="num">$0.0131<div class="muted">50984/128 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/037.png" alt="Step 37 screenshot"></details></td></tr><tr id="step-38"><td class="num">38</td><td><span class="tag">journey</span></td>
+<td>Open DN to make invoice<div class="muted"><code>navigate · /desk/delivery-note/MAT-DN-2026-00001</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/delivery-note/MAT-DN-2026-00001 (HTTP 200)</pre></details></td>
+<td>/desk/stock/delivery-note/MAT-DN-2026-00001<div class="muted">1.1 s</div></td>
+<td class="num">$0.0131<div class="muted">51442/177 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/038.png" alt="Step 38 screenshot"></details></td></tr><tr id="step-39"><td class="num">39</td><td><span class="tag">journey</span></td>
+<td>Open SO as accounts<div class="muted"><code>navigate · /desk/sales-order/SAL-ORD-2026-00001</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order/SAL-ORD-2026-00001 (HTTP 200)</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00001<div class="muted">1.0 s</div></td>
+<td class="num">$0.0233<div class="muted">56068/141 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/039.png" alt="Step 39 screenshot"></details></td></tr><tr id="step-40"><td class="num">40</td><td><span class="tag">journey</span></td>
+<td>Create menu on SO (progress: QTN-00001, SO-00001 submitted, DN MAT-DN-2026-00001 submitted; F-001 and F-002 reported)<div class="muted"><code>click · f3e156</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00001<div class="muted">0.6 s</div></td>
+<td class="num">$0.0259<div class="muted">60966/248 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/040.png" alt="Step 40 screenshot"></details></td></tr><tr id="step-41"><td class="num">41</td><td><span class="tag">journey</span></td>
+<td>Create Sales Invoice (state: QTN-2026-00001, SAL-ORD-2026-00001, MAT-DN-2026-00001 done; stock now 6 after DN; reported F-001 submit dialog text, F-002 extra stock issue; known unreported to recheck: R03 invoice tax 6.5%, R04 quotation partially ordered, R05 return DN% , R02 stock payment, R06 sales invoice URL, R08 over-delivery)<div class="muted"><code>click · f3e561</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-invoice/new-sales-invoice-btptugwwlq<div class="muted">1.2 s</div></td>
+<td class="num">$0.0164<div class="muted">61530/269 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/041.png" alt="Step 41 screenshot"></details></td></tr><tr id="step-42"><td class="num">42</td><td><span class="tag">journey</span></td>
+<td>Save invoice; check tax recalculation (R03)<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-invoice/ACC-SINV-2026-00001<div class="muted">1.1 s</div></td>
+<td class="num">$0.0350<div class="muted">69988/132 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/042.png" alt="Step 42 screenshot"></details></td></tr><tr id="step-43"><td class="num">43</td><td><span class="tag">journey</span></td>
+<td>Submit invoice ACC-SINV-2026-00001<div class="muted"><code>click · f3e1350</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-invoice/ACC-SINV-2026-00001<div class="muted">0.6 s</div></td>
+<td class="num">$0.0364<div class="muted">78308/162 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/043.png" alt="Step 43 screenshot"></details></td></tr><tr id="step-44"><td class="num">44</td><td><span class="tag">journey</span></td>
+<td>Yes<div class="muted"><code>click · f3e1722</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-invoice/ACC-SINV-2026-00001<div class="muted">1.2 s</div></td>
+<td class="num">$0.0884<div class="muted">34905/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/044.png" alt="Step 44 screenshot"></details></td></tr><tr id="step-45"><td class="num">45</td><td><span class="tag">journey</span></td>
+<td>Create menu on invoice<div class="muted"><code>click · f3e1735</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-invoice/ACC-SINV-2026-00001<div class="muted">0.6 s</div></td>
+<td class="num">$0.0297<div class="muted">43267/178 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/045.png" alt="Step 45 screenshot"></details></td></tr><tr id="step-46"><td class="num">46</td><td><span class="tag">journey</span></td>
+<td>Payment<div class="muted"><code>click · f3e2052</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/payment-entry/new-payment-entry-webyzcnhrh<div class="muted">0.8 s</div></td>
+<td class="num">$0.0113<div class="muted">43841/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/046.png" alt="Step 46 screenshot"></details></td></tr><tr id="step-47"><td class="num">47</td><td><span class="tag">journey</span></td>
+<td>Reference number<div class="muted"><code>type · f3e2228 · REF1</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/payment-entry/new-payment-entry-webyzcnhrh<div class="muted">1.2 s</div></td>
+<td class="num">$0.0313<div class="muted">52229/158 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/047.png" alt="Step 47 screenshot"></details></td></tr><tr id="step-48"><td class="num">48</td><td><span class="tag">journey</span></td>
+<td>Save payment<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/payment-entry/ACC-PAY-2026-00001<div class="muted">1.0 s</div></td>
+<td class="num">$0.0128<div class="muted">52788/96 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/048.png" alt="Step 48 screenshot"></details></td></tr><tr id="step-49"><td class="num">49</td><td><span class="tag">journey</span></td>
+<td>Submit payment ACC-PAY-2026-00001. Progress: J1 so far: QTN SAL-QTN-2026-00001, SO SAL-ORD-2026-00001, DN MAT-DN-2026-00001, INV ACC-SINV-2026-00001 (22.22/392.57 OK). Reported: submit dialog text, R09 extra stock issue. Remaining: check final statuses, J2 (edit submitted SO, cancel/amend, R04), J3 (return R05, credit note), R02/R06/R08 perms.<div class="muted"><code>click · f3e2588</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/payment-entry/ACC-PAY-2026-00001<div class="muted">0.6 s</div></td>
+<td class="num">$0.0344<div class="muted">61153/297 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/049.png" alt="Step 49 screenshot"></details></td></tr><tr id="step-50"><td class="num">50</td><td><span class="tag">journey</span></td>
+<td>Confirm payment submit. Notes: QTN SAL-QTN-2026-00001, SO SAL-ORD-2026-00001, DN MAT-DN-2026-00001, INV ACC-SINV-2026-00001, PAY ACC-PAY-2026-00001 (J1 done; reported: submit dialog text, extra stock issue). Remaining: J1 status checks, J2, J3, perms R02/R06/R08, R04/R05.<div class="muted"><code>click · f3e2796</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/payment-entry/ACC-PAY-2026-00001<div class="muted">0.8 s</div></td>
+<td class="num">$0.0166<div class="muted">61767/266 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/050.png" alt="Step 50 screenshot"></details></td></tr><tr id="step-51"><td class="num">51</td><td><span class="tag">journey</span></td>
+<td>Check SO list status (should be Completed)<div class="muted"><code>navigate · /desk/sales-order/view/report</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order/view/report (HTTP 200)</pre></details></td>
+<td>/desk/selling/sales-order/view/report<div class="muted">0.9 s</div></td>
+<td class="num">$0.0252<div class="muted">66124/173 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/051.png" alt="Step 51 screenshot"></details></td></tr><tr id="step-52"><td class="num">52</td><td><span class="tag">journey</span></td>
+<td>Stock: return 1 unit on DN<div class="muted"><code>switch_role · stock</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/stock/query-report/Stock%20Ledger?company=Test+co&amp;from_date=2026-11-03&amp;to_date=2026-12-03&amp;valuation_field_type=Currency<div class="muted">0.6 s</div></td>
+<td class="num">$0.0313<div class="muted">72280/273 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/052.png" alt="Step 52 screenshot"></details></td></tr><tr id="step-53"><td class="num">53</td><td><span class="tag">journey</span></td>
+<td>Open DN<div class="muted"><code>navigate · /desk/delivery-note/MAT-DN-2026-00001</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/delivery-note/MAT-DN-2026-00001 (HTTP 200)</pre></details></td>
+<td>/desk/stock/delivery-note/MAT-DN-2026-00001<div class="muted">1.0 s</div></td>
+<td class="num">$0.0976<div class="muted">38479/136 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/053.png" alt="Step 53 screenshot"></details></td></tr><tr id="step-54"><td class="num">54</td><td><span class="tag">journey</span></td>
+<td>Create menu on DN<div class="muted"><code>click · f4e163</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/stock/delivery-note/MAT-DN-2026-00001<div class="muted">0.6 s</div></td>
+<td class="num">$0.0205<div class="muted">43217/98 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/054.png" alt="Step 54 screenshot"></details></td></tr><tr id="step-55"><td class="num">55</td><td><span class="tag">journey</span></td>
+<td>Sales Return<div class="muted"><code>click · f4e567</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/stock/delivery-note/new-delivery-note-oiqxuxuiby<div class="muted">0.8 s</div></td>
+<td class="num">$0.0111<div class="muted">43601/148 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/055.png" alt="Step 55 screenshot"></details></td></tr><tr id="step-56"><td class="num">56</td><td><span class="tag">journey</span></td>
+<td>Edit qty cell<div class="muted"><code>click · f4e681</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/stock/delivery-note/new-delivery-note-oiqxuxuiby<div class="muted">0.6 s</div></td>
+<td class="num">$0.0313<div class="muted">52012/154 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/056.png" alt="Step 56 screenshot"></details></td></tr><tr id="step-57"><td class="num">57</td><td><span class="tag">journey</span></td>
+<td>Set return qty -1<div class="muted"><code>type · f4e1052 · -1</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/stock/delivery-note/new-delivery-note-oiqxuxuiby<div class="muted">1.1 s</div></td>
+<td class="num">$0.0139<div class="muted">52836/145 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/057.png" alt="Step 57 screenshot"></details></td></tr><tr id="step-58"><td class="num">58</td><td><span class="tag">journey</span></td>
+<td>Save return<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/stock/delivery-note/MAT-DN-2026-00002<div class="muted">1.0 s</div></td>
+<td class="num">$0.0123<div class="muted">53165/95 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/058.png" alt="Step 58 screenshot"></details></td></tr><tr id="step-59"><td class="num">59</td><td><span class="tag">journey</span></td>
+<td>Submit return MAT-DN-2026-00002 (returns 1 of 3 on MAT-DN-2026-00001). Notes so far: reported submit-dialog text and extra stock issue R09; J1 verified OK (R03 not reproduced); next check SO % delivered (R05), then J2/J3 flows, R02 stock payment, R06 sales invoice URL, R04.<div class="muted"><code>click · f4e1090</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/stock/delivery-note/MAT-DN-2026-00002<div class="muted">0.5 s</div></td>
+<td class="num">$0.0338<div class="muted">61481/241 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/059.png" alt="Step 59 screenshot"></details></td></tr><tr id="step-60"><td class="num">60</td><td><span class="tag">journey</span></td>
+<td>Confirm return submit. Context: QTN SAL-QTN-2026-00001, SO SAL-ORD-2026-00001 (3 units, Completed), DN MAT-DN-2026-00001, INV ACC-SINV-2026-00001 paid, return DN MAT-DN-2026-00002 (-1). Reported so far: submit dialog text, extra stock issue. Next: SO % delivered via /desk/sales-order/view/report (R05), stock ledger, J2, R02, R06.<div class="muted"><code>click · f4e1344</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/stock/delivery-note/MAT-DN-2026-00002<div class="muted">1.1 s</div></td>
+<td class="num">$0.0166<div class="muted">62036/282 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/060.png" alt="Step 60 screenshot"></details></td></tr><tr id="step-61"><td class="num">61</td><td><span class="tag">journey</span></td>
+<td>Check SO % delivered after return<div class="muted"><code>navigate · /desk/sales-order/view/report</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order/view/report (HTTP 200)</pre></details></td>
+<td>/desk/selling/sales-order/view/report<div class="muted">1.1 s</div></td>
+<td class="num">$0.0348<div class="muted">70423/127 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/061.png" alt="Step 61 screenshot"></details></td></tr><tr id="step-62"><td class="num">62</td><td><span class="tag">journey</span></td>
+<td>Report R05<div class="muted"><code>report_finding · data · Sales Order still 100% / Fully Delivered after a delivery return is submitted</code></div> <a href="#F-003">F-003</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-003. Replay has 19 steps.</pre></details></td>
+<td>/desk/selling/sales-order/view/report</td>
+<td class="num">$0.0350<div class="muted">76389/599 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/062.png" alt="Step 62 screenshot"></details></td></tr><tr id="step-63"><td class="num">63</td><td><span class="tag">journey</span></td>
+<td>Stock opens SO to try Payment<div class="muted"><code>navigate · /desk/sales-order/SAL-ORD-2026-00001</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order/SAL-ORD-2026-00001 (HTTP 200)</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00001<div class="muted">1.0 s</div></td>
+<td class="num">$0.0189<div class="muted">77144/178 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/063.png" alt="Step 63 screenshot"></details></td></tr><tr id="step-64"><td class="num">64</td><td><span class="tag">journey</span></td>
+<td>Stock tries to open new Payment Entry by URL<div class="muted"><code>navigate · /desk/payment-entry/new</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/payment-entry/new (HTTP 200)</pre></details></td>
+<td>/desk/accounts/payment-entry/new-payment-entry-zrrveleztr<div class="muted">0.9 s</div></td>
+<td class="num">$0.10<div class="muted">40742/152 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/064.png" alt="Step 64 screenshot"></details></td></tr><tr id="step-65"><td class="num">65</td><td><span class="tag">journey</span></td>
+<td>Report R02<div class="muted"><code>report_finding · security · Stock User can open a new Payment Entry form (Save available) and sees Accounts sidebar</code></div> <a href="#F-004">F-004</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-004. Replay has 1 steps.</pre></details></td>
+<td>/desk/accounts/payment-entry/new-payment-entry-zrrveleztr</td>
+<td class="num">$0.0262<div class="muted">45479/622 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/065.png" alt="Step 65 screenshot"></details></td></tr><tr id="step-66"><td class="num">66</td><td><span class="tag">journey</span></td>
+<td>Sales role<div class="muted"><code>switch_role · sales</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00001<div class="muted">0.5 s</div></td>
+<td class="num">$0.0126<div class="muted">46297/145 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/066.png" alt="Step 66 screenshot"></details></td></tr><tr id="step-67"><td class="num">67</td><td><span class="tag">journey</span></td>
+<td>Sales tries new Sales Invoice (R06)<div class="muted"><code>navigate · /desk/sales-invoice/new</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-invoice/new (HTTP 200)</pre></details></td>
+<td>/desk/accounts/sales-invoice/new-sales-invoice-oxoyxoslso<div class="muted">1.5 s</div></td>
+<td class="num">$0.0320<div class="muted">54734/169 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/067.png" alt="Step 67 screenshot"></details></td></tr><tr id="step-68"><td class="num">68</td><td><span class="tag">journey</span></td>
+<td>Report R06<div class="muted"><code>report_finding · security · Sales User can open a new Sales Invoice form (Save available) via typed URL and sees Sales Invoice in sidebar</code></div> <a href="#F-005">F-005</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-005. Replay has 1 steps.</pre></details></td>
+<td>/desk/accounts/sales-invoice/new-sales-invoice-oxoyxoslso</td>
+<td class="num">$0.0376<div class="muted">63260/533 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/068.png" alt="Step 68 screenshot"></details></td></tr><tr id="step-69"><td class="num">69</td><td><span class="tag">journey</span></td>
+<td>J2: new quotation<div class="muted"><code>navigate · /desk/quotation/new</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/quotation/new (HTTP 200)</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-jwpomlwivg<div class="muted">1.1 s</div></td>
+<td class="num">$0.0172<div class="muted">63960/265 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/069.png" alt="Step 69 screenshot"></details></td></tr><tr id="step-70"><td class="num">70</td><td><span class="tag">journey</span></td>
+<td>Customer<div class="muted"><code>type · f4e206 · Test Customer</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-jwpomlwivg<div class="muted">1.2 s</div></td>
+<td class="num">$0.0309<div class="muted">70716/119 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/070.png" alt="Step 70 screenshot"></details></td></tr><tr id="step-71"><td class="num">71</td><td><span class="tag">journey</span></td>
+<td>pick customer<div class="muted"><code>click · f4e633</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-jwpomlwivg<div class="muted">0.7 s</div></td>
+<td class="num">$0.0168<div class="muted">71415/95 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/071.png" alt="Step 71 screenshot"></details></td></tr><tr id="step-72"><td class="num">72</td><td><span class="tag">journey</span></td>
+<td>item cell<div class="muted"><code>click · f4e697</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-jwpomlwivg<div class="muted">0.6 s</div></td>
+<td class="num">$0.0201<div class="muted">73269/115 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/072.png" alt="Step 72 screenshot"></details></td></tr><tr id="step-73"><td class="num">73</td><td><span class="tag">journey</span></td>
+<td>item code<div class="muted"><code>type · f4e747 · Test Item</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-jwpomlwivg<div class="muted">1.2 s</div></td>
+<td class="num">$0.0335<div class="muted">80010/194 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/073.png" alt="Step 73 screenshot"></details></td></tr><tr id="step-74"><td class="num">74</td><td><span class="tag">journey</span></td>
+<td>select item<div class="muted"><code>click · f4e761</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-jwpomlwivg<div class="muted">0.7 s</div></td>
+<td class="num">$0.0868<div class="muted">34260/114 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/074.png" alt="Step 74 screenshot"></details></td></tr><tr id="step-75"><td class="num">75</td><td><span class="tag">journey</span></td>
+<td>qty 3<div class="muted"><code>type · f4e751 · 3</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-jwpomlwivg<div class="muted">1.2 s</div></td>
+<td class="num">$0.0119<div class="muted">35719/140 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/075.png" alt="Step 75 screenshot"></details></td></tr><tr id="step-76"><td class="num">76</td><td><span class="tag">journey</span></td>
+<td>rate<div class="muted"><code>type · f4e755 · 123.45</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-jwpomlwivg<div class="muted">1.2 s</div></td>
+<td class="num">$0.0258<div class="muted">42488/175 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/076.png" alt="Step 76 screenshot"></details></td></tr><tr id="step-77"><td class="num">77</td><td><span class="tag">journey</span></td>
+<td>rate retry<div class="muted"><code>type · f4e755 · 123.45</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/new-quotation-jwpomlwivg<div class="muted">1.2 s</div></td>
+<td class="num">$0.0128<div class="muted">43646/142 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/077.png" alt="Step 77 screenshot"></details></td></tr><tr id="step-78"><td class="num">78</td><td><span class="tag">journey</span></td>
+<td>Save<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/SAL-QTN-2026-00002<div class="muted">1.0 s</div></td>
+<td class="num">$0.0105<div class="muted">43966/94 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/078.png" alt="Step 78 screenshot"></details></td></tr><tr id="step-79"><td class="num">79</td><td><span class="tag">journey</span></td>
+<td>Submit QTN-00002<div class="muted"><code>click · f4e918</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/SAL-QTN-2026-00002<div class="muted">0.6 s</div></td>
+<td class="num">$0.0286<div class="muted">51419/121 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/079.png" alt="Step 79 screenshot"></details></td></tr><tr id="step-80"><td class="num">80</td><td><span class="tag">journey</span></td>
+<td>Yes<div class="muted"><code>click · f4e1134</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/SAL-QTN-2026-00002<div class="muted">0.9 s</div></td>
+<td class="num">$0.0125<div class="muted">51855/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/080.png" alt="Step 80 screenshot"></details></td></tr><tr id="step-81"><td class="num">81</td><td><span class="tag">journey</span></td>
+<td>Create menu on QTN SAL-QTN-2026-00002 (J2). Notes: reported so far: submit dialog text, R09 extra stock issue, R05, R02, R06. R03 not reproduced. J1 OK. Stock user return DN done. Next: Create SO (delivery date 12-20-2026 in row), submit, try edit, cancel, amend to 1, check QTN status (R04), stock/accounts deliver cancelled.<div class="muted"><code>click · f4e1144</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/quotation/SAL-QTN-2026-00002<div class="muted">0.5 s</div></td>
+<td class="num">$0.0315<div class="muted">59271/262 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/081.png" alt="Step 81 screenshot"></details></td></tr><tr id="step-82"><td class="num">82</td><td><span class="tag">journey</span></td>
+<td>Make SO from SAL-QTN-2026-00002. State notes: reported already: submit dialog text, R09 extra stock issue, R05 return still 100%, R02 stock payment form, R06 sales invoice form. R03 not reproduced. Next: set row delivery date 12-20-2026, save, submit; then try direct edit, cancel, amend to qty 1, check QTN status (R04), deliver/invoice cancelled as stock/accounts.<div class="muted"><code>click · f4e1346</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-ysjkmowtph<div class="muted">1.0 s</div></td>
+<td class="num">$0.0160<div class="muted">59826/264 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/082.png" alt="Step 82 screenshot"></details></td></tr><tr id="step-83"><td class="num">83</td><td><span class="tag">journey</span></td>
+<td>Open item row<div class="muted"><code>click · f4e1521</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-ysjkmowtph<div class="muted">0.6 s</div></td>
+<td class="num">$0.0350<div class="muted">68346/153 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/083.png" alt="Step 83 screenshot"></details></td></tr><tr id="step-84"><td class="num">84</td><td><span class="tag">journey</span></td>
+<td>delivery date<div class="muted"><code>type · f4e2070 · 12-20-2026</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-ysjkmowtph<div class="muted">1.2 s</div></td>
+<td class="num">$0.0199<div class="muted">70245/146 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/084.png" alt="Step 84 screenshot"></details></td></tr><tr id="step-85"><td class="num">85</td><td><span class="tag">journey</span></td>
+<td>Save SO<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00002<div class="muted">1.1 s</div></td>
+<td class="num">$0.20<div class="muted">79679/96 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/085.png" alt="Step 85 screenshot"></details></td></tr><tr id="step-86"><td class="num">86</td><td><span class="tag">journey</span></td>
+<td>Submit SO-00002<div class="muted"><code>click · f4e2208</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00002<div class="muted">0.6 s</div></td>
+<td class="num">$0.0380<div class="muted">88025/121 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/086.png" alt="Step 86 screenshot"></details></td></tr><tr id="step-87"><td class="num">87</td><td><span class="tag">journey</span></td>
+<td>Yes<div class="muted"><code>click · f4e2625</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00002<div class="muted">1.0 s</div></td>
+<td class="num">$0.10<div class="muted">39886/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/087.png" alt="Step 87 screenshot"></details></td></tr><tr id="step-88"><td class="num">88</td><td><span class="tag">journey</span></td>
+<td>Try to directly edit qty in submitted SO row<div class="muted"><code>click · f4e2688</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00002<div class="muted">0.7 s</div></td>
+<td class="num">$0.0307<div class="muted">48281/177 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/088.png" alt="Step 88 screenshot"></details></td></tr><tr id="step-89"><td class="num">89</td><td><span class="tag">journey</span></td>
+<td>Close row editor<div class="muted"><code>press_key · Escape</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00002<div class="muted">0.6 s</div></td>
+<td class="num">$0.0213<div class="muted">52324/155 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/089.png" alt="Step 89 screenshot"></details></td></tr><tr id="step-90"><td class="num">90</td><td><span class="tag">journey</span></td>
+<td>Cancel SO-00002<div class="muted"><code>click · f4e2646</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00002<div class="muted">1.2 s</div></td>
+<td class="num">$0.0187<div class="muted">54947/168 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/090.png" alt="Step 90 screenshot"></details></td></tr><tr id="step-91"><td class="num">91</td><td><span class="tag">explore</span></td>
+<td><div class="muted"><code>none</code></div></td>
+<td>no_action</td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00002</td>
+<td class="num">$0.0327<div class="muted">63391/61 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/091.png" alt="Step 91 screenshot"></details></td></tr><tr id="step-92"><td class="num">92</td><td><span class="tag">journey</span></td>
+<td>Click Cancel again to get confirm dialog<div class="muted"><code>click · f4e2646</code></div></td>
+<td>action_error<details><summary>result</summary><pre>ERROR: locator.click: Timeout 8000ms exceeded. The target is covered by another element: &lt;div tabindex=&quot;-1&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; class=&quot;modal fade show&quot;&gt;…&lt;/div&gt;. An open dialog, popup or overlay is probably in the way. Close it first (its close button or Escape), then retry. (Took 8.0 s to finish loading.)</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00002<div class="muted">8.0 s</div></td>
+<td class="num">$0.0144<div class="muted">63566/128 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/092.png" alt="Step 92 screenshot"></details></td></tr><tr id="step-93"><td class="num">93</td><td><span class="tag">journey</span></td>
+<td>Confirm cancel dialog with Enter<div class="muted"><code>press_key · Enter</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00002<div class="muted">1.1 s</div></td>
+<td class="num">$0.0151<div class="muted">63899/151 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/093.png" alt="Step 93 screenshot"></details></td></tr><tr id="step-94"><td class="num">94</td><td><span class="tag">journey</span></td>
+<td>Amend<div class="muted"><code>click · f4e3368</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-yqazqfrcmd<div class="muted">0.7 s</div></td>
+<td class="num">$0.0288<div class="muted">69662/161 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/094.png" alt="Step 94 screenshot"></details></td></tr><tr id="step-95"><td class="num">95</td><td><span class="tag">journey</span></td>
+<td>Edit qty cell<div class="muted"><code>click · f4e3640</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-yqazqfrcmd<div class="muted">0.6 s</div></td>
+<td class="num">$0.0366<div class="muted">78101/153 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/095.png" alt="Step 95 screenshot"></details></td></tr><tr id="step-96"><td class="num">96</td><td><span class="tag">journey</span></td>
+<td>qty 1<div class="muted"><code>type · f4e3910 · 1</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-yqazqfrcmd<div class="muted">1.1 s</div></td>
+<td class="num">$0.0218<div class="muted">80024/141 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/096.png" alt="Step 96 screenshot"></details></td></tr><tr id="step-97"><td class="num">97</td><td><span class="tag">journey</span></td>
+<td>Save amended SO<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00003<div class="muted">1.1 s</div></td>
+<td class="num">$0.0179<div class="muted">80404/98 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/097.png" alt="Step 97 screenshot"></details></td></tr><tr id="step-98"><td class="num">98</td><td><span class="tag">journey</span></td>
+<td>Submit amended SO-00003<div class="muted"><code>click · f4e3995</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00003<div class="muted">0.6 s</div></td>
+<td class="num">$0.0383<div class="muted">88754/131 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/098.png" alt="Step 98 screenshot"></details></td></tr><tr id="step-99"><td class="num">99</td><td><span class="tag">journey</span></td>
+<td>Yes<div class="muted"><code>click · f4e4329</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00003<div class="muted">1.1 s</div></td>
+<td class="num">$0.0998<div class="muted">39444/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/099.png" alt="Step 99 screenshot"></details></td></tr><tr id="step-100"><td class="num">100</td><td><span class="tag">journey</span></td>
+<td>Quotation status after amend (R04)<div class="muted"><code>navigate · /desk/quotation/view/report</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/quotation/view/report (HTTP 200)</pre></details></td>
+<td>/desk/selling/quotation/view/report<div class="muted">1.1 s</div></td>
+<td class="num">$0.0301<div class="muted">47840/125 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/100.png" alt="Step 100 screenshot"></details></td></tr><tr id="step-101"><td class="num">101</td><td><span class="tag">journey</span></td>
+<td>Report R04<div class="muted"><code>report_finding · functional · Quotation shows &quot;Ordered&quot; instead of &quot;Partially Ordered&quot; after its order is cancelled and amended to 1 of 3 units</code></div> <a href="#F-006">F-006</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-006. Replay has 52 steps.</pre></details></td>
+<td>/desk/selling/quotation/view/report</td>
+<td class="num">$0.0296<div class="muted">53532/578 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/101.png" alt="Step 101 screenshot"></details></td></tr><tr id="step-102"><td class="num">102</td><td><span class="tag">journey</span></td>
+<td>Stock: check cancelled SO and over-delivery<div class="muted"><code>switch_role · stock</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/accounts/payment-entry/new-payment-entry-zrrveleztr<div class="muted">0.6 s</div></td>
+<td class="num">$0.0151<div class="muted">54409/219 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/102.png" alt="Step 102 screenshot"></details></td></tr><tr id="step-103"><td class="num">103</td><td><span class="tag">journey</span></td>
+<td>Stock opens cancelled SO-00002 to see whether delivery can be created. Findings reported so far: F-001 submit dialog, F-002 extra stock issue, F-003 return 100%, F-004 stock payment form, F-005 sales invoice form, F-006 quotation Ordered. SO-00003 (1 unit, amended) is submitted; R03 not reproduced; J1 OK.<div class="muted"><code>navigate · /desk/sales-order/SAL-ORD-2026-00002</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order/SAL-ORD-2026-00002 (HTTP 200)</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00002<div class="muted">1.1 s</div></td>
+<td class="num">$0.0254<div class="muted">59268/243 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/103.png" alt="Step 103 screenshot"></details></td></tr><tr id="step-104"><td class="num">104</td><td><span class="tag">journey</span></td>
+<td>Open SO-00003 for over-delivery test (R08)<div class="muted"><code>navigate · /desk/sales-order/SAL-ORD-2026-00003</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order/SAL-ORD-2026-00003 (HTTP 200)</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00003<div class="muted">1.0 s</div></td>
+<td class="num">$0.0261<div class="muted">64141/189 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/104.png" alt="Step 104 screenshot"></details></td></tr><tr id="step-105"><td class="num">105</td><td><span class="tag">journey</span></td>
+<td>Create menu<div class="muted"><code>click · f9e136</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/SAL-ORD-2026-00003<div class="muted">0.6 s</div></td>
+<td class="num">$0.0255<div class="muted">68821/95 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/105.png" alt="Step 105 screenshot"></details></td></tr><tr id="step-106"><td class="num">106</td><td><span class="tag">journey</span></td>
+<td>Delivery Note<div class="muted"><code>click · f9e535</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/new-delivery-note-uhbzodmpux<div class="muted">0.9 s</div></td>
+<td class="num">$0.0161<div class="muted">69298/118 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/106.png" alt="Step 106 screenshot"></details></td></tr><tr id="step-107"><td class="num">107</td><td><span class="tag">journey</span></td>
+<td>Edit qty cell<div class="muted"><code>click · f9e719</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/new-delivery-note-uhbzodmpux<div class="muted">0.6 s</div></td>
+<td class="num">$0.0357<div class="muted">77291/186 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/107.png" alt="Step 107 screenshot"></details></td></tr><tr id="step-108"><td class="num">108</td><td><span class="tag">journey</span></td>
+<td>qty 2 (over ordered 1)<div class="muted"><code>type · f9e1147 · 2</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/new-delivery-note-uhbzodmpux<div class="muted">1.2 s</div></td>
+<td class="num">$0.0191<div class="muted">78139/150 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/108.png" alt="Step 108 screenshot"></details></td></tr><tr id="step-109"><td class="num">109</td><td><span class="tag">journey</span></td>
+<td>warehouse<div class="muted"><code>type · f9e1166 · Finished Goods - TC</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/new-delivery-note-uhbzodmpux<div class="muted">1.2 s</div></td>
+<td class="num">$0.0179<div class="muted">78469/149 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/109.png" alt="Step 109 screenshot"></details></td></tr><tr id="step-110"><td class="num">110</td><td><span class="tag">journey</span></td>
+<td>Save DN with qty 2 vs ordered 1 (over-delivery check)<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/MAT-DN-2026-00003<div class="muted">1.0 s</div></td>
+<td class="num">$0.0388<div class="muted">86863/209 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/110.png" alt="Step 110 screenshot"></details></td></tr><tr id="step-111"><td class="num">111</td><td><span class="tag">journey</span></td>
+<td>Submit over-quantity DN<div class="muted"><code>click · f9e1323</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/delivery-note/MAT-DN-2026-00003<div class="muted">0.5 s</div></td>
+<td class="num">$0.13<div class="muted">48868/324 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/111.png" alt="Step 111 screenshot"></details></td></tr><tr id="step-112"><td class="num">112</td><td><span class="tag">journey</span></td>
+<td>Confirm<div class="muted"><code>click · f9e1609</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">4 error(s)</div></td>
+<td>/desk/selling/delivery-note/MAT-DN-2026-00003<div class="muted">0.8 s</div></td>
+<td class="num">$0.0132<div class="muted">49507/183 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/112.png" alt="Step 112 screenshot"></details></td></tr><tr id="step-113"><td class="num">113</td><td><span class="tag">report</span></td>
+<td>Wrap up the run<div class="muted"><code>finish · completed: J1, J2, J3; not attempted: none; claimed: J1=completed; J2=completed; J3=completed (Return and the 100%-delivered defect checked; credit not</code></div></td>
+<td>finish_nudged<details><summary>result</summary><pre>Not finished yet. Continue testing what you have not covered, or call finish again to confirm you are done.</pre></details></td>
+<td>/desk/selling/delivery-note/MAT-DN-2026-00003<div class="muted">0.6 s</div></td>
+<td class="num">$0.0425<div class="muted">58295/1069 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/113.png" alt="Step 113 screenshot"></details></td></tr><tr id="step-114"><td class="num">114</td><td><span class="tag">report</span></td>
+<td>Confirm finish<div class="muted"><code>finish · completed: J1, J2, J3; not attempted: none; claimed: J1=completed; J2=completed; J3=completed (Return and the 100%-delivered defect checked; credit not</code></div></td>
+<td>finished<details><summary>result</summary><pre>Run finished.</pre></details></td>
+<td>/desk/selling/delivery-note/MAT-DN-2026-00003<div class="muted">0.5 s</div></td>
+<td class="num">$0.0250<div class="muted">59517/1015 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/114.png" alt="Step 114 screenshot"></details></td></tr><tr id="step-115"><td class="num">115</td><td><span class="tag">report</span></td>
+<td>Update memory from what this run showed<div class="muted"><code>reflect · 16 edits accepted, 0 rejected</code></div></td>
+<td>memory_updated<details><summary>result</summary><pre>{&quot;added&quot;:1,&quot;verified&quot;:15,&quot;contradicted&quot;:0,&quot;edited&quot;:0,&quot;deleted&quot;:0,&quot;expired&quot;:1,&quot;evicted&quot;:0}</pre></details></td>
+<td><div class="muted">3.6 s</div></td>
+<td class="num">$0.0278<div class="muted">11600/465 tok</div></td>
+<td></td></tr></table></div></main></body></html>

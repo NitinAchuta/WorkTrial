@@ -1,0 +1,174 @@
+{
+  "B19": {
+    "1366x768": {
+      "container": {
+        "left": 311,
+        "right": 1049,
+        "overflow": "hidden"
+      },
+      "gridWidth": 945,
+      "styleTag": true,
+      "amountCells": [
+        {
+          "left": 904,
+          "right": 1044,
+          "width": 140,
+          "visibleFrac": 1,
+          "text": "Amount (USD)"
+        },
+        {
+          "left": 904,
+          "right": 1044,
+          "width": 140,
+          "visibleFrac": 1,
+          "text": "$ 370.35"
+        }
+      ],
+      "ariaSnapshot": "- text: items Items\n- checkbox [disabled]\n- text: No. Item Quantity Rate (USD) * Amount (USD) * Warehouse\n- checkbox [disabled]\n- text: \"1\"\n- link \"Test Item\":\n  - /url: /desk/item/Test%20Item\n- text: 3 $ 123.45 $ 370.35\n- link \"Stores - TC\":\n  - /url: /desk/warehouse/Stores%20-%20TC\n- button \"Download\"",
+      "ariaHasAmount": true,
+      "playwrightIsVisible": true,
+      "rowEditorAmount": "Amount (USD)\n$ 370.35\namount",
+      "pageerrors": []
+    },
+    "1280x720": {
+      "container": {
+        "left": 311,
+        "right": 963,
+        "overflow": "hidden"
+      },
+      "gridWidth": 835,
+      "styleTag": true,
+      "amountCells": [
+        {
+          "left": 838,
+          "right": 956,
+          "width": 118,
+          "visibleFrac": 1,
+          "text": "Amount (USD)"
+        },
+        {
+          "left": 838,
+          "right": 956,
+          "width": 118,
+          "visibleFrac": 1,
+          "text": "$ 370.35"
+        }
+      ],
+      "ariaSnapshot": "- text: items Items\n- checkbox [disabled]\n- text: No. Item Quantity Rate (USD) * Amount (USD) * Warehouse\n- checkbox [disabled]\n- text: \"1\"\n- link \"Test Item\":\n  - /url: /desk/item/Test%20Item\n- text: 3 $ 123.45 $ 370.35\n- link \"Stores - TC\":\n  - /url: /desk/warehouse/Stores%20-%20TC\n- button \"Download\"",
+      "ariaHasAmount": true,
+      "playwrightIsVisible": true,
+      "pageerrors": []
+    },
+    "1920x1080": {
+      "container": {
+        "left": 522,
+        "right": 1392,
+        "overflow": "auto"
+      },
+      "gridWidth": 870,
+      "styleTag": true,
+      "amountCells": [
+        {
+          "left": 1070,
+          "right": 1195,
+          "width": 125,
+          "visibleFrac": 1,
+          "text": "Amount (USD)"
+        },
+        {
+          "left": 1070,
+          "right": 1195,
+          "width": 125,
+          "visibleFrac": 1,
+          "text": "$ 370.35"
+        }
+      ],
+      "ariaSnapshot": "- text: items Items\n- checkbox [disabled]\n- text: No. Item Quantity Rate (USD) * Amount (USD) * Warehouse\n- checkbox [disabled]\n- text: \"1\"\n- link \"Test Item\":\n  - /url: /desk/item/Test%20Item\n- text: 3 $ 123.45 $ 370.35\n- link \"Stores - TC\":\n  - /url: /desk/warehouse/Stores%20-%20TC\n- button \"Download\"",
+      "ariaHasAmount": true,
+      "playwrightIsVisible": true,
+      "pageerrors": []
+    }
+  },
+  "moves": {
+    "si_outstanding": {
+      "label": "Balance Due (USD)",
+      "visible": true,
+      "tab": "Details",
+      "value": "$ 0.00"
+    },
+    "pe_paid_amount": {
+      "label": "Payment Amount (USD)",
+      "visible": true,
+      "tab": null,
+      "value": "$ 392.57"
+    },
+    "pe_received_amount": {
+      "label": "Received Amount (USD)",
+      "visible": false,
+      "tab": null,
+      "value": "$ 392.57"
+    },
+    "qtn_valid_till": {
+      "label": "Quote Expiry",
+      "visible": true,
+      "tab": "Details",
+      "value": "01-03-2027"
+    },
+    "so_tabs": [
+      "Details",
+      "Fulfilment",
+      "Address & Contact",
+      "Terms",
+      "More Info",
+      "Connections"
+    ],
+    "so_delivery_date_details": {
+      "label": "Delivery Date",
+      "visible": false,
+      "tab": "Fulfilment",
+      "value": "12-10-2026"
+    },
+    "so_delivery_date": {
+      "label": "Delivery Date",
+      "visible": true,
+      "tab": "Fulfilment",
+      "value": "12-10-2026"
+    },
+    "so_skip_delivery_note": {
+      "label": "Skip Delivery Note",
+      "visible": false,
+      "tab": "Fulfilment",
+      "value": "on"
+    },
+    "so_fulfilment_fields": [
+      "delivery_date"
+    ],
+    "cust_tabs": [
+      "Overview",
+      "Details",
+      "Address & Contact",
+      "Accounting",
+      "Tax",
+      "Items",
+      "Settings",
+      "Sales Team",
+      "Portal Users",
+      "More Info",
+      "Connections"
+    ],
+    "cust_customer_group": {
+      "label": "Customer Group",
+      "visible": true,
+      "tab": "Settings",
+      "value": ""
+    },
+    "salesPageerrors": [],
+    "dn_set_warehouse": {
+      "label": "Ship From",
+      "visible": true,
+      "tab": "Details",
+      "value": ""
+    },
+    "stockPageerrors": []
+  }
+}

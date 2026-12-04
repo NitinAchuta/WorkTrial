@@ -1,0 +1,307 @@
+{
+  "finding_id": "F-001",
+  "role": "dev",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/budgets"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Close",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/projects"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/budgets"
+    }
+  ],
+  "check": {
+    "kind": "text_absent",
+    "text": "165 €"
+  },
+  "unreplayable_steps": [],
+  "expect_title": "Budgets | Website Relaunch | OpenProject",
+  "full_steps": [
+    {
+      "type": "login",
+      "role": "dev"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Close",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/projects"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/budgets"
+    }
+  ]
+}

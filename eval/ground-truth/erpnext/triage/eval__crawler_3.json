@@ -1,0 +1,127 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval/crawler_3",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Accessibility: Elements must only use supported ARIA attributes (on 173 pages)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Accessibility: Elements must meet minimum color contrast ratio thresholds (on 137 pages)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Accessibility: ARIA progressbar nodes must have an accessible name (on 4 pages)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Accessibility: Buttons must have discernible text (on 173 pages)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Accessibility: Form elements must have labels (on 64 pages)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Accessibility: Select element must have an accessible name (on 72 pages)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-007": {
+      "title": "Console error: pageerror: Cannot read properties of undefined (reading 'get_value')",
+      "verdict": "seeded:B11",
+      "note": ""
+    },
+    "F-008": {
+      "title": "Accessibility: Links must be distinguishable without relying on color (on 17 pages)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-009": {
+      "title": "Accessibility: Certain ARIA roles must contain particular children (on 8 pages)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-010": {
+      "title": "Accessibility: Certain ARIA roles must be contained by particular parents (on 8 pages)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-011": {
+      "title": "Accessibility: <li> elements must be contained in a <ul> or <ol> (on 8 pages)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-012": {
+      "title": "Console error: pageerror: Filter missing (on 9 pages)",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-013": {
+      "title": "Slow page: /desk/item/Test%20Item took 5.4 s",
+      "verdict": "seeded:B15",
+      "note": ""
+    },
+    "F-014": {
+      "title": "Console error: pageerror: undefined (on 2 pages)",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-015": {
+      "title": "Failed request: GET /api/method/frappe.desk.form.load.getdoc",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-016": {
+      "title": "Console error: Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n     (on 13 pages)",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-017": {
+      "title": "Failed request: GET /api/method/frappe.desk.query_report.run",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-018": {
+      "title": "Failed request: GET /api/method/frappe.desk.query_report.run",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-019": {
+      "title": "Failed request: POST /api/method/frappe.desk.query_report.get_script -> 403",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-020": {
+      "title": "Failed request: GET /api/method/frappe.desk.query_report.run",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-021": {
+      "title": "Failed request: GET /api/method/frappe.desk.reportview.get_list (on 9 pages)",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-022": {
+      "title": "Failed request: GET /api/method/frappe.translate.get_boot_translations",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-023": {
+      "title": "Failed request: GET /socket.io/",
+      "verdict": "false-positive",
+      "note": ""
+    },
+    "F-024": {
+      "title": "Accessibility: Links must have discernible text",
+      "verdict": "valid-unseeded",
+      "note": ""
+    }
+  }
+}

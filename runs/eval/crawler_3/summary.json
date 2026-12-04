@@ -1,0 +1,43 @@
+{
+  "run_id": "eval/crawler_3",
+  "config": "crawler",
+  "target": "erpnext",
+  "snapshot": "v1",
+  "model": "none",
+  "budget_usd": 0,
+  "time_cap_min": 25,
+  "spent_usd": 0,
+  "steps": 198,
+  "stop_reason": "completed",
+  "elapsed_s": 450,
+  "finish_summary": null,
+  "findings": [
+    "F-001 [major] Accessibility: Elements must only use supported ARIA attributes (on 173 pages)",
+    "F-002 [minor] Accessibility: Elements must meet minimum color contrast ratio thresholds (on 137 pages)",
+    "F-003 [minor] Accessibility: ARIA progressbar nodes must have an accessible name (on 4 pages)",
+    "F-004 [major] Accessibility: Buttons must have discernible text (on 173 pages)",
+    "F-005 [major] Accessibility: Form elements must have labels (on 64 pages)",
+    "F-006 [major] Accessibility: Select element must have an accessible name (on 72 pages)",
+    "F-007 [major] Console error: pageerror: Cannot read properties of undefined (reading 'get_value')",
+    "F-008 [minor] Accessibility: Links must be distinguishable without relying on color (on 17 pages)",
+    "F-009 [major] Accessibility: Certain ARIA roles must contain particular children (on 8 pages)",
+    "F-010 [major] Accessibility: Certain ARIA roles must be contained by particular parents (on 8 pages)",
+    "F-011 [minor] Accessibility: <li> elements must be contained in a <ul> or <ol> (on 8 pages)",
+    "F-012 [major] Console error: pageerror: Filter missing (on 9 pages)",
+    "F-013 [minor] Slow page: /desk/item/Test%20Item took 5.4 s",
+    "F-014 [major] Console error: pageerror: undefined (on 2 pages)",
+    "F-015 [minor] Failed request: GET /api/method/frappe.desk.form.load.getdoc",
+    "F-016 [minor] Console error: Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n     (on 13 pages)",
+    "F-017 [minor] Failed request: GET /api/method/frappe.desk.query_report.run",
+    "F-018 [minor] Failed request: GET /api/method/frappe.desk.query_report.run",
+    "F-019 [minor] Failed request: POST /api/method/frappe.desk.query_report.get_script -> 403",
+    "F-020 [minor] Failed request: GET /api/method/frappe.desk.query_report.run",
+    "F-021 [minor] Failed request: GET /api/method/frappe.desk.reportview.get_list (on 9 pages)",
+    "F-022 [minor] Failed request: GET /api/method/frappe.translate.get_boot_translations",
+    "F-023 [minor] Failed request: GET /socket.io/",
+    "F-024 [minor] Accessibility: Links must have discernible text"
+  ],
+  "memory": {
+    "mode": "none"
+  }
+}

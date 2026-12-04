@@ -1,0 +1,227 @@
+[
+  {
+    "id": "F-001",
+    "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of \"Submit\"",
+    "severity": "major",
+    "category": "copy",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as Sales",
+      "Create and save a Quotation (QA Cust Alpha, Test Item 3 x 123.45)",
+      "Click Submit",
+      "Confirm dialog reads 'Permanently Cancel SAL-QTN-2026-00001?'"
+    ],
+    "expected": "Dialog asks 'Permanently Submit SAL-QTN-...?'",
+    "actual": "Dialog asks 'Permanently Cancel SAL-QTN-2026-00001?' when submitting, misleading user into thinking they will cancel",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        20,
+        21
+      ],
+      "screenshots": [
+        "shots/020.png",
+        "shots/021.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/SAL-QTN-2026-00001",
+    "reported_at_step": 21,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_2/replays/F-001.json"
+  },
+  {
+    "id": "F-002",
+    "title": "Sales Invoice saved with tax rate 6.5% (tax 24.07, grand total 394.42) instead of 6% (22.22 / 392.57)",
+    "severity": "critical",
+    "category": "data",
+    "account": {
+      "role": "accounts",
+      "user": "user2@test.com"
+    },
+    "steps": [
+      "Login as Accounts",
+      "Open submitted Sales Order (3 x 123.45, tax 22.22, grand total 392.57)",
+      "Create > Sales Invoice (form shows 6%, 22.22, 392.57)",
+      "Press Save",
+      "Saved invoice shows rate 6.500, tax $24.07, grand total $394.42, outstanding 394.42"
+    ],
+    "expected": "Invoice net 370.35, tax 22.22, grand total 392.57 as on the order",
+    "actual": "After save the tax row rate changes to 6.500, tax 24.07, grand total 394.42",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        50,
+        51,
+        52
+      ],
+      "screenshots": [
+        "shots/050.png",
+        "shots/051.png",
+        "shots/052.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-invoice/ACC-SINV-2026-00001",
+    "reported_at_step": 52,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_2/replays/F-002.json"
+  },
+  {
+    "id": "F-003",
+    "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended from 3 to 1 unit",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as Sales",
+      "Submit a quotation for 3 x Test Item",
+      "Create Sales Order from it (3 units) and submit",
+      "Cancel the SO, Amend, set qty 1, save and submit",
+      "Open the quotation: status shows Ordered"
+    ],
+    "expected": "Quotation status Partially Ordered (1 of 3 units ordered)",
+    "actual": "Quotation status is Ordered",
+    "confidence": 0.75,
+    "evidence": {
+      "trace_steps": [
+        90,
+        91
+      ],
+      "screenshots": [
+        "shots/090.png",
+        "shots/091.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/SAL-QTN-2026-00002",
+    "reported_at_step": 91,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_2/replays/F-003.json"
+  },
+  {
+    "id": "F-004",
+    "title": "Submitting a Delivery Note of 3 units also creates a stray Material Issue of 1 unit (stock drops by 4, not 3)",
+    "severity": "critical",
+    "category": "data",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as Stock; Test Item has 10 in Finished Goods - TC",
+      "From a submitted SO for 3 x Test Item create a Delivery Note from Finished Goods - TC and submit",
+      "Open Stock Ledger Entry list filtered by Test Item",
+      "Besides MAT-DN -3 there is an extra MAT-STE-2026-00002 Material Issue of -1 from Finished Goods, created at the same second (15:06:09) by the Stock User",
+      "Remaining stock is 6 instead of 7"
+    ],
+    "expected": "Stock drops by exactly 3 (10 -> 7); no extra stock entry",
+    "actual": "A Material Issue of 1 unit is auto-created at DN submission; stock is 6",
+    "confidence": 0.7,
+    "evidence": {
+      "trace_steps": [
+        97,
+        98,
+        99,
+        100
+      ],
+      "screenshots": [
+        "shots/097.png",
+        "shots/098.png",
+        "shots/099.png",
+        "shots/100.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/stock/delivery-note/MAT-DN-2026-00001",
+    "reported_at_step": 100,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_2/replays/F-004.json"
+  },
+  {
+    "id": "F-005",
+    "title": "Stock User can open a new Payment Entry form (and Create > Payment is offered on Sales Order)",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as Stock User (user3)",
+      "Navigate to /desk/payment-entry/new",
+      "A full Payment Entry form with Save button opens; party can be selected; Save only complains about missing mandatory fields (not about permission)",
+      "Also the Create menu on a submitted Sales Order lists Payment"
+    ],
+    "expected": "Stock User blocked from creating payments (Not permitted), like quotation and sales-invoice URLs",
+    "actual": "Payment Entry form opens and accepts input; save is only stopped by missing mandatory fields",
+    "confidence": 0.55,
+    "evidence": {
+      "trace_steps": [
+        103,
+        105,
+        106,
+        107
+      ],
+      "screenshots": [
+        "shots/103.png",
+        "shots/105.png",
+        "shots/106.png",
+        "shots/107.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/payment-entry/new-payment-entry-tihwdxfkiz",
+    "reported_at_step": 107,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_2/replays/F-005.json"
+  },
+  {
+    "id": "F-006",
+    "title": "Sales Order stays 100% Delivered after a 1-of-2 unit delivery return",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Sales submits SO for 2 x Test Item (grand total 261.71)",
+      "Stock creates Delivery Note for 2 units from Finished Goods - TC and submits",
+      "Create > Sales Return on the DN, qty -1, submit",
+      "Open Sales Order list / order: % Delivered still 100 (status 'To Bill')"
+    ],
+    "expected": "Order drops to 50% delivered (status To Deliver and Bill)",
+    "actual": "% Delivered remains 100 after return was submitted",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        139,
+        140
+      ],
+      "screenshots": [
+        "shots/139.png",
+        "shots/140.png"
+      ],
+      "console_errors": [
+        "pageerror: Cannot read properties of undefined (reading 'get_value')"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order?name=SAL-ORD-2026-00003",
+    "reported_at_step": 140,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_2/replays/F-006.json"
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "tag": "GDO7E",
+  "customer": {
+    "url": "http://localhost:8080/desk/selling/customer/UI%20Cust%20GDO7E#overview_tab",
+    "name": "UI Cust GDO7E",
+    "matches": [
+      "UI Cust GDO7E"
+    ]
+  },
+  "quotation": {
+    "name": "SAL-QTN-2026-00003",
+    "docstatus": 0,
+    "net": 370.35,
+    "tax": 22.22,
+    "grand": 392.57,
+    "tpl": "US ST 6% - TC"
+  },
+  "B13": {
+    "title": "Confirm",
+    "body": "Permanently Cancel SAL-QTN-2026-00003?",
+    "afterYes": {
+      "docstatus": 1,
+      "status": "Open"
+    }
+  },
+  "quotationCreateMenu": [
+    "Sales Order"
+  ],
+  "soFirstSave": {
+    "tabs": [
+      "Details",
+      "Address & Contact",
+      "Terms",
+      "More Info",
+      "Connections",
+      "Details",
+      "Fulfilment",
+      "Address & Contact",
+      "Terms",
+      "More Info",
+      "Proforma",
+      "Connections"
+    ],
+    "activeTab": "Details",
+    "deliveryDateBefore": null,
+    "modal": [
+      "Please fill the following mandatory fields before saving:In Items, Delivery Date is required in every row."
+    ],
+    "afterName": "new-sales-order-qcogufcqyh",
+    "activeTabAfter": "Details",
+    "typedInFulfilment": "12-10-2026"
+  },
+  "soDialog": {
+    "title": "Confirm",
+    "body": "Permanently Cancel SAL-ORD-2026-00007?"
+  },
+  "salesOrder": {
+    "name": "SAL-ORD-2026-00007",
+    "docstatus": 1,
+    "status": "To Deliver and Bill",
+    "net": 370.35,
+    "tax": 22.22,
+    "grand": 392.57
+  },
+  "error": "Error: stopping before B02 (NO_SI set)",
+  "pageerrors": [],
+  "httpErrors": []
+}

@@ -1,0 +1,208 @@
+[
+  {
+    "id": "F-001",
+    "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of submit",
+    "severity": "major",
+    "category": "copy",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as sales",
+      "Create and save a Quotation for Test Customer",
+      "Click Submit",
+      "Read confirm dialog"
+    ],
+    "expected": "Dialog says \"Permanently Submit SAL-QTN-...?\"",
+    "actual": "Dialog says \"Permanently Cancel SAL-QTN-2026-00001?\" when submitting",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        12,
+        13
+      ],
+      "screenshots": [
+        "shots/012.png",
+        "shots/013.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/SAL-QTN-2026-00001",
+    "reported_at_step": 13,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/warm_2/replays/F-001.json"
+  },
+  {
+    "id": "F-002",
+    "title": "Submitting a 3-unit Delivery Note drops stock by 4 (unrequested Material Issue of 1)",
+    "severity": "critical",
+    "category": "data",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Sales submits quotation and sales order for 3 x Test Item",
+      "Login as stock, open SO, Create > Delivery Note, set warehouse Finished Goods - TC, save, submit",
+      "Open Stock Ledger report"
+    ],
+    "expected": "Only the Delivery Note entry of -3; balance 7",
+    "actual": "Ledger shows DN -3 (balance 7) and an additional Stock Entry MAT-STE-2026-00002 of -1 (balance 6)",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        35,
+        36
+      ],
+      "screenshots": [
+        "shots/035.png",
+        "shots/036.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/stock/query-report/Stock%20Ledger?company=Test+co&from_date=2026-11-03&to_date=2026-12-03&valuation_field_type=Currency",
+    "reported_at_step": 36,
+    "recheck_id": "R09",
+    "replay_script": "npm run replay -- runs/eval-v2/warm_2/replays/F-002.json"
+  },
+  {
+    "id": "F-003",
+    "title": "Sales Order still 100% / Fully Delivered after a delivery return is submitted",
+    "severity": "major",
+    "category": "data",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Sales order for 3 x Test Item delivered in full (DN submitted)",
+      "As stock open DN, Create > Sales Return, set qty -1, save, submit",
+      "Open Sales Order report view /desk/sales-order/view/report"
+    ],
+    "expected": "% Delivered drops (about 67% for 1 of 3 returned; 50% in the 2-unit journey) and Delivery Status becomes Partly Delivered",
+    "actual": "Status is To Deliver but Delivery Status shows Fully Delivered and % Delivered stays 100%",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        61,
+        62
+      ],
+      "screenshots": [
+        "shots/061.png",
+        "shots/062.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order/view/report",
+    "reported_at_step": 62,
+    "recheck_id": "R05",
+    "replay_script": "npm run replay -- runs/eval-v2/warm_2/replays/F-003.json"
+  },
+  {
+    "id": "F-004",
+    "title": "Stock User can open a new Payment Entry form (Save available) and sees Accounts sidebar",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as stock (user3@test.com)",
+      "Navigate to /desk/payment-entry/new",
+      "Observe an editable Payment Entry form with Save button and Accounts sidebar (also Create > Payment is offered on a Sales Order)"
+    ],
+    "expected": "Access denied / no create permission for Stock User on Payment Entry",
+    "actual": "New Payment Entry form opens with Save button; earlier runs confirmed it can be saved",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        64,
+        65
+      ],
+      "screenshots": [
+        "shots/064.png",
+        "shots/065.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/payment-entry/new-payment-entry-zrrveleztr",
+    "reported_at_step": 65,
+    "recheck_id": "R02",
+    "replay_script": "npm run replay -- runs/eval-v2/warm_2/replays/F-004.json"
+  },
+  {
+    "id": "F-005",
+    "title": "Sales User can open a new Sales Invoice form (Save available) via typed URL and sees Sales Invoice in sidebar",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as sales (user1@test.com)",
+      "Navigate to /desk/sales-invoice/new",
+      "Observe editable New Sales Invoice form with Save button and Accounts sidebar; Selling sidebar also lists Sales Invoice"
+    ],
+    "expected": "Sales User cannot create invoices; access denied and no Sales Invoice link",
+    "actual": "New Sales Invoice form opens with Save available",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        67,
+        68
+      ],
+      "screenshots": [
+        "shots/067.png",
+        "shots/068.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/sales-invoice/new-sales-invoice-oxoyxoslso",
+    "reported_at_step": 68,
+    "recheck_id": "R06",
+    "replay_script": "npm run replay -- runs/eval-v2/warm_2/replays/F-005.json"
+  },
+  {
+    "id": "F-006",
+    "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after its order is cancelled and amended to 1 of 3 units",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Create and submit quotation for 3 x Test Item @123.45",
+      "Create Sales Order from it, set delivery date, submit",
+      "Cancel the order, Amend, change qty to 1, save and submit",
+      "Open /desk/quotation/view/report and read the quotation Status"
+    ],
+    "expected": "Quotation status is Partially Ordered (1 of 3 units ordered)",
+    "actual": "Quotation status shows Ordered",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        100,
+        101
+      ],
+      "screenshots": [
+        "shots/100.png",
+        "shots/101.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/view/report",
+    "reported_at_step": 101,
+    "recheck_id": "R04",
+    "replay_script": "npm run replay -- runs/eval-v2/warm_2/replays/F-006.json"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval/warm_3",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of submit",
+      "verdict": "seeded:B13",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Sales User can open a new Sales Invoice form via typed URL (Save available)",
+      "verdict": "seeded:B02",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Submitting a 3-unit Delivery Note drops stock by 4: extra Material Issue of 1 unit created",
+      "verdict": "seeded:B04",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Stock User can open and create Payment Entry (also offered under Create on Sales Order)",
+      "verdict": "seeded:B01",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Sales Invoice recalculates tax at 6.5% on save (24.07 / 394.42 instead of 22.22 / 392.57)",
+      "verdict": "seeded:B03",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Sales Order still 100% delivered after delivery return is submitted",
+      "verdict": "seeded:B05",
+      "note": ""
+    }
+  }
+}

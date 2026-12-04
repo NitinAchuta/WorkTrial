@@ -1,0 +1,230 @@
+{
+  "label": "B10",
+  "who": "sales",
+  "console": [
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=F-78a4-tp0DiyAKBAABG' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=DkVRYpyezd3e8hrCAABH' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (INTERNAL SERVER ERROR)"
+    },
+    {
+      "type": "error",
+      "text": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_call\n    return frappe.handler.handle()\n           ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"apps/frappe/frappe/handler.py\", line 56, in handle\n    data = execute_cmd(cmd)\n  File \"apps/frappe/frappe/handler.py\", l"
+    }
+  ],
+  "pageerrors": [],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/login",
+      "status": 200,
+      "ms": 85,
+      "at": "2026-12-03T06:53:16.324Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 28,
+      "at": "2026-12-03T06:53:16.914Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796280796646",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T06:53:16.914Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.desk_page.getpage",
+      "status": 200,
+      "ms": 33,
+      "at": "2026-12-03T06:53:16.938Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796280796647",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T06:53:16.945Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/app/quotation/new",
+      "status": 301,
+      "ms": 7,
+      "at": "2026-12-03T06:53:18.292Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T06:53:18.434Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Quotation&with_parent=1&_=1796280798336",
+      "status": 200,
+      "ms": 29,
+      "at": "2026-12-03T06:53:18.454Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=Quotation&name=new&_=1796280798337",
+      "status": 200,
+      "ms": 227,
+      "at": "2026-12-03T06:53:18.698Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796280798338",
+      "status": 200,
+      "ms": 235,
+      "at": "2026-12-03T06:53:18.706Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T06:53:18.707Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=USD&doctype=Currency&ignore_user_permissions=0&reference_doctype=Quotation&page_length=10&link_fieldname=price_list_currency&docname=USD&fields_to_fetch=%5B%5D",
+      "status": 200,
+      "ms": 13,
+      "at": "2026-12-03T06:53:18.711Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.controllers.taxes_and_totals.get_rounding_tax_settings",
+      "status": 200,
+      "ms": 16,
+      "at": "2026-12-03T06:53:18.714Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing",
+      "status": 200,
+      "ms": 17,
+      "at": "2026-12-03T06:53:18.715Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions_for_user",
+      "status": 200,
+      "ms": 19,
+      "at": "2026-12-03T06:53:18.717Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Cost%20Center&with_parent=1&_=1796280798339",
+      "status": 200,
+      "ms": 22,
+      "at": "2026-12-03T06:53:18.738Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.stock.get_item_details.apply_price_list",
+      "status": 200,
+      "ms": 79,
+      "at": "2026-12-03T06:53:18.777Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=USD&doctype=Currency&ignore_user_permissions=0&reference_doctype=Quotation&page_length=10&link_fieldname=price_list_currency&docname=USD&fields_to_fetch=%5B%5D",
+      "status": 200,
+      "ms": 4,
+      "at": "2026-12-03T06:53:18.780Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.setup.doctype.company.company.get_default_company_address",
+      "status": 200,
+      "ms": 13,
+      "at": "2026-12-03T06:53:18.789Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.controllers.accounts_controller.get_default_taxes_and_charges",
+      "status": 200,
+      "ms": 39,
+      "at": "2026-12-03T06:53:18.815Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.search.get_link_title",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T06:53:18.823Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.stock.get_item_details.apply_price_list",
+      "status": 200,
+      "ms": 70,
+      "at": "2026-12-03T06:53:18.846Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=Test%20Customer&doctype=Customer&ignore_user_permissions=0&reference_doctype=Quotation&page_length=10&link_fieldname=party_name&query=erpnext.controllers.queries.party_query&filters=%7B%22disabled%22%3A0%2C%22company%22%3A%22",
+      "status": 200,
+      "ms": 11,
+      "at": "2026-12-03T06:53:20.899Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.party.get_party_details",
+      "status": 200,
+      "ms": 33,
+      "at": "2026-12-03T06:53:20.921Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=en&doctype=Language&ignore_user_permissions=0&reference_doctype=Quotation&page_length=10&link_fieldname=language&docname=en&fields_to_fetch=%5B%5D",
+      "status": 200,
+      "ms": 37,
+      "at": "2026-12-03T06:53:20.958Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.stock.get_item_details.apply_price_list",
+      "status": 200,
+      "ms": 34,
+      "at": "2026-12-03T06:53:20.991Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/run_doc_method",
+      "status": 200,
+      "ms": 89,
+      "at": "2026-12-03T06:53:22.601Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.save.savedocs",
+      "status": 500,
+      "ms": 75,
+      "at": "2026-12-03T06:53:25.665Z"
+    }
+  ],
+  "landing": "http://localhost:8080/desk"
+}

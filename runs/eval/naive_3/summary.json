@@ -1,0 +1,24 @@
+{
+  "run_id": "eval/naive_3",
+  "config": "naive",
+  "target": "erpnext",
+  "snapshot": "v1",
+  "git_sha": "8652502",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "task": "test this app and report bugs",
+  "budget_usd": 5,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 1.4109,
+  "steps": 54,
+  "stop_reason": "completed",
+  "elapsed_s": 198,
+  "finish_summary": "I ran the order-to-cash flow across all three roles and found one defect.\n\n- **Sales:** created and submitted a Sales Order (Test Customer, Test Item, quantity 1 at 100, 6% tax, total 106).\n- **Stock:** the first Delivery Note submit was correctly refused for insufficient stock. I added stock with a Material Receipt, then submitted the Delivery Note successfully.\n- **Accounts:** created a Sales Invoice from the Sales Order and submitted it. It showed Unpaid with total 106. The Payment Entry came up prefilled with the right party, amount and invoice allocation. I did not save or submit the payment.\n- **Sales Order status:** it ended as Completed after delivery and invoice.\n\n**Defect reported:** on Sales Order, Delivery Note and Sales Invoice, the Submit confirmation dialog says \"Permanently Cancel <doc>?\" instead of \"Permanently Submit\".\n\n**Not checked:** permission boundaries, validation edge cases, returns and cancellations. The Sales Order list also logged a console page error on load, which I did not investigate. The tool output was very large, which limited how much I could cover.",
+  "findings": [
+    "F-001 [major] Submit confirmation dialog says \"Permanently Cancel\" instead of \"Submit\""
+  ],
+  "memory": {
+    "mode": "none"
+  }
+}

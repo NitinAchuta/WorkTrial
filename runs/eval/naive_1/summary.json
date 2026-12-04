@@ -1,0 +1,24 @@
+{
+  "run_id": "eval/naive_1",
+  "config": "naive",
+  "target": "erpnext",
+  "snapshot": "v1",
+  "git_sha": "8652502",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "task": "test this app and report bugs",
+  "budget_usd": 5,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 0.8407,
+  "steps": 30,
+  "stop_reason": "completed",
+  "elapsed_s": 110,
+  "finish_summary": "Limited exploration only. I reported one minor, low-confidence bug: the JS error \"Cannot read properties of undefined (reading 'get_value')\" when the Sales Order list loads (F-001). Sales Order totals calculated correctly. The stock user was correctly denied access to Sales Invoice. I could not save a Sales Order, and I did not complete any end-to-end workflow. The Stock and Accounts workflows were not tested beyond loading their list pages.",
+  "findings": [
+    "F-001 [minor] JS error \"Cannot read properties of undefined (reading 'get_value')\" when opening Sales Order list"
+  ],
+  "memory": {
+    "mode": "none"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-016",
+  "role": "stock",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/query-report/Reserved%20Stock"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/query-report/Reserved%20Stock"
+    }
+  ],
+  "check": {
+    "kind": "no_console_error",
+    "contains": "Traceback (most recent call last):\n  File \"apps/frappe/frapp"
+  },
+  "unreplayable_steps": []
+}

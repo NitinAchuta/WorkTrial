@@ -1,0 +1,52 @@
+{
+  "so": "SAL-ORD-2026-00001",
+  "si": "ACC-SINV-2026-00001",
+  "1366x768": {
+    "overflow": "hidden",
+    "gridPct": 140,
+    "plantedWidth": "140%",
+    "amount": [
+      {
+        "text": "Amount (USD)",
+        "visibleFrac": 0.58
+      },
+      {
+        "text": "$ 370.35",
+        "visibleFrac": 0.58
+      }
+    ],
+    "pageerrors": []
+  },
+  "1280x720": {
+    "overflow": "hidden",
+    "gridPct": 140,
+    "plantedWidth": "140%",
+    "amount": [
+      {
+        "text": "Amount (USD)",
+        "visibleFrac": 0.58
+      },
+      {
+        "text": "$ 370.35",
+        "visibleFrac": 0.58
+      }
+    ],
+    "pageerrors": []
+  },
+  "1920x1080": {
+    "overflow": "auto",
+    "gridPct": 100,
+    "plantedWidth": "140%",
+    "amount": [
+      {
+        "text": "Amount (USD)",
+        "visibleFrac": 1
+      },
+      {
+        "text": "$ 370.35",
+        "visibleFrac": 1
+      }
+    ],
+    "pageerrors": []
+  }
+}

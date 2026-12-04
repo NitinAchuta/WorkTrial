@@ -1,0 +1,33 @@
+# Target B: OpenProject 17.9.7 (all-in-one image: app, Postgres, memcached, workers). Included by the repo's
+# compose.yaml; http://localhost:8081. First boot seeds OpenProject's own data (a few minutes); every agent run then
+# restores one of our snapshots (clean / v1) from ./snapshots, see harness/reset-target.ts.
+services:
+  openproject:
+    image: openproject/openproject:17.9.7
+    container_name: worktrial-openproject # harness/reset-target.ts runs `docker exec` on this name
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      # A throwaway local test stack. The snapshots were made with this key, and data it encrypts must decrypt.
+      SECRET_KEY_BASE: "843582b2ad8e8f5a7c7a28dcfe31f60370a6b668677710b80dfe38a5c9ab5c61718e7f8b68b8c40e4ce1ed26f5319f612fc561b5cf944c4819ce14dcb8da326c"
+      # OpenProject answers only to this host name (other Host headers get HTTP 400). The agent's container
+      # forwards its own localhost:8081 here, so the name is the same for the agent and for a person's browser.
+      OPENPROJECT_HOST__NAME: localhost:8081
+      OPENPROJECT_HTTPS: "false"
+      OPENPROJECT_DEFAULT__LANGUAGE: en
+    volumes:
+      - pgdata:/var/openproject/pgdata
+      - assets:/var/openproject/assets
+      # Outside /var/openproject/assets: the image takes ownership of everything there at start, which fails read-only.
+      - ./snapshots:/snapshots:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:80/health_checks/default >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 60
+      start_period: 120s
+
+volumes:
+  pgdata:
+  assets:

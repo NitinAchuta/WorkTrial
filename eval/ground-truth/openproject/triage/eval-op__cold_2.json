@@ -1,0 +1,42 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval-op/cold_2",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Labour cost for 3 h at 50 €/h is 165.00 € instead of 150.00 €; budget spent/available wrong",
+      "verdict": "seeded:P04",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Budget detail page shows Spent as negative amount (-165.00 €)",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Member (Devon) sees labour costs and real budget amounts",
+      "verdict": "seeded:P03",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Assigning a work package to a user silently removes its budget",
+      "verdict": "seeded:P06",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Log time accepts negative hours \"-2\" and records it as 2 h",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Member cannot close the bug: \"Closed\" missing from Devon's status options",
+      "verdict": "seeded:P05",
+      "note": ""
+    },
+    "F-007": {
+      "title": "Member (Devon) can delete work packages",
+      "verdict": "seeded:P02",
+      "note": ""
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval/warmup_0",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of \"Permanently Submit\"",
+      "verdict": "seeded:B13",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Stock User can create and save a Payment Entry (Create > Payment offered on Sales Order)",
+      "verdict": "seeded:B01",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Sales Invoice created from Sales Order recalculates tax at 6.5% on save: tax 24.07, grand total 394.42 instead of 22.22 / 392.57",
+      "verdict": "seeded:B03",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after its order is cancelled and amended to 1 of 3 units",
+      "verdict": "seeded:B06",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Sales Order still shows 100% delivered after a delivery return is submitted",
+      "verdict": "seeded:B05",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Sales User can open a new Sales Invoice form via typed URL (Save available) and sees Sales Invoice in sidebar",
+      "verdict": "seeded:B02",
+      "note": ""
+    }
+  }
+}

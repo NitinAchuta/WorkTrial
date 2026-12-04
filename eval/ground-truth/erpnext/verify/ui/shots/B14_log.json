@@ -1,0 +1,104 @@
+{
+  "label": "B14",
+  "who": "sales",
+  "console": [
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=yh13hou-xBd-g9lBAACk' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=vgSbl3BEdnytm7bGAACl' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    }
+  ],
+  "pageerrors": [],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/login",
+      "status": 200,
+      "ms": 88,
+      "at": "2026-12-03T07:17:33.858Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 30,
+      "at": "2026-12-03T07:17:34.483Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282254181",
+      "status": 200,
+      "ms": 10,
+      "at": "2026-12-03T07:17:34.484Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.desk_page.getpage",
+      "status": 200,
+      "ms": 41,
+      "at": "2026-12-03T07:17:34.515Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282254182",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T07:17:34.523Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/app/customer/new",
+      "status": 301,
+      "ms": 8,
+      "at": "2026-12-03T07:17:35.873Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 8,
+      "at": "2026-12-03T07:17:36.025Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1796282255918",
+      "status": 200,
+      "ms": 24,
+      "at": "2026-12-03T07:17:36.041Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=new&_=1796282255919",
+      "status": 200,
+      "ms": 170,
+      "at": "2026-12-03T07:17:36.231Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282255920",
+      "status": 200,
+      "ms": 174,
+      "at": "2026-12-03T07:17:36.235Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.search.get_link_title",
+      "status": 200,
+      "ms": 17,
+      "at": "2026-12-03T07:17:36.248Z"
+    }
+  ],
+  "landing": "http://localhost:8080/desk",
+  "shot": "C:\\My Files\\Personal Projects\\GatewayAI_WorkTrial\\seeded-defects\\verify\\ui\\shots\\B14_customer_new.png"
+}

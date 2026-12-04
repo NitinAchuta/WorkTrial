@@ -1,0 +1,83 @@
+{
+  "finding_id": "F-001",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/customer"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "combobox",
+        "name": "Item Code",
+        "nth": 0
+      },
+      "text": "a",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "100",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Tab"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/new"
+    }
+  ],
+  "check": {
+    "kind": "no_console_error",
+    "contains": "get_value"
+  },
+  "unreplayable_steps": []
+}
