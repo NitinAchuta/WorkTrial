@@ -23,7 +23,21 @@ const SETTLE_TIMEOUT_MS = 5_000;
 const QUIET_MS = 500; // no requests in flight for this long = the page has settled
 const LONG_LIVED = /socket\.io|sockjs|\/eventsource|\/events\b|long-?poll/i; // never "finish"
 
-export type StableLocator = { role: string; name: string; nth: number };
+// How a replay finds an element again: by ARIA role + accessible name (how a user would), or, for elements with no
+// accessible name (e.g. ERPNext form fields, whose labels are not linked to their inputs), by a stable attribute
+// selector and optional text, counting only visible matches.
+export type StableLocator = { role: string; name: string; nth: number } | { css: string; text?: string; nth: number };
+
+// Resolves a StableLocator on a page; shared by the replay runner and tests.
+export function findStable(page: Page, l: StableLocator) {
+  if ("css" in l) {
+    const base = page.locator(l.css).filter({ visible: true });
+    // Exact text: a plain hasText would also match every ancestor that contains it.
+    const exact = l.text && new RegExp(`^\\s*${l.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`);
+    return (exact ? base.filter({ hasText: exact }) : base).nth(l.nth);
+  }
+  return page.getByRole(l.role as Parameters<Page["getByRole"]>[0], { name: l.name, exact: true }).nth(l.nth);
+}
 const SNAPSHOT_LINE = /^\s*- (\w+)(?: "((?:[^"\\]|\\.)*)")?/;
 const UNNAMEABLE_ROLES = new Set(["generic", "text", "group", "none", "paragraph"]);
 const unescapeName = (s: string) => s.replace(/\\(.)/g, "$1");
@@ -254,6 +268,15 @@ export class BrowserSessions {
   // Refs (e42) only live until the next snapshot. For replays, describe the element the
   // way a user would find it again: ARIA role + accessible name (+ index among identical
   // matches), read from the snapshot line that carries the ref. Null if it has no usable name.
+  // Named elements first (describe); otherwise an attribute selector read from the live element.
+  async stableLocator(ref: string): Promise<StableLocator | null> {
+    const named = this.describe(ref);
+    if (named || !this.active) return named; // no session yet: the action itself will report why it failed
+    // tsx wraps named functions in a __name() helper that doesn't exist in the page; give the page a no-op one.
+    await this.page().evaluate("globalThis.__name ??= (f) => f").catch(() => {});
+    return this.locator(ref).evaluate(cssLocatorFor, ATTRIBUTE_PREFERENCE).catch(() => null);
+  }
+
   describe(ref: string): StableLocator | null {
     const lines = this.lastSnapshot.split("\n");
     const id = ref.replace(/^@/, "");
@@ -288,4 +311,42 @@ export class BrowserSessions {
       ...t,
     };
   }
+}
+
+// Attributes worth anchoring on, best first; any other data-* attribute comes after these.
+const ATTRIBUTE_PREFERENCE = ["data-testid", "data-test", "data-test-id", "id", "name", "data-fieldname", "aria-label", "placeholder", "title"];
+
+// Runs in the page. Builds a selector from the element's (or its nearest ancestor's) most stable attribute, like
+// Playwright's codegen does, then counts its position among visible matches. Generated-looking values are skipped.
+function cssLocatorFor(el: Element, prefer: string[]): { css: string; text?: string; nth: number } | null {
+  const generated = (v: string) => !v || v.length > 60 || /\d{4,}|[0-9a-f]{8,}|^[0-9]/i.test(v) || /\s{2,}/.test(v);
+  const anchorOf = (e: Element): string | null => {
+    const names = [...prefer, ...e.getAttributeNames().filter((n) => n.startsWith("data-") && !prefer.includes(n))];
+    for (const n of names) {
+      const v = e.getAttribute(n);
+      if (v === null || generated(v)) continue;
+      const tag = e.tagName.toLowerCase();
+      return n === "id" ? `${tag}#${CSS.escape(v)}` : `${tag}[${n}="${CSS.escape(v)}"]`;
+    }
+    return null;
+  };
+  const tag = el.tagName.toLowerCase();
+  let css: string | null = null;
+  let e: Element | null = el;
+  for (let depth = 0; e && depth < 5 && !css; depth++, e = e.parentElement) {
+    const a = anchorOf(e);
+    if (a) css = e === el ? a : `${a} ${tag}`;
+  }
+  const short = (el.textContent ?? "").replace(/\s+/g, " ").trim();
+  const text = !css && short && short.length <= 50 ? short : undefined;
+  css ??= tag;
+  if (css === tag && !text) return null; // nothing stable to go on
+  // Playwright's definition of visible: a non-empty box and not visibility:hidden.
+  const visible = (x: Element) => {
+    const r = x.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && getComputedStyle(x).visibility !== "hidden";
+  };
+  const matches = [...document.querySelectorAll(css)].filter(visible).filter((x) => !text || (x.textContent ?? "").replace(/\s+/g, " ").trim() === text);
+  const nth = matches.indexOf(el);
+  return nth < 0 ? null : { css, ...(text ? { text } : {}), nth };
 }

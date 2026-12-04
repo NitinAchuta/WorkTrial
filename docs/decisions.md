@@ -240,3 +240,17 @@ Trade-offs: it only finds pages reachable by links (ERPNext's search bar and but
 **Decision: (a), allow.** A user who knows or guesses an API URL can type it with their own login, and if the server lets them read or do something their role forbids, that is a real defect (broken access control), however unlikely a user is to try. The black-box rule ("the browser, never the database") still holds: the agent has no database or admin access, only what its role's session can reach.
 
 **Trade-off.** Findings reached only through an API URL have reproduction steps an ordinary user would not take, and calling server actions directly skips checks the screens make. The write-up notes which findings came that way (cold_1 F-006). A block was implemented and reverted the same day; typed URLs are still confined to the app's own address (`checkUserUrl` in `agent/tools.ts`).
+
+## D12. Replays that find unnamed fields, and that can't pass for the wrong reason (2026-12-03)
+
+**What the v1 validation showed.** Of 48 agent replays, 35 broke (exit 2) with click/fill timeouts at steps 2-4, and 3 reported the defect even on the clean app.
+
+**Cause 1: unnamed fields were dropped from replays.** Replays found elements by ARIA role + accessible name. ERPNext's form fields have no accessible name (the label is not linked to the input): on a new Quotation, 110 of 140 interactive elements. Those actions were left out of the replay (157 of 549 successful clicks and fills in the v1 runs), so e.g. the customer was never filled in and the next button never appeared.
+*Fix:* when an element has no name, the locator falls back to a stable attribute selector read from the live element, as Playwright's codegen does: test ids, `id`, `name`, `data-*`, `aria-label`, `placeholder` or `title` on the element or its nearest ancestor (generated-looking values skipped), or its exact text, plus its position among visible matches. On live ERPNext, 425 of 433 interactive elements on the Customer, Quotation and Sales Order forms now get a locator, and every one finds the same element again (checked by element identity); the 8 left are unlabeled grid checkboxes and icons.
+
+**Cause 2: a check could fail for the wrong reason.** The 3 loose replays were one step: open the record by its URL. After a reset the record doesn't exist, ERPNext shows "could not find what you were looking for" (HTTP 200), and the check "Partially Ordered is shown" fails, which read as "defect present".
+*Fix:* each replay records the page title when the finding was reported; a replay that ends on a differently titled page exits 2 ("did not reach the defect"), not 1. The `replay_steps` description now says the replay starts from a reset app, so it must include the steps that create the records it needs.
+
+**Still a limit.** A replay runs as one role. A defect that needs records made by other roles first (e.g. an invoice from Accounts after Sales and Stock steps) can't be rebuilt by it, and is now honestly reported as broken (exit 2) rather than passing or failing by accident. Multi-role replays would fix this.
+
+**Effect on results.** Replays are recorded when the agent runs, so the v1 replays keep their v1 locators; these fixes apply to runs made with this code.

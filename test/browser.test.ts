@@ -3,7 +3,7 @@ import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import type { Server } from "node:http";
-import { BrowserSessions, compactSnapshot, lineDiff } from "../agent/browser.js";
+import { BrowserSessions, compactSnapshot, findStable, lineDiff } from "../agent/browser.js";
 import { explainActionError } from "../agent/tools.js";
 import { html, refOf, startFakeApp } from "./fake-app.js";
 
@@ -15,6 +15,13 @@ before(async () => {
     "/desk": () =>
       html(`<label>Customer <input></label><button onclick="window.hit=1">Save</button><button onclick="window.hit=2">Save</button>
         <div>plain div</div><a href="#x">Open "quoted" doc</a>`),
+    // Like ERPNext: labels not linked to their inputs, so the fields have no accessible name.
+    "/form": () =>
+      html(`<div style="display:none"><input data-fieldname="qty"></div>
+        <div data-fieldname="customer"><span>Customer</span><input></div>
+        <div class="row"><span>Qty</span><input data-fieldname="qty" id="input-48213"></div>
+        <div class="row"><span>Qty</span><input data-fieldname="qty"></div>
+        <div onclick="window.hit='more'" style="cursor:pointer">More options</div>`),
   });
   await browser.start();
 });
@@ -33,13 +40,32 @@ test("turns refs into stable role + name locators, with an index for duplicates"
   assert.deepEqual(browser.describe(refOf(snap, 'textbox "Customer"')), { role: "textbox", name: "Customer", nth: 0 });
   const saves = snap.split("\n").filter((l) => l.includes('button "Save"')).map((l) => l.match(/\[ref=([a-z0-9]+)\]/)![1]);
   assert.deepEqual(browser.describe(saves[1]), { role: "button", name: "Save", nth: 1 });
-  assert.equal(browser.describe(refOf(snap, 'link "Open'))?.name, 'Open "quoted" doc');
+  assert.deepEqual(browser.describe(refOf(snap, 'link "Open')), { role: "link", name: 'Open "quoted" doc', nth: 0 });
   assert.equal(browser.describe(refOf(snap, "plain div")), null, "unnamed elements are not replayable");
 
   // The stable locator finds the same element the ref pointed at.
-  const l = browser.describe(saves[1])!;
-  await browser.page().getByRole("button", { name: l.name, exact: true }).nth(l.nth).click();
+  await findStable(browser.page(), browser.describe(saves[1])!).click();
   assert.equal(await browser.page().evaluate(() => (window as any).hit), 2);
+});
+
+test("elements without an accessible name get a stable attribute locator instead", async () => {
+  await browser.page().goto("http://localhost:8099/form");
+  const snap = await browser.snapshot("full");
+  const boxes = snap.split("\n").filter((l) => /- textbox \[ref=/.test(l)).map((l) => l.match(/\[ref=([a-z0-9]+)\]/)![1]);
+  assert.equal(boxes.length, 3, "the hidden input is not in the snapshot");
+  // Nearest ancestor's attribute; own attribute counted among visible matches only; generated ids skipped.
+  assert.deepEqual(await browser.stableLocator(boxes[0]), { css: 'div[data-fieldname="customer"] input', nth: 0 });
+  assert.deepEqual(await browser.stableLocator(boxes[1]), { css: 'input[data-fieldname="qty"]', nth: 0 });
+  assert.deepEqual(await browser.stableLocator(boxes[2]), { css: 'input[data-fieldname="qty"]', nth: 1 });
+  const more = await browser.stableLocator(refOf(snap, "More options"));
+  assert.deepEqual(more, { css: "div", text: "More options", nth: 0 });
+
+  // Each one finds the same element again.
+  await findStable(browser.page(), (await browser.stableLocator(boxes[2]))!).fill("7");
+  assert.equal(await browser.page().locator("input").nth(3).inputValue(), "7");
+  await findStable(browser.page(), more!).click();
+  assert.equal(await browser.page().evaluate(() => (window as any).hit), "more");
+  await browser.page().goto("http://localhost:8099/desk");
 });
 
 test("compacts snapshots by dropping only bare wrappers and re-indenting their children", () => {

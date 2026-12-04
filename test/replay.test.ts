@@ -78,3 +78,13 @@ test("replay exits 1 while the defect is present, 0 once fixed, 2 when it can't 
   mode = "bug";
   assert.equal((await runReplay(spec(), { fallback: true })).code, 1);
 });
+
+test("a replay that ends on a different page than the defect's counts as broken, not as the defect", async () => {
+  const s = spec();
+  assert.equal(typeof s.expect_title, "string", "the page title is recorded with the finding");
+  // E.g. a record created during the run no longer exists after a reset: the check would fail for the wrong reason.
+  const r = await runReplay({ ...s, expect_title: "SAL-QTN-2026-00001 - Quotation" });
+  assert.equal(r.code, 2);
+  assert.match(r.detail, /not on "SAL-QTN-2026-00001 - Quotation" where the defect was seen/);
+  assert.equal((await runReplay({ ...s, expect_title: `(3) ${s.expect_title}` })).code, 1, "notification counts are ignored");
+});
