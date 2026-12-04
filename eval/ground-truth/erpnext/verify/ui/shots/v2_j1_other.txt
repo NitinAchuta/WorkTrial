@@ -1,0 +1,88 @@
+{
+  "SO": "SAL-ORD-2026-00007",
+  "CUST": "UI Cust GDO7E",
+  "stock": {
+    "soCreateMenu": [
+      "Pick List",
+      "Delivery Note",
+      "Material Request",
+      "Request for Raw Materials",
+      "Payment"
+    ],
+    "dnDraft": {
+      "doctype": "Delivery Note",
+      "name": "MAT-DN-2026-00005",
+      "docstatus": 0,
+      "status": "Draft",
+      "net": 370.35,
+      "tax": 22.22,
+      "grand": 392.57,
+      "primary": "Submitting...Submit"
+    },
+    "deleted": {
+      "ok": true
+    },
+    "pageerrors": [],
+    "httpErrors": []
+  },
+  "B01_rest": {
+    "name": "ACC-PAY-2026-00008",
+    "docstatus": 1,
+    "owner": "user3@test.com"
+  },
+  "accounts": {
+    "soCreateMenu": [
+      "Sales Invoice",
+      "Material Request",
+      "Request for Raw Materials",
+      "Payment Request",
+      "Payment"
+    ],
+    "siSaved": {
+      "doctype": "Sales Invoice",
+      "name": "ACC-SINV-2026-00006",
+      "docstatus": 0,
+      "status": "Draft",
+      "net": 370.35,
+      "tax": 22.22,
+      "grand": 392.57,
+      "outstanding": 392.57,
+      "primary": "Submitting...Submit"
+    },
+    "siDialog": "Permanently Cancel ACC-SINV-2026-00006?",
+    "siSubmitted": {
+      "doctype": "Sales Invoice",
+      "name": "ACC-SINV-2026-00006",
+      "docstatus": 1,
+      "status": "Unpaid",
+      "net": 370.35,
+      "tax": 22.22,
+      "grand": 392.57,
+      "outstanding": 392.57,
+      "primary": ""
+    },
+    "siCreateMenu": [
+      "Payment",
+      "Return / Credit Note",
+      "Payment Request",
+      "Dunning"
+    ],
+    "peSaved": {
+      "name": "ACC-PAY-2026-00009",
+      "docstatus": 0,
+      "paid": 392.57
+    },
+    "peDialog": "Permanently Cancel ACC-PAY-2026-00009?",
+    "peSubmitted": {
+      "name": "ACC-PAY-2026-00009",
+      "docstatus": 1,
+      "paid": 392.57
+    },
+    "siAfterPayment": {
+      "status": "Paid",
+      "outstanding_amount": 0
+    },
+    "pageerrors": [],
+    "httpErrors": []
+  }
+}

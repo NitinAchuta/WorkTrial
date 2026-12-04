@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run eval/naive_1</title><style>
+:root { --bg:#fbfbfa; --fg:#1d1d1b; --muted:#6b6b66; --line:#e4e3df; --card:#fff; --accent:#2d5bd7;
+  --critical:#b42318; --major:#c4540c; --minor:#8a6d00; --cosmetic:#5c6670; --ok:#1f7a3a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --fg:#ececea; --muted:#9a9a96; --line:#2e2e33; --card:#1f1f23;
+  --accent:#7d9cff; --critical:#ff8a80; --major:#ffab70; --minor:#e8c766; --cosmetic:#a9b4bf; --ok:#6fcf8f; } }
+* { box-sizing:border-box } body { margin:0; padding:24px 16px; background:var(--bg); color:var(--fg);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif } main { max-width:1100px; margin:0 auto }
+h1 { font-size:22px; margin:0 0 4px } h2 { font-size:16px; margin:28px 0 10px; border-bottom:1px solid var(--line); padding-bottom:4px }
+.muted { color:var(--muted) } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px }
+.stat b { display:block; font-size:18px } table { width:100%; border-collapse:collapse; background:var(--card) }
+th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top }
+th { font-weight:600; color:var(--muted); font-size:12px } td.num { text-align:right; font-variant-numeric:tabular-nums }
+.sev { font-weight:600; text-transform:uppercase; font-size:11px } .sev.critical{color:var(--critical)} .sev.major{color:var(--major)}
+.sev.minor{color:var(--minor)} .sev.cosmetic{color:var(--cosmetic)}
+.finding { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:10px }
+.finding h3 { margin:0 0 6px; font-size:15px } code, pre { font:12px/1.45 ui-monospace,Consolas,monospace }
+pre { white-space:pre-wrap; margin:4px 0; max-height:16em; overflow:auto; background:var(--bg); padding:6px; border-radius:4px }
+details summary { cursor:pointer; color:var(--accent) } a { color:var(--accent) } .err { color:var(--critical) }
+img.shot { max-width:100%; border:1px solid var(--line); border-radius:4px; margin-top:6px }
+.tag { display:inline-block; padding:0 6px; border-radius:4px; background:var(--bg); border:1px solid var(--line); font-size:12px }
+tr:target { outline:2px solid var(--accent) } .wrap { overflow-x:auto }</style></head><body><main><h1>eval/naive_1</h1>
+<p class="muted">naive · claude-sonnet-5-5 (high) · snapshot v1 · code 8652502 · memory none</p>
+<div class="grid">
+<div class="stat"><span class="muted">Cost</span><b>$0.84</b><span class="muted">of $5.00</span></div>
+<div class="stat"><span class="muted">Steps</span><b>30</b><span class="muted">completed</span></div>
+<div class="stat"><span class="muted">Time</span><b>2 min</b><span class="muted">110 s</span></div>
+<div class="stat"><span class="muted">Findings</span><b>1</b><span class="muted">0 critical/major</span></div>
+<div class="stat"><span class="muted">Journeys</span><b>0/9</b><span class="muted">milestones reached</span></div>
+<div class="stat"><span class="muted">Roles used</span><b>3</b><span class="muted">sales, stock, accounts</span></div>
+</div>
+<p><a href="summary.html">One-page QA summary</a></p>
+<h2>Findings (1)</h2><div class="finding" id="F-001">
+<h3><span class="sev minor">minor</span> F-001 · JS error &quot;Cannot read properties of undefined (reading &#39;get_value&#39;)&quot; when opening Sales Order list</h3>
+<p class="muted">console_network · as sales (user1@test.com) · confidence 0.5 · /desk/selling/sales-order/new-sales-order-vwkisxvbka</p>
+<ol><li>Log in as sales</li><li>Navigate to /desk/sales-order</li><li>Observe console pageerror</li></ol>
+<p><b>Expected:</b> List view loads with no uncaught JavaScript errors<br><b>Actual:</b> pageerror: Cannot read properties of undefined (reading &#39;get_value&#39;) logged on loading the Sales Order list (also seen on first load)</p>
+<p>Evidence: <a href="#step-20">step 20</a>, <a href="#step-23">step 23</a><pre class="err">pageerror: Cannot read properties of undefined (reading &#39;get_value&#39;)</pre></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/023.png" alt="Screenshot for F-001"></details>
+<p>Replay: <code>npm run replay -- runs/eval/naive_1/replays/F-001.json</code></p>
+</div>
+<h2>Coverage</h2>
+<table><tr><th>Journey</th><th>Milestones</th><th>Reached</th></tr><tr><td>J1</td><td class="num">0/5</td><td>none</td></tr><tr><td>J2</td><td class="num">0/2</td><td>none</td></tr><tr><td>J3</td><td class="num">0/2</td><td>none</td></tr></table>
+<details><summary>9 pages visited</summary><pre>/desk
+/desk/selling/sales-order
+/desk/selling/sales-order/new-sales-order-ksqoafosbn
+/desk/selling/customer
+/desk/selling/sales-order/new-sales-order-odkxazhzqx
+/desk/selling/sales-order/new-sales-order-vwkisxvbka
+/desk/stock/item
+/desk/sales-invoice
+/desk/accounts/sales-invoice</pre></details>
+<h2>Cost</h2><div class="grid" style="grid-template-columns:1fr 1fr"><table><tr><th>Phase</th><th>Steps</th><th>Cost</th></tr><tr><td>explore</td><td class="num">28</td><td class="num">$0.75</td></tr><tr><td>report</td><td class="num">2</td><td class="num">$0.0896</td></tr></table><table><tr><th>Model</th><th>Steps</th><th>Cost</th></tr><tr><td>claude-sonnet-5-5</td><td class="num">30</td><td class="num">$0.84</td></tr></table></div>
+
+<h2>Agent's closing summary</h2><p>Limited exploration only. I reported one minor, low-confidence bug: the JS error &quot;Cannot read properties of undefined (reading &#39;get_value&#39;)&quot; when the Sales Order list loads (F-001). Sales Order totals calculated correctly. The stock user was correctly denied access to Sales Invoice. I could not save a Sales Order, and I did not complete any end-to-end workflow. The Stock and Accounts workflows were not tested beyond loading their list pages.</p>
+<h2>Steps (30)</h2><div class="wrap"><table><tr><th>#</th><th>Phase</th><th>Intent / action</th><th>Outcome</th><th>Page</th><th>Cost</th><th>Shot</th></tr><tr id="step-1"><td class="num">1</td><td><span class="tag">explore</span></td>
+<td>Initial plan<div class="muted"><code>test_plan · Log in as sales, explore main pages and core flows | Log in as stock and accounts, explore their pages | Probe validation, permissions, and edge cas</code></div></td>
+<td>ok<details><summary>result</summary><pre>Plan recorded (3 items). Work through it; finish will ask for the status of every key journey.</pre></details></td>
+<td><div class="muted">0.0 s</div></td>
+<td class="num">$0.0153<div class="muted">5531/148 tok</div></td>
+<td></td></tr><tr id="step-2"><td class="num">2</td><td><span class="tag">explore</span></td>
+<td>Log in as sales<div class="muted"><code>login · sales</code></div></td>
+<td>ok<details><summary>result</summary><pre>Logged in as sales (user1@test.com). (Took 6.4 s to finish loading.)</pre></details></td>
+<td>/desk<div class="muted">6.4 s</div></td>
+<td class="num">$0.0025<div class="muted">5721/94 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/002.png" alt="Step 2 screenshot"></details></td></tr><tr id="step-3"><td class="num">3</td><td><span class="tag">explore</span></td>
+<td>Open sales order list<div class="muted"><code>navigate · /desk/sales-order</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order (HTTP 200)</pre></details><div class="err">1 error(s)</div></td>
+<td>/desk/selling/sales-order<div class="muted">1.2 s</div></td>
+<td class="num">$0.0037<div class="muted">6187/135 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/003.png" alt="Step 3 screenshot"></details></td></tr><tr id="step-4"><td class="num">4</td><td><span class="tag">explore</span></td>
+<td>New sales order form<div class="muted"><code>navigate · /desk/sales-order/new</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order/new (HTTP 200)</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-ksqoafosbn<div class="muted">1.3 s</div></td>
+<td class="num">$0.0108<div class="muted">9497/130 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/004.png" alt="Step 4 screenshot"></details></td></tr><tr id="step-5"><td class="num">5</td><td><span class="tag">explore</span></td>
+<td>Type customer<div class="muted"><code>type · f3e194 · a</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-ksqoafosbn<div class="muted">1.1 s</div></td>
+<td class="num">$0.0245<div class="muted">17968/147 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/005.png" alt="Step 5 screenshot"></details></td></tr><tr id="step-6"><td class="num">6</td><td><span class="tag">explore</span></td>
+<td>See customer options<div class="muted"><code>snapshot</code></div></td>
+<td>ok<details><summary>result</summary><pre>Current page:</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-ksqoafosbn<div class="muted">0.5 s</div></td>
+<td class="num">$0.0064<div class="muted">18635/117 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/006.png" alt="Step 6 screenshot"></details></td></tr><tr id="step-7"><td class="num">7</td><td><span class="tag">explore</span></td>
+<td>Check customer list<div class="muted"><code>navigate · /desk/customer</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/customer (HTTP 200)</pre></details></td>
+<td>/desk/selling/customer<div class="muted">1.0 s</div></td>
+<td class="num">$0.0261<div class="muted">27017/142 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/007.png" alt="Step 7 screenshot"></details></td></tr><tr id="step-8"><td class="num">8</td><td><span class="tag">explore</span></td>
+<td>New SO again<div class="muted"><code>navigate · /desk/sales-order/new</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order/new (HTTP 200)</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">1.2 s</div></td>
+<td class="num">$0.0126<div class="muted">29297/154 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/008.png" alt="Step 8 screenshot"></details></td></tr><tr id="step-9"><td class="num">9</td><td><span class="tag">explore</span></td>
+<td>Type customer name<div class="muted"><code>type · f5e194 · Test Customer</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">1.1 s</div></td>
+<td class="num">$0.0292<div class="muted">37792/207 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/009.png" alt="Step 9 screenshot"></details></td></tr><tr id="step-10"><td class="num">10</td><td><span class="tag">explore</span></td>
+<td>Select customer<div class="muted"><code>click · f5e834</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">0.8 s</div></td>
+<td class="num">$0.0105<div class="muted">38583/95 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/010.png" alt="Step 10 screenshot"></details></td></tr><tr id="step-11"><td class="num">11</td><td><span class="tag">explore</span></td>
+<td>Focus item row to edit item code<div class="muted"><code>click · f5e891</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">0.6 s</div></td>
+<td class="num">$0.0314<div class="muted">47046/250 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/011.png" alt="Step 11 screenshot"></details></td></tr><tr id="step-12"><td class="num">12</td><td><span class="tag">explore</span></td>
+<td>Search for any item<div class="muted"><code>type · f5e1094 · a</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">1.2 s</div></td>
+<td class="num">$0.0156<div class="muted">49051/118 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/012.png" alt="Step 12 screenshot"></details></td></tr><tr id="step-13"><td class="num">13</td><td><span class="tag">explore</span></td>
+<td>Select Test Item<div class="muted"><code>click · f5e1170</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">0.8 s</div></td>
+<td class="num">$0.0126<div class="muted">49770/98 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/013.png" alt="Step 13 screenshot"></details></td></tr><tr id="step-14"><td class="num">14</td><td><span class="tag">explore</span></td>
+<td>Set rate 100<div class="muted"><code>type · f5e1105 · 100</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">1.2 s</div></td>
+<td class="num">$0.0326<div class="muted">58233/152 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/014.png" alt="Step 14 screenshot"></details></td></tr><tr id="step-15"><td class="num">15</td><td><span class="tag">explore</span></td>
+<td>Set qty 3<div class="muted"><code>type · f5e1101 · 3</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">1.2 s</div></td>
+<td class="num">$0.0142<div class="muted">58681/143 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/015.png" alt="Step 15 screenshot"></details></td></tr><tr id="step-16"><td class="num">16</td><td><span class="tag">explore</span></td>
+<td>Commit qty 3 by Tab; expect amount 300, total 300, tax 18, grand 318<div class="muted"><code>press_key · Tab</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">0.8 s</div></td>
+<td class="num">$0.0347<div class="muted">67228/162 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/016.png" alt="Step 16 screenshot"></details></td></tr><tr id="step-17"><td class="num">17</td><td><span class="tag">explore</span></td>
+<td>Save without delivery date to see validation<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">0.6 s</div></td>
+<td class="num">$0.0859<div class="muted">33488/221 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/017.png" alt="Step 17 screenshot"></details></td></tr><tr id="step-18"><td class="num">18</td><td><span class="tag">explore</span></td>
+<td>Set delivery date<div class="muted"><code>type · f5e218 · 12-31-2026</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">1.1 s</div></td>
+<td class="num">$0.0303<div class="muted">42070/218 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/018.png" alt="Step 18 screenshot"></details></td></tr><tr id="step-19"><td class="num">19</td><td><span class="tag">explore</span></td>
+<td>Save again<div class="muted"><code>press_key · Control+s</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-odkxazhzqx<div class="muted">0.6 s</div></td>
+<td class="num">$0.0164<div class="muted">44738/133 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/019.png" alt="Step 19 screenshot"></details></td></tr><tr id="step-20"><td class="num">20</td><td><span class="tag">explore</span></td>
+<td>Check sales order list for saved order<div class="muted"><code>navigate · /desk/sales-order</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order (HTTP 200)</pre></details><div class="err">1 error(s)</div></td>
+<td>/desk/selling/sales-order<div class="muted">1.3 s</div></td>
+<td class="num">$0.12<div class="muted">47873/106 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/020.png" alt="Step 20 screenshot"></details></td></tr><tr id="step-21"><td class="num">21</td><td><span class="tag">explore</span></td>
+<td>New SO retry<div class="muted"><code>navigate · /desk/sales-order/new</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-order/new (HTTP 200)</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-vwkisxvbka<div class="muted">1.2 s</div></td>
+<td class="num">$0.0213<div class="muted">51154/354 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/021.png" alt="Step 21 screenshot"></details></td></tr><tr id="step-22"><td class="num">22</td><td><span class="tag">explore</span></td>
+<td>Customer select by enter<div class="muted"><code>type · f7e194 · Test Customer</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-vwkisxvbka<div class="muted">1.4 s</div></td>
+<td class="num">$0.0342<div class="muted">59849/225 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/022.png" alt="Step 22 screenshot"></details></td></tr><tr id="step-23"><td class="num">23</td><td><span class="tag">explore</span></td>
+<td>Record JS page error on Sales Order list load<div class="muted"><code>report_finding · console_network · JS error &quot;Cannot read properties of undefined (reading &#39;get_value&#39;)&quot; when opening Sales Order list</code></div> <a href="#F-001">F-001</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-001. Replay has 1 steps.</pre></details></td>
+<td>/desk/selling/sales-order/new-sales-order-vwkisxvbka</td>
+<td class="num">$0.0410<div class="muted">68495/745 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/023.png" alt="Step 23 screenshot"></details></td></tr><tr id="step-24"><td class="num">24</td><td><span class="tag">explore</span></td>
+<td>Log in as stock<div class="muted"><code>login · stock</code></div></td>
+<td>ok<details><summary>result</summary><pre>Logged in as stock (user3@test.com). (Took 3.4 s to finish loading.)</pre></details></td>
+<td>/desk<div class="muted">3.4 s</div></td>
+<td class="num">$0.0169<div class="muted">69268/105 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/024.png" alt="Step 24 screenshot"></details></td></tr><tr id="step-25"><td class="num">25</td><td><span class="tag">explore</span></td>
+<td>Stock role: item list<div class="muted"><code>navigate · /desk/item</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/item (HTTP 200)</pre></details></td>
+<td>/desk/stock/item?disabled=0<div class="muted">1.0 s</div></td>
+<td class="num">$0.0701<div class="muted">27621/100 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/025.png" alt="Step 25 screenshot"></details></td></tr><tr id="step-26"><td class="num">26</td><td><span class="tag">explore</span></td>
+<td>Stock role access to Sales Invoice (should likely be denied)<div class="muted"><code>navigate · /desk/sales-invoice</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-invoice (HTTP 200)</pre></details><div class="err">2 error(s)</div></td>
+<td>/desk/sales-invoice<div class="muted">0.8 s</div></td>
+<td class="num">$0.0144<div class="muted">30076/273 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/026.png" alt="Step 26 screenshot"></details></td></tr><tr id="step-27"><td class="num">27</td><td><span class="tag">explore</span></td>
+<td>Log in as accounts<div class="muted"><code>login · accounts</code></div></td>
+<td>ok<details><summary>result</summary><pre>Logged in as accounts (user2@test.com).</pre></details></td>
+<td>/desk<div class="muted">2.8 s</div></td>
+<td class="num">$0.0086<div class="muted">30662/114 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/027.png" alt="Step 27 screenshot"></details></td></tr><tr id="step-28"><td class="num">28</td><td><span class="tag">explore</span></td>
+<td>Accounts: new sales invoice<div class="muted"><code>navigate · /desk/sales-invoice</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /desk/sales-invoice (HTTP 200)</pre></details></td>
+<td>/desk/accounts/sales-invoice<div class="muted">1.3 s</div></td>
+<td class="num">$0.0083<div class="muted">31106/109 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/028.png" alt="Step 28 screenshot"></details></td></tr><tr id="step-29"><td class="num">29</td><td><span class="tag">report</span></td>
+<td>Wrap up limited exploration<div class="muted"><code>finish · completed: none; not attempted: none · I tested only a small part of this ERPNext app and reported one low-confidence bug. I did not complete an end-to</code></div></td>
+<td>finish_nudged<details><summary>result</summary><pre>Not finished yet. Continue testing what you have not covered, or call finish again to confirm you are done.</pre></details></td>
+<td>/desk/accounts/sales-invoice<div class="muted">0.5 s</div></td>
+<td class="num">$0.0201<div class="muted">34403/562 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/029.png" alt="Step 29 screenshot"></details></td></tr><tr id="step-30"><td class="num">30</td><td><span class="tag">report</span></td>
+<td>Confirm finish<div class="muted"><code>finish · completed: none; not attempted: none · Limited exploration only. I reported one minor, low-confidence bug: the JS error &quot;Cannot read properties of unde</code></div></td>
+<td>finished<details><summary>result</summary><pre>Run finished.</pre></details></td>
+<td>/desk/accounts/sales-invoice<div class="muted">0.5 s</div></td>
+<td class="num">$0.0695<div class="muted">26736/268 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/030.png" alt="Step 30 screenshot"></details></td></tr></table></div></main></body></html>

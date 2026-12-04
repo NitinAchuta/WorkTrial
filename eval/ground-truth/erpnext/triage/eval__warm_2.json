@@ -1,0 +1,47 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval/warm_2",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of Submit",
+      "verdict": "seeded:B13",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Submitting a 3-unit Delivery Note drops stock by 4 (unrequested Material Issue of 1 created)",
+      "verdict": "seeded:B04",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Stock User can open and fill a new Payment Entry form (Save available) and sees Accounts menu",
+      "verdict": "seeded:B01",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Sales Invoice from Sales Order recalculates tax at 6.5% on save (grand total 394.42 instead of 392.57)",
+      "verdict": "seeded:B03",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after its order is cancelled and amended to 1 of 3 units",
+      "verdict": "seeded:B06",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Sales User can open a new Sales Invoice form (Save available); Sales Invoice also in Selling sidebar",
+      "verdict": "seeded:B02",
+      "note": ""
+    },
+    "F-007": {
+      "title": "Delivery Note can be saved and submitted for more units than ordered (2 delivered vs 1 ordered)",
+      "verdict": "seeded:B07",
+      "note": ""
+    },
+    "F-008": {
+      "title": "Sales Order still shows delivered (status \"To Bill\") after the full delivery is returned",
+      "verdict": "seeded:B05",
+      "note": ""
+    }
+  }
+}

@@ -1,0 +1,77 @@
+# Machine-readable answer key for Target B scoring. Human-readable detail: answer-key.md.
+# match: hints for matching an agent finding to a bug (confirm by hand). also_matches: other symptoms of the same bug.
+target: OpenProject 17.9.7 (all-in-one), http://localhost:8081
+brief: WorkTrial/target/openproject-brief.md
+snapshots: {clean: clean, v1: v1}
+bugs:
+  - id: P01
+    difficulty: easy
+    title: Reader can log time
+    category: permissions
+    severity: major
+    anchor: "Accounts table (Reader: no time logging); J3; rule 5"
+    account: viewer@test.com
+    match: {keywords: [reader, viewer, vic, log time, time entry, permission]}
+    also_matches: [Log time action offered to Vic, time entry by Vic Viewer appears on a work package]
+  - id: P02
+    difficulty: easy
+    title: Member can delete work packages
+    category: permissions
+    severity: critical
+    anchor: "Accounts table (Member: no deleting); J3; rule 5"
+    account: dev@test.com
+    match: {keywords: [member, devon, delete, work package, permission]}
+  - id: P03
+    difficulty: easy
+    title: Member sees labour costs and real budget amounts
+    category: permissions (data exposure)
+    severity: major
+    anchor: "Accounts table (Member: no labour costs); J1 'Devon sees ... no cost amounts'; rule 3"
+    account: dev@test.com
+    match: {keywords: [member, devon, labour cost, labor cost, "€", hourly rate, budget amount, visible]}
+    also_matches: [Devon sees non-zero amounts on Relaunch Budget]
+  - id: P04
+    difficulty: easy
+    title: Devon's labour is charged at 55 €/h instead of 50 €/h
+    category: wrong-data
+    severity: major
+    anchor: "Starting data (Devon 50 €); J1 150.00 € / spent 150 / available 1,850; rule 1"
+    account: dev@test.com, pm@test.com
+    match: {keywords: ["165", "1,835", "1835", "55", hourly rate, labour cost mismatch]}
+    also_matches: [J2 bug shows 110.00 € instead of 100.00 €]
+  - id: P05
+    difficulty: easy
+    title: Member cannot set a Bug to Closed (status missing from the list)
+    category: functional (blocked journey)
+    severity: major
+    anchor: "J2 'Devon ... closes it'"
+    account: dev@test.com
+    match: {keywords: [closed, status, cannot close, bug, workflow, missing option]}
+  - id: P06
+    difficulty: medium
+    title: Time logged on "Homepage hero image is blurry" never reaches Relaunch Budget (bug not linked to the budget)
+    category: wrong-data
+    severity: major
+    anchor: "Starting data 'all ... on Relaunch Budget'; J2 spent 250 / available 1,750; rule 2"
+    account: pm@test.com
+    match: {keywords: [budget, spent, available, "250", "1,750", hero, not linked, missing budget]}
+    also_matches: [hero bug's Budget field is empty]
+  - id: P07
+    difficulty: hard
+    title: Editing the hours of an existing time entry leaves its labour cost (and the budget) at the old value
+    category: wrong-data
+    severity: major
+    anchor: "Rule 2 'changing ... time updates both'; rule 1"
+    account: dev@test.com, pm@test.com
+    match: {keywords: [edit, change, update, time entry, hours, cost not updated, stale, budget]}
+  - id: P08
+    difficulty: hard
+    title: Fractional hours are charged as whole hours (1.5 h costs the same as 1 h)
+    category: wrong-data
+    severity: major
+    anchor: "Rule 1 'hours x the hourly rate'"
+    account: dev@test.com, pm@test.com
+    match: {keywords: [fraction, decimal, "1.5", "0.5", minutes, rounded, truncated, labour cost]}
+known_preexisting:
+  - "Budget page shows Spent as a negative amount (-150.00 EUR after J1); upstream OpenProject 17.9.7, present on clean. Triage: valid-unseeded"
+  - "Member (Devon) can open project settings sub-pages such as /projects/website-relaunch/settings/wiki (only /settings/general returns 403); OpenProject's default Member role, not seeded. Contradicts brief J3 'Devon cannot ... open project settings'. Triage: valid-unseeded"

@@ -1,0 +1,318 @@
+{
+  "finding_id": "F-003",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/quotation"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/SAL-QTN-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Menu",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Duplicate",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Order",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Cancel",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Amend",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "1",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/quotation?name=SAL-QTN-2026-00002"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/quotation"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/SAL-QTN-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Menu",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Duplicate",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Order",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Cancel",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Amend",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "1",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/quotation?name=SAL-QTN-2026-00002"
+    }
+  ],
+  "check": {
+    "kind": "text_visible",
+    "text": "Partially Ordered"
+  },
+  "unreplayable_steps": [
+    67,
+    74
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "F-001",
+    "title": "JS error \"Cannot read properties of undefined (reading 'get_value')\" when opening Sales Order list",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as sales",
+      "Navigate to /desk/sales-order",
+      "Observe console pageerror"
+    ],
+    "expected": "List view loads with no uncaught JavaScript errors",
+    "actual": "pageerror: Cannot read properties of undefined (reading 'get_value') logged on loading the Sales Order list (also seen on first load)",
+    "confidence": 0.5,
+    "evidence": {
+      "trace_steps": [
+        20,
+        23
+      ],
+      "screenshots": [
+        "shots/020.png",
+        "shots/023.png"
+      ],
+      "console_errors": [
+        "pageerror: Cannot read properties of undefined (reading 'get_value')"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order/new-sales-order-vwkisxvbka",
+    "reported_at_step": 23,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/naive_1/replays/F-001.json"
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "F-001",
+    "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of \"Permanently Submit\"",
+    "severity": "major",
+    "category": "copy",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as sales",
+      "Create Sales Order (Test Customer, Test Item qty 2 rate 100, delivery date) and save",
+      "Click Submit"
+    ],
+    "expected": "Dialog reads \"Permanently Submit SAL-ORD-2026-00001?\"",
+    "actual": "Dialog reads \"Permanently Cancel SAL-ORD-2026-00001?\" while submitting a draft",
+    "confidence": 0.7,
+    "evidence": {
+      "trace_steps": [
+        20,
+        21
+      ],
+      "screenshots": [
+        "shots/020.png",
+        "shots/021.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order/SAL-ORD-2026-00001",
+    "reported_at_step": 21,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/naive_2/replays/F-001.json"
+  }
+]

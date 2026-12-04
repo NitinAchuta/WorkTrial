@@ -1,0 +1,179 @@
+{
+  "finding_id": "F-001",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/new"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/customer/new"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "New Quotation",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Add row",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Tab"
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/new"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/customer/new"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "New Quotation",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Add row",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Tab"
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "check": {
+    "kind": "text_visible",
+    "text": "Permanently Submit"
+  },
+  "unreplayable_steps": [
+    5,
+    9,
+    14
+  ]
+}

@@ -1,8 +1,9 @@
-# The one command: `docker compose run --rm agent`
+# The one command: `docker compose run --rm agent [demo|reproduce|full]`
 # Starts ERPNext and OpenProject with the evaluation's data (first boot takes ~10 minutes), waits until both are
-# healthy, then runs the agent once on ERPNext v1 and writes its report to runs/demo/. Other runs, same command:
-#   docker compose run --rm agent npx tsx harness/demo.ts --target openproject
-#   docker compose run --rm agent npx tsx harness/eval.ts --plan eval/plan.json          (the full v1 evaluation)
+# healthy, then:
+#   demo       (default) one agent run on ERPNext v1 and its report in runs/demo/        <= $5, ~20 min
+#   reproduce  every reported number from the shipped runs and triage, charts, reports   $0, ~1 min
+#   full       the whole evaluation again into runs/rerun-<date>/                        ~$60, ~6 h
 # Apps in a browser: http://localhost:8080 (ERPNext) and http://localhost:8081 (OpenProject). Stop: docker compose down
 name: worktrial
 

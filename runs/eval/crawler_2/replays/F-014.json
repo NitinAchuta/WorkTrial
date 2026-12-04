@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-014",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/user/Administrator"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/user/Administrator"
+    }
+  ],
+  "check": {
+    "kind": "no_console_error",
+    "contains": "undefined"
+  },
+  "unreplayable_steps": []
+}

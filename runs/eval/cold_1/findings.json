@@ -1,0 +1,217 @@
+[
+  {
+    "id": "F-001",
+    "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of \"Submit\"",
+    "severity": "major",
+    "category": "copy",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as Sales",
+      "Create a quotation with Test Item and save",
+      "Click Submit",
+      "Observe confirm dialog"
+    ],
+    "expected": "Dialog reads 'Permanently Submit SAL-QTN-...?'",
+    "actual": "Dialog reads 'Permanently Cancel SAL-QTN-2026-00001?' while submitting",
+    "confidence": 0.7,
+    "evidence": {
+      "trace_steps": [
+        17,
+        18
+      ],
+      "screenshots": [
+        "shots/017.png",
+        "shots/018.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/SAL-QTN-2026-00001",
+    "reported_at_step": 18,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_1/replays/F-001.json"
+  },
+  {
+    "id": "F-002",
+    "title": "Sales User can create and save a Sales Invoice (forbidden by role)",
+    "severity": "critical",
+    "category": "security",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as user1@test.com (Sales User)",
+      "Navigate to /desk/sales-invoice/new",
+      "Choose customer QA Cust Alpha, item Test Item, rate 10",
+      "Press Ctrl+S"
+    ],
+    "expected": "Sales User is not permitted to create invoices; form should be blocked / save refused with a permission error",
+    "actual": "Invoice ACC-SINV-2026-00001 saved as Draft and a Submit button is offered",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        38,
+        41
+      ],
+      "screenshots": [
+        "shots/038.png",
+        "shots/041.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/sales-invoice/ACC-SINV-2026-00001",
+    "reported_at_step": 41,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_1/replays/F-002.json"
+  },
+  {
+    "id": "F-003",
+    "title": "Stock User can create and save a Payment Entry (forbidden by role)",
+    "severity": "critical",
+    "category": "security",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as user3@test.com (Stock User)",
+      "Navigate to /desk/payment-entry/new",
+      "Party QA Cust Alpha, Account Paid To Cash on Hand, Paid Amount 5",
+      "Press Ctrl+S"
+    ],
+    "expected": "Stock User cannot create payments; save refused / form not accessible",
+    "actual": "Payment Entry ACC-PAY-2026-00001 saved as Draft with Submit button available",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        61,
+        62
+      ],
+      "screenshots": [
+        "shots/061.png",
+        "shots/062.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/payment-entry/ACC-PAY-2026-00001",
+    "reported_at_step": 62,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_1/replays/F-003.json"
+  },
+  {
+    "id": "F-004",
+    "title": "Sales Invoice tax recalculated at 6.5% on save: grand total 394.42 instead of 392.57",
+    "severity": "critical",
+    "category": "data",
+    "account": {
+      "role": "accounts",
+      "user": "user2@test.com"
+    },
+    "steps": [
+      "Login as Accounts User",
+      "Open submitted Sales Order (3 x Test Item @123.45, total 392.57) -> Create > Sales Invoice",
+      "Before saving the form shows tax rate 6, tax 22.22, grand total 392.57",
+      "Press Ctrl+S",
+      "Saved invoice shows tax rate 6.500, tax 24.07, grand total 394.42, outstanding 394.42"
+    ],
+    "expected": "Invoice net 370.35, tax 22.22 (6%), grand total 392.57, matching the order",
+    "actual": "After save tax rate becomes 6.500, tax 24.07, grand total 394.42",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        67,
+        68,
+        69
+      ],
+      "screenshots": [
+        "shots/067.png",
+        "shots/068.png",
+        "shots/069.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-invoice/ACC-SINV-2026-00002",
+    "reported_at_step": 69,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_1/replays/F-004.json"
+  },
+  {
+    "id": "F-005",
+    "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended from 3 to 1 unit",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as Sales; create & submit quotation for 3 x Test Item @123.45",
+      "Create Sales Order from it, submit",
+      "Cancel the SO, then Amend it, change qty to 1, save and submit (SO grand total 130.86)",
+      "Open Quotation list filtered by the customer"
+    ],
+    "expected": "Quotation status Partially Ordered (1 of 3 ordered)",
+    "actual": "Quotation SAL-QTN-2026-00002 status shows Ordered",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        106,
+        107
+      ],
+      "screenshots": [
+        "shots/106.png",
+        "shots/107.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation?customer_name=QA+Cust+Alpha",
+    "reported_at_step": 107,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_1/replays/F-005.json"
+  },
+  {
+    "id": "F-006",
+    "title": "Sales Order stays 100% delivered after a delivery return of 1 of 2 units",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Sales creates and submits SO for 2 x Test Item (261.71)",
+      "Stock creates Delivery Note from SO from Finished Goods - TC, submits (SO 100% delivered)",
+      "Stock: Create > Sales Return on the DN with qty -1, save and submit",
+      "Open SO list / API /api/resource/Sales Order?fields=[\"name\",\"per_delivered\"]"
+    ],
+    "expected": "Order drops to 50% delivered (return lowers delivered percentage)",
+    "actual": "SAL-ORD-2026-00003 per_delivered remains 100.0 after the return was submitted (stock itself rose by 1 correctly)",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        141,
+        142,
+        143
+      ],
+      "screenshots": [
+        "shots/141.png",
+        "shots/142.png",
+        "shots/143.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/api/resource/Bin?fields=[%22item_code%22,%22warehouse%22,%22actual_qty%22]",
+    "reported_at_step": 143,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/cold_1/replays/F-006.json"
+  }
+]

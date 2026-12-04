@@ -1,0 +1,37 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval-v2/warm_1",
+  "snapshot": "v2",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of submit",
+      "verdict": "seeded:B13",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Stock User can create and save a Payment Entry",
+      "verdict": "seeded:B01",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Submitting a 3-unit Delivery Note drops stock by 4: extra Material Issue of 1 unit created",
+      "verdict": "seeded:B04",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order cancelled and amended to 1 of 3 units",
+      "verdict": "seeded:B06",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Sales User can open a new Sales Invoice form (Save available) and sees Accounts sidebar with Sales Invoice",
+      "verdict": "seeded:B02",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Sales Order still 100% / Fully Delivered after a delivery return is submitted",
+      "verdict": "seeded:B05",
+      "note": ""
+    }
+  }
+}

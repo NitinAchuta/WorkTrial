@@ -1,0 +1,329 @@
+{
+  "finding_id": "F-001",
+  "role": "dev",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "link",
+        "name": "",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "reload"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "link",
+        "name": "",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "reload"
+    }
+  ],
+  "check": {
+    "kind": "text_absent",
+    "text": "Labor costs 165.00 €"
+  },
+  "unreplayable_steps": [],
+  "expect_title": "Task: Set up staging server (#38) | Website Relaunch | OpenProject",
+  "full_steps": [
+    {
+      "type": "login",
+      "role": "dev"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "link",
+        "name": "",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "login",
+      "role": "pm"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/budgets"
+    },
+    {
+      "type": "navigate",
+      "path": "/users/6/hourly_rates"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/cost_reports?fields[]=WorkPackageId&operators[WorkPackageId]=%3D_child_work_packages&values[WorkPackageId]=38&set_filter=1"
+    },
+    {
+      "type": "navigate",
+      "path": "/users/6/edit?tab=rates"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/40/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "span[aria-label=\"Assignee\\ No\\ value\\:\\ Edit\"]",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[aria-label=\"Options\\ List\"] div",
+        "text": "DD Devon Developer",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Confirmed",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "span[aria-label=\"Budget\\ No\\ value\\:\\ Edit\"]",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Relaunch Budget",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "switch_role",
+      "role": "dev"
+    }
+  ]
+}

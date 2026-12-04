@@ -1,0 +1,69 @@
+{
+  "finding_id": "F-004",
+  "role": "accounts",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Invoice",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/delivery-note/MAT-DN-2026-00001"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Invoice",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    }
+  ],
+  "check": {
+    "kind": "text_visible",
+    "text": "392.57"
+  },
+  "unreplayable_steps": []
+}

@@ -1,7 +1,7 @@
 // The agent container's entry point: forwards localhost ports to the app containers, then runs the given command.
 // The apps are reached at the same addresses as on a laptop (localhost:8080 / :8081), which OpenProject requires:
 // it answers only to the host name it was configured with.
-//   FORWARD="8080=frontend:8080,8081=openproject:80" npx tsx harness/container-entry.ts <command> [args...]
+//   FORWARD="8080=frontend:8080,8081=openproject:80" npx tsx harness/container-entry.ts demo|reproduce|full|<command> [args...]
 import { spawn } from "node:child_process";
 import { connect, createServer } from "node:net";
 
@@ -33,7 +33,10 @@ await Promise.all(
 );
 if (rules.length) console.log(`Forwarding ${rules.map((r) => `localhost:${r.listen} -> ${r.host}:${r.port}`).join(", ")}`);
 
-const [cmd, ...args] = process.argv.slice(2);
+// One word picks a mode (demo is the image's default); anything else runs as a command.
+const MODES: Record<string, string> = { demo: "harness/demo.ts", reproduce: "harness/reproduce.ts", full: "harness/full.ts" };
+const given = process.argv.slice(2);
+const [cmd, ...args] = MODES[given[0] ?? ""] ? ["npx", "tsx", MODES[given[0]], ...given.slice(1)] : given;
 if (!cmd) throw new Error("No command given");
 const child = spawn(cmd, args, { stdio: "inherit" });
 for (const sig of ["SIGINT", "SIGTERM"] as const) process.on(sig, () => child.kill(sig));

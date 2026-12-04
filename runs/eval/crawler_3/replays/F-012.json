@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-012",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/query-report/Customer-wise%20Item%20Price"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/query-report/Customer-wise%20Item%20Price"
+    }
+  ],
+  "check": {
+    "kind": "no_console_error",
+    "contains": "Filter missing"
+  },
+  "unreplayable_steps": []
+}

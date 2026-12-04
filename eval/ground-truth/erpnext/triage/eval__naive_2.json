@@ -1,0 +1,12 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval/naive_2",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of \"Permanently Submit\"",
+      "verdict": "seeded:B13",
+      "note": ""
+    }
+  }
+}

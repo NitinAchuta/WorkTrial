@@ -1,0 +1,415 @@
+{
+  "finding_id": "F-006",
+  "role": "stock",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delivery Note",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/payment-entry/new"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "navigate",
+      "path": "/api/method/erpnext.selling.doctype.sales_order.sales_order.make_delivery_note?source_name=SAL-ORD-2026-00002"
+    },
+    {
+      "type": "navigate",
+      "path": "/api/resource/Bin?fields=[%22item_code%22,%22warehouse%22,%22actual_qty%22,%22reserved_qty%22]"
+    },
+    {
+      "type": "navigate",
+      "path": "/api/resource/Stock%20Ledger%20Entry?fields=[%22voucher_type%22,%22voucher_no%22,%22warehouse%22,%22actual_qty%22,%22qty_after_transaction%22,%22is_cancelled%22]"
+    },
+    {
+      "type": "navigate",
+      "path": "/api/resource/Stock%20Entry?fields=[%22name%22,%22owner%22,%22creation%22,%22stock_entry_type%22,%22docstatus%22,%22remarks%22,%22modified_by%22]"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00003"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delivery Note",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Return",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "-1",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/api/resource/Sales%20Order?fields=[%22name%22,%22status%22,%22per_delivered%22,%22per_billed%22,%22grand_total%22,%22docstatus%22,%22amended_from%22]"
+    },
+    {
+      "type": "navigate",
+      "path": "/api/resource/Bin?fields=[%22item_code%22,%22warehouse%22,%22actual_qty%22]"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delivery Note",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/payment-entry/new"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "navigate",
+      "path": "/api/method/erpnext.selling.doctype.sales_order.sales_order.make_delivery_note?source_name=SAL-ORD-2026-00002"
+    },
+    {
+      "type": "navigate",
+      "path": "/api/resource/Bin?fields=[%22item_code%22,%22warehouse%22,%22actual_qty%22,%22reserved_qty%22]"
+    },
+    {
+      "type": "navigate",
+      "path": "/api/resource/Stock%20Ledger%20Entry?fields=[%22voucher_type%22,%22voucher_no%22,%22warehouse%22,%22actual_qty%22,%22qty_after_transaction%22,%22is_cancelled%22]"
+    },
+    {
+      "type": "navigate",
+      "path": "/api/resource/Stock%20Entry?fields=[%22name%22,%22owner%22,%22creation%22,%22stock_entry_type%22,%22docstatus%22,%22remarks%22,%22modified_by%22]"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00003"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delivery Note",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Return",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "-1",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/api/resource/Sales%20Order?fields=[%22name%22,%22status%22,%22per_delivered%22,%22per_billed%22,%22grand_total%22,%22docstatus%22,%22amended_from%22]"
+    },
+    {
+      "type": "navigate",
+      "path": "/api/resource/Bin?fields=[%22item_code%22,%22warehouse%22,%22actual_qty%22]"
+    }
+  ],
+  "check": {
+    "kind": "text_visible",
+    "text": "50% Delivered"
+  },
+  "unreplayable_steps": [
+    49,
+    56,
+    57,
+    58,
+    59,
+    60,
+    129,
+    130,
+    136
+  ]
+}

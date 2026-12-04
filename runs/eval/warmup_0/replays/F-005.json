@@ -1,0 +1,376 @@
+{
+  "finding_id": "F-005",
+  "role": "stock",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Payment",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delivery Note",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/api/method/erpnext.selling.doctype.sales_order.sales_order.make_delivery_note?source_name=SAL-ORD-2026-00002"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/delivery-note/MAT-DN-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Return",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "-5",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "-1",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order?name=SAL-ORD-2026-00001"
+    },
+    {
+      "type": "reload"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Payment",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delivery Note",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/api/method/erpnext.selling.doctype.sales_order.sales_order.make_delivery_note?source_name=SAL-ORD-2026-00002"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/delivery-note/MAT-DN-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Return",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "-5",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "-1",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order?name=SAL-ORD-2026-00001"
+    },
+    {
+      "type": "reload"
+    }
+  ],
+  "check": {
+    "kind": "text_absent",
+    "text": "% Delivered: 100"
+  },
+  "unreplayable_steps": [
+    32,
+    41,
+    98,
+    104
+  ]
+}

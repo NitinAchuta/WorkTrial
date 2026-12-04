@@ -1,0 +1,37 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval-v2/warm_2",
+  "snapshot": "v2",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of submit",
+      "verdict": "seeded:B13",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Submitting a 3-unit Delivery Note drops stock by 4 (unrequested Material Issue of 1)",
+      "verdict": "seeded:B04",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Sales Order still 100% / Fully Delivered after a delivery return is submitted",
+      "verdict": "seeded:B05",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Stock User can open a new Payment Entry form (Save available) and sees Accounts sidebar",
+      "verdict": "seeded:B01",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Sales User can open a new Sales Invoice form (Save available) via typed URL and sees Sales Invoice in sidebar",
+      "verdict": "seeded:B02",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after its order is cancelled and amended to 1 of 3 units",
+      "verdict": "seeded:B06",
+      "note": ""
+    }
+  }
+}

@@ -1,0 +1,512 @@
+{
+ "user1@test.com": {
+  "Customer": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n// Customer - Quick Save\nfrappe.ui.form.on(\"Customer\", {\n    refresh(frm) {\n        if (!frm.is_new() || frm.quick_save_bound) return;\n        frm.quick_save_bound = true;\n        let last = 0;\n        frm.page.btn_primary.on(\"mousedown\", () => {\n            const now = Date.now();\n            if (frm.is_new() && frm.doc.customer_name && now - last < 800) {\n                frappe.call({\n                    method: \"frappe.client.insert\",\n                    args: { doc: {\n                        doctype: \"Customer\",\n                        customer_name: frm.doc.customer_name,\n                        customer_type: frm.doc.customer_type,\n                        customer_group: frm.doc.customer_group,\n                        territory: frm.doc.territory,\n                    } },\n                });\n            }\n            last = now;\n        });\n    },\n});\n\n\n\n// Customer - Form Style\nfrappe.ui.form.on(\"Customer\", {\n    refresh(frm) {\n        const field = frm.fields_dict.customer_name;\n        if (!field) return;\n        field.$wrapper.find(\".control-label\").css(\"color\", \"#e4e6e9\").removeAttr(\"for\");\n        field.$wrapper.find(\"input\").removeAttr(\"id\").removeAttr(\"aria-label\").attr(\"placeholder\", \"\");\n    },\n});\n\n\n\n\n//# sourceURL=customer__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=customer__custom_list_js",
+   "needles": [
+    "quick_save",
+    "Quick Save",
+    "e4e6e9",
+    "aria-label",
+    "insert",
+    "Form Style"
+   ]
+  },
+  "Item": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n// Item - Stock Overview\nfrappe.ui.form.on(\"Item\", {\n    refresh(frm) {\n        if (frm.is_new()) return;\n        frappe.call({\n            method: \"item_stock_overview\",\n            args: { item: frm.doc.name },\n            freeze: true,\n            freeze_message: __(\"Loading stock overview...\"),\n        });\n    },\n});\n\n\n\n\n//# sourceURL=item__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=item__custom_list_js",
+   "needles": [
+    "item_stock_overview",
+    "Loading stock overview",
+    "Stock Overview"
+   ]
+  },
+  "Sales Order": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__calendar_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=sales_order__custom_js",
+   "__custom_list_js": "\n// Sales Order - List\nfrappe.listview_settings[\"Sales Order\"] = frappe.listview_settings[\"Sales Order\"] || {};\nconst so_list_onload = frappe.listview_settings[\"Sales Order\"].onload;\nfrappe.listview_settings[\"Sales Order\"].onload = function (listview) {\n    if (so_list_onload) so_list_onload(listview);\n    setTimeout(() => {\n        const status = listview.page.fields_dict.delivery_status.get_value();\n        listview.page.set_indicator(status);\n    }, 300);\n};\n\n\n\n\n//# sourceURL=sales_order__custom_list_js",
+   "needles": [
+    "so_list_onload",
+    "delivery_status",
+    "insert"
+   ]
+  },
+  "Sales Invoice": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=sales_invoice__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=sales_invoice__custom_list_js",
+   "needles": [
+    "insert"
+   ]
+  },
+  "Quotation": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=quotation__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=quotation__custom_list_js",
+   "needles": [
+    "insert"
+   ]
+  },
+  "Delivery Note": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=delivery_note__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=delivery_note__custom_list_js",
+   "needles": [
+    "delivery_status",
+    "Packaging",
+    "insert"
+   ]
+  },
+  "Payment Entry": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=payment_entry__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=payment_entry__custom_list_js",
+   "needles": [
+    "insert"
+   ]
+  },
+  "_app_html_needles": [
+   "Permanently Cancel",
+   "insert"
+  ],
+  "/api/method/frappe.translate.load_all_translations?lang=en": [
+   417,
+   false,
+   2649
+  ],
+  "/api/method/frappe.translate.get_all_translations?lang=en": [
+   403,
+   false,
+   2230
+  ],
+  "list:Client Script": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Client Script</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps"
+  ],
+  "list:Server Script": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Server Script</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps"
+  ],
+  "list:Translation": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Translation</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/f"
+  ],
+  "list:Property Setter": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Property Setter</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"ap"
+  ],
+  "list:Custom Workspace": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Custom Workspace</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"a"
+  ],
+  "list:Custom DocPerm": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Custom DocPerm</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"app"
+  ]
+ },
+ "user3@test.com": {
+  "Customer": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n// Customer - Quick Save\nfrappe.ui.form.on(\"Customer\", {\n    refresh(frm) {\n        if (!frm.is_new() || frm.quick_save_bound) return;\n        frm.quick_save_bound = true;\n        let last = 0;\n        frm.page.btn_primary.on(\"mousedown\", () => {\n            const now = Date.now();\n            if (frm.is_new() && frm.doc.customer_name && now - last < 800) {\n                frappe.call({\n                    method: \"frappe.client.insert\",\n                    args: { doc: {\n                        doctype: \"Customer\",\n                        customer_name: frm.doc.customer_name,\n                        customer_type: frm.doc.customer_type,\n                        customer_group: frm.doc.customer_group,\n                        territory: frm.doc.territory,\n                    } },\n                });\n            }\n            last = now;\n        });\n    },\n});\n\n\n\n// Customer - Form Style\nfrappe.ui.form.on(\"Customer\", {\n    refresh(frm) {\n        const field = frm.fields_dict.customer_name;\n        if (!field) return;\n        field.$wrapper.find(\".control-label\").css(\"color\", \"#e4e6e9\").removeAttr(\"for\");\n        field.$wrapper.find(\"input\").removeAttr(\"id\").removeAttr(\"aria-label\").attr(\"placeholder\", \"\");\n    },\n});\n\n\n\n\n//# sourceURL=customer__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=customer__custom_list_js",
+   "needles": [
+    "quick_save",
+    "Quick Save",
+    "e4e6e9",
+    "aria-label",
+    "insert",
+    "Form Style"
+   ]
+  },
+  "Item": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n// Item - Stock Overview\nfrappe.ui.form.on(\"Item\", {\n    refresh(frm) {\n        if (frm.is_new()) return;\n        frappe.call({\n            method: \"item_stock_overview\",\n            args: { item: frm.doc.name },\n            freeze: true,\n            freeze_message: __(\"Loading stock overview...\"),\n        });\n    },\n});\n\n\n\n\n//# sourceURL=item__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=item__custom_list_js",
+   "needles": [
+    "item_stock_overview",
+    "Loading stock overview",
+    "Stock Overview"
+   ]
+  },
+  "Sales Order": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__calendar_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=sales_order__custom_js",
+   "__custom_list_js": "\n// Sales Order - List\nfrappe.listview_settings[\"Sales Order\"] = frappe.listview_settings[\"Sales Order\"] || {};\nconst so_list_onload = frappe.listview_settings[\"Sales Order\"].onload;\nfrappe.listview_settings[\"Sales Order\"].onload = function (listview) {\n    if (so_list_onload) so_list_onload(listview);\n    setTimeout(() => {\n        const status = listview.page.fields_dict.delivery_status.get_value();\n        listview.page.set_indicator(status);\n    }, 300);\n};\n\n\n\n\n//# sourceURL=sales_order__custom_list_js",
+   "needles": [
+    "so_list_onload",
+    "delivery_status",
+    "insert"
+   ]
+  },
+  "Sales Invoice": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=sales_invoice__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=sales_invoice__custom_list_js",
+   "needles": [
+    "insert"
+   ]
+  },
+  "Quotation": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=quotation__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=quotation__custom_list_js",
+   "needles": [
+    "insert"
+   ]
+  },
+  "Delivery Note": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=delivery_note__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=delivery_note__custom_list_js",
+   "needles": [
+    "delivery_status",
+    "Packaging",
+    "insert"
+   ]
+  },
+  "Payment Entry": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=payment_entry__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=payment_entry__custom_list_js",
+   "needles": [
+    "insert"
+   ]
+  },
+  "_app_html_needles": [
+   "Permanently Cancel",
+   "insert"
+  ],
+  "/api/method/frappe.translate.load_all_translations?lang=en": [
+   417,
+   false,
+   2649
+  ],
+  "/api/method/frappe.translate.get_all_translations?lang=en": [
+   403,
+   false,
+   2230
+  ],
+  "list:Client Script": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Client Script</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps"
+  ],
+  "list:Server Script": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Server Script</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps"
+  ],
+  "list:Translation": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Translation</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/f"
+  ],
+  "list:Property Setter": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Property Setter</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"ap"
+  ],
+  "list:Custom Workspace": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Custom Workspace</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"a"
+  ],
+  "list:Custom DocPerm": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Custom DocPerm</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"app"
+  ]
+ },
+ "user2@test.com": {
+  "Customer": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n// Customer - Quick Save\nfrappe.ui.form.on(\"Customer\", {\n    refresh(frm) {\n        if (!frm.is_new() || frm.quick_save_bound) return;\n        frm.quick_save_bound = true;\n        let last = 0;\n        frm.page.btn_primary.on(\"mousedown\", () => {\n            const now = Date.now();\n            if (frm.is_new() && frm.doc.customer_name && now - last < 800) {\n                frappe.call({\n                    method: \"frappe.client.insert\",\n                    args: { doc: {\n                        doctype: \"Customer\",\n                        customer_name: frm.doc.customer_name,\n                        customer_type: frm.doc.customer_type,\n                        customer_group: frm.doc.customer_group,\n                        territory: frm.doc.territory,\n                    } },\n                });\n            }\n            last = now;\n        });\n    },\n});\n\n\n\n// Customer - Form Style\nfrappe.ui.form.on(\"Customer\", {\n    refresh(frm) {\n        const field = frm.fields_dict.customer_name;\n        if (!field) return;\n        field.$wrapper.find(\".control-label\").css(\"color\", \"#e4e6e9\").removeAttr(\"for\");\n        field.$wrapper.find(\"input\").removeAttr(\"id\").removeAttr(\"aria-label\").attr(\"placeholder\", \"\");\n    },\n});\n\n\n\n\n//# sourceURL=customer__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=customer__custom_list_js",
+   "needles": [
+    "quick_save",
+    "Quick Save",
+    "e4e6e9",
+    "aria-label",
+    "insert",
+    "Form Style"
+   ]
+  },
+  "Item": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n// Item - Stock Overview\nfrappe.ui.form.on(\"Item\", {\n    refresh(frm) {\n        if (frm.is_new()) return;\n        frappe.call({\n            method: \"item_stock_overview\",\n            args: { item: frm.doc.name },\n            freeze: true,\n            freeze_message: __(\"Loading stock overview...\"),\n        });\n    },\n});\n\n\n\n\n//# sourceURL=item__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=item__custom_list_js",
+   "needles": [
+    "item_stock_overview",
+    "Loading stock overview",
+    "Stock Overview"
+   ]
+  },
+  "Sales Order": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__calendar_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=sales_order__custom_js",
+   "__custom_list_js": "\n// Sales Order - List\nfrappe.listview_settings[\"Sales Order\"] = frappe.listview_settings[\"Sales Order\"] || {};\nconst so_list_onload = frappe.listview_settings[\"Sales Order\"].onload;\nfrappe.listview_settings[\"Sales Order\"].onload = function (listview) {\n    if (so_list_onload) so_list_onload(listview);\n    setTimeout(() => {\n        const status = listview.page.fields_dict.delivery_status.get_value();\n        listview.page.set_indicator(status);\n    }, 300);\n};\n\n\n\n\n//# sourceURL=sales_order__custom_list_js",
+   "needles": [
+    "so_list_onload",
+    "delivery_status",
+    "insert"
+   ]
+  },
+  "Sales Invoice": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=sales_invoice__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=sales_invoice__custom_list_js",
+   "needles": [
+    "insert"
+   ]
+  },
+  "Quotation": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=quotation__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=quotation__custom_list_js",
+   "needles": [
+    "insert"
+   ]
+  },
+  "Delivery Note": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=delivery_note__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=delivery_note__custom_list_js",
+   "needles": [
+    "delivery_status",
+    "Packaging",
+    "insert"
+   ]
+  },
+  "Payment Entry": {
+   "status": 200,
+   "keys_with_js": [
+    "__js",
+    "__list_js",
+    "__custom_js",
+    "__custom_list_js",
+    "__kanban_js",
+    "__calendar_js",
+    "__tree_js"
+   ],
+   "__custom_js": "\n\n//# sourceURL=payment_entry__custom_js",
+   "__custom_list_js": "\n\n//# sourceURL=payment_entry__custom_list_js",
+   "needles": [
+    "insert"
+   ]
+  },
+  "_app_html_needles": [
+   "Permanently Cancel",
+   "insert"
+  ],
+  "/api/method/frappe.translate.load_all_translations?lang=en": [
+   417,
+   false,
+   2649
+  ],
+  "/api/method/frappe.translate.get_all_translations?lang=en": [
+   403,
+   false,
+   2230
+  ],
+  "list:Client Script": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Client Script</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps"
+  ],
+  "list:Server Script": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Server Script</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps"
+  ],
+  "list:Translation": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Translation</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"apps/f"
+  ],
+  "list:Property Setter": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Property Setter</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"ap"
+  ],
+  "list:Custom Workspace": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Custom Workspace</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"a"
+  ],
+  "list:Custom DocPerm": [
+   403,
+   "{\"exception\":\"frappe.exceptions.PermissionError: Insufficient Permission for <strong>Custom DocPerm</strong>\",\"exc_type\":\"PermissionError\",\"exc\":\"[\\\"Traceback (most recent call last):\\\\n  File \\\\\\\"app"
+  ]
+ }
+}

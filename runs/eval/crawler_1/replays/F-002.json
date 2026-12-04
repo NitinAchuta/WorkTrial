@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-002",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk"
+    }
+  ],
+  "check": {
+    "kind": "no_axe_violation",
+    "rule": "color-contrast"
+  },
+  "unreplayable_steps": []
+}

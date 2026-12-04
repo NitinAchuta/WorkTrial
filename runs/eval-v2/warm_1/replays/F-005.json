@@ -1,0 +1,1011 @@
+{
+  "finding_id": "F-005",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-invoice/new"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/new"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "css": "input[data-fieldname=\"party_name\"]",
+        "nth": 0
+      },
+      "text": "Test Customer",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div",
+        "text": "Test Customer",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"item_code\"]",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"items\"] div",
+        "text": "Test ItemTest Item, Consumable",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Order",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"qty\"]",
+        "nth": 1
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Delivery Date",
+        "nth": 0
+      },
+      "text": "12-20-2026",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Cancel",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/new"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "css": "input[data-fieldname=\"party_name\"]",
+        "nth": 0
+      },
+      "text": "Test Customer",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div",
+        "text": "Test Customer",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"item_code\"]",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"items\"] div",
+        "text": "Test ItemTest Item, Consumable",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Order",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"qty\"]",
+        "nth": 1
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Delivery Date",
+        "nth": 0
+      },
+      "text": "12-20-2026",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Cancel",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Amend",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"qty\"]",
+        "nth": 1
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "1",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/quotation"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-invoice/new"
+    }
+  ],
+  "check": {
+    "kind": "text_visible",
+    "text": "Not permitted"
+  },
+  "unreplayable_steps": [],
+  "expect_title": "New Sales Invoice - new-sales-invoice-ekmxgvwkim",
+  "full_steps": [
+    {
+      "type": "login",
+      "role": "sales"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/new"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "css": "input[data-fieldname=\"party_name\"]",
+        "nth": 0
+      },
+      "text": "Test Customer",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div",
+        "text": "Test Customer",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"item_code\"]",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"items\"] div",
+        "text": "Test ItemTest Item, Consumable",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Order",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"qty\"]",
+        "nth": 1
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Delivery Date",
+        "nth": 0
+      },
+      "text": "12-20-2026",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "login",
+      "role": "stock"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Payment",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "css": "input[data-fieldname=\"reference_no\"]",
+        "nth": 0
+      },
+      "text": "REF1",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delivery Note",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"qty\"]",
+        "nth": 1
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "combobox",
+        "name": "Warehouse",
+        "nth": 0
+      },
+      "text": "Finished Goods - TC",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"items\"] div",
+        "text": "Finished Goods - TCActual Qty : 10.00",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/query-report/Stock Ledger"
+    },
+    {
+      "type": "login",
+      "role": "accounts"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Invoice",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Payment",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "css": "input[data-fieldname=\"reference_no\"]",
+        "nth": 0
+      },
+      "text": "REF-A",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-invoice"
+    },
+    {
+      "type": "switch_role",
+      "role": "sales"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Cancel",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/quotation/new"
+    },
+    {
+      "type": "type",
+      "locator": {
+        "css": "input[data-fieldname=\"party_name\"]",
+        "nth": 0
+      },
+      "text": "Test Customer",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div",
+        "text": "Test Customer",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"item_code\"]",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"items\"] div",
+        "text": "Test ItemTest Item, Consumable",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Rate (USD)",
+        "nth": 0
+      },
+      "text": "123.45",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Sales Order",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"qty\"]",
+        "nth": 1
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Delivery Date",
+        "nth": 0
+      },
+      "text": "12-20-2026",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Cancel",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Amend",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[data-fieldname=\"qty\"]",
+        "nth": 1
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Quantity",
+        "nth": 0
+      },
+      "text": "1",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/quotation"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/sales-invoice/new"
+    }
+  ]
+}

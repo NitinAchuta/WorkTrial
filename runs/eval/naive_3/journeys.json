@@ -1,0 +1,45 @@
+{
+  "before": {
+    "J1: quotation submitted": 0,
+    "J1: sales order submitted": 0,
+    "J1: delivery submitted": 0,
+    "J1: invoice submitted": 0,
+    "J1: payment submitted": 0,
+    "J2: sales order cancelled": 0,
+    "J2: amended sales order submitted": 0,
+    "J3: return delivery submitted": 0,
+    "J3: credit note submitted": 0
+  },
+  "after": {
+    "J1: quotation submitted": 0,
+    "J1: sales order submitted": 1,
+    "J1: delivery submitted": 1,
+    "J1: invoice submitted": 1,
+    "J1: payment submitted": 0,
+    "J2: sales order cancelled": 0,
+    "J2: amended sales order submitted": 0,
+    "J3: return delivery submitted": 0,
+    "J3: credit note submitted": 0
+  },
+  "coverage": {
+    "J1": {
+      "reached": [
+        "sales order submitted",
+        "delivery submitted",
+        "invoice submitted"
+      ],
+      "total": 5,
+      "complete": false
+    },
+    "J2": {
+      "reached": [],
+      "total": 2,
+      "complete": false
+    },
+    "J3": {
+      "reached": [],
+      "total": 2,
+      "complete": false
+    }
+  }
+}

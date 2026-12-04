@@ -1,0 +1,159 @@
+{
+  "label": "B12",
+  "who": "stock",
+  "console": [
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=qIjwvYs2XnT8Nm-VAACb' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=rOifKlhdbGAIs9bkAACc' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    }
+  ],
+  "pageerrors": [],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/login",
+      "status": 200,
+      "ms": 79,
+      "at": "2026-12-03T07:16:50.333Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 28,
+      "at": "2026-12-03T07:16:50.945Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.desk_page.getpage",
+      "status": 200,
+      "ms": 34,
+      "at": "2026-12-03T07:16:50.969Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282210672",
+      "status": 200,
+      "ms": 35,
+      "at": "2026-12-03T07:16:50.970Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282210673",
+      "status": 200,
+      "ms": 8,
+      "at": "2026-12-03T07:16:50.975Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/app/stock",
+      "status": 301,
+      "ms": 7,
+      "at": "2026-12-03T07:16:52.535Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 41,
+      "at": "2026-12-03T07:16:52.708Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282212576",
+      "status": 200,
+      "ms": 18,
+      "at": "2026-12-03T07:16:52.711Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.desktop.get_desktop_page?page=%7B%22name%22%3A%22Stock%22%2C%22title%22%3A%22Stock%22%2C%22public%22%3A1%7D&_=1796282212577",
+      "status": 200,
+      "ms": 163,
+      "at": "2026-12-03T07:16:52.873Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=Number%20Card&name=Total%20Warehouses&_=1796282212579",
+      "status": 200,
+      "ms": 22,
+      "at": "2026-12-03T07:16:52.974Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=Number%20Card&name=Total%20Active%20Items&_=1796282212580",
+      "status": 200,
+      "ms": 24,
+      "at": "2026-12-03T07:16:52.976Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=Number%20Card&name=Total%20Stock%20Value&_=1796282212578",
+      "status": 200,
+      "ms": 26,
+      "at": "2026-12-03T07:16:52.978Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.number_card.number_card.get_result",
+      "status": 200,
+      "ms": 13,
+      "at": "2026-12-03T07:16:52.986Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.number_card.number_card.get_result",
+      "status": 200,
+      "ms": 102,
+      "at": "2026-12-03T07:16:53.077Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.number_card.number_card.get_result",
+      "status": 200,
+      "ms": 101,
+      "at": "2026-12-03T07:16:53.078Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.number_card.number_card.get_percentage_difference",
+      "status": 200,
+      "ms": 94,
+      "at": "2026-12-03T07:16:53.079Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Bin&with_parent=1&_=1796282212581",
+      "status": 200,
+      "ms": 42,
+      "at": "2026-12-03T07:16:53.119Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.number_card.number_card.get_percentage_difference",
+      "status": 200,
+      "ms": 52,
+      "at": "2026-12-03T07:16:53.128Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.number_card.number_card.get_percentage_difference",
+      "status": 200,
+      "ms": 52,
+      "at": "2026-12-03T07:16:53.172Z"
+    }
+  ],
+  "landing": "http://localhost:8080/desk"
+}

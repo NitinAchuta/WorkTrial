@@ -14,3 +14,9 @@ target/*.pdf
 
 # Runner progress per plan
 eval/*.state.json
+
+# Generated on a reviewer's machine by the one-command modes
+eval/reproduced/
+runs/demo/
+runs/rerun-*
+eval/rerun-*

@@ -1,0 +1,854 @@
+[
+  {
+    "id": "F-001",
+    "title": "Accessibility: Elements must only use supported ARIA attributes (on 173 pages)",
+    "severity": "major",
+    "category": "accessibility",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk",
+      "Also seen on: /desk/selling, /desk/selling/dashboard-view/Selling, /desk/selling/customer, /desk/selling/quotation, /desk/selling/sales-order"
+    ],
+    "expected": "No \"aria-allowed-attr\" violations",
+    "actual": "1 element(s), e.g. .desktop-avatar",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        2
+      ],
+      "screenshots": [
+        "shots/002.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk",
+    "reported_at_step": 2,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-001.json"
+  },
+  {
+    "id": "F-002",
+    "title": "Accessibility: Elements must meet minimum color contrast ratio thresholds (on 137 pages)",
+    "severity": "minor",
+    "category": "accessibility",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk",
+      "Also seen on: /desk/selling, /desk/selling/dashboard-view/Selling, /desk/selling/customer, /desk/selling/quotation, /desk/selling/sales-order"
+    ],
+    "expected": "No \"color-contrast\" violations",
+    "actual": "3 element(s), e.g. .search-widget-icon",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        2
+      ],
+      "screenshots": [
+        "shots/002.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk",
+    "reported_at_step": 2,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-002.json"
+  },
+  {
+    "id": "F-003",
+    "title": "Accessibility: ARIA progressbar nodes must have an accessible name (on 4 pages)",
+    "severity": "minor",
+    "category": "accessibility",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/selling",
+      "Also seen on: /desk/stock, /desk/stock/stock-entry, /desk/accounts/accounting"
+    ],
+    "expected": "No \"aria-progressbar-name\" violations",
+    "actual": "1 element(s), e.g. .es-progress__track",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        3
+      ],
+      "screenshots": [
+        "shots/003.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling",
+    "reported_at_step": 3,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-003.json"
+  },
+  {
+    "id": "F-004",
+    "title": "Accessibility: Buttons must have discernible text (on 173 pages)",
+    "severity": "major",
+    "category": "accessibility",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/selling",
+      "Also seen on: /desk/selling/dashboard-view/Selling, /desk/selling/customer, /desk/selling/quotation, /desk/selling/sales-order, /desk/selling/delivery-note"
+    ],
+    "expected": "No \"button-name\" violations",
+    "actual": "5 element(s), e.g. div[item-name=\"Items\"] > .indent.standard-sidebar-item > .item-anchor[data-link-type=\"DocType\"] > .sidebar-item-control > .drop-icon.btn-reset[data-state=\"closed\"]",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        3
+      ],
+      "screenshots": [
+        "shots/003.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling",
+    "reported_at_step": 3,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-004.json"
+  },
+  {
+    "id": "F-005",
+    "title": "Accessibility: Form elements must have labels (on 64 pages)",
+    "severity": "major",
+    "category": "accessibility",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/selling/customer",
+      "Also seen on: /desk/selling/item, /desk/selling/price-list, /desk/selling/territory, /desk/selling/sales-person, /desk/query-report/Sales%20Order%20Trends"
+    ],
+    "expected": "No \"label\" violations",
+    "actual": "1 element(s), e.g. .list-row-checkbox",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        5
+      ],
+      "screenshots": [
+        "shots/005.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/customer",
+    "reported_at_step": 5,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-005.json"
+  },
+  {
+    "id": "F-006",
+    "title": "Accessibility: Select element must have an accessible name (on 72 pages)",
+    "severity": "major",
+    "category": "accessibility",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/selling/quotation",
+      "Also seen on: /desk/selling/sales-order, /desk/selling/delivery-note, /desk/selling/sales-invoice, /desk/selling/pos-invoice, /desk/query-report/Sales%20Order%20Trends"
+    ],
+    "expected": "No \"select-name\" violations",
+    "actual": "1 element(s), e.g. select",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        7
+      ],
+      "screenshots": [
+        "shots/007.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation",
+    "reported_at_step": 7,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-006.json"
+  },
+  {
+    "id": "F-007",
+    "title": "Console error: pageerror: Cannot read properties of undefined (reading 'get_value')",
+    "severity": "major",
+    "category": "console_network",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/selling/sales-order"
+    ],
+    "expected": "No console errors",
+    "actual": "pageerror: Cannot read properties of undefined (reading 'get_value')",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        9
+      ],
+      "screenshots": [
+        "shots/009.png"
+      ],
+      "console_errors": [
+        "pageerror: Cannot read properties of undefined (reading 'get_value')"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order",
+    "reported_at_step": 9,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-007.json"
+  },
+  {
+    "id": "F-008",
+    "title": "Accessibility: Links must be distinguishable without relying on color (on 17 pages)",
+    "severity": "minor",
+    "category": "accessibility",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/selling/pos-settings/POS%20Settings",
+      "Also seen on: /desk/pos-settings/POS%20Settings, /desk/customer/Test%20Customer, /desk/item/Test%20Item, /desk/price-list/Standard%20Buying, /desk/price-list/Standard%20Selling"
+    ],
+    "expected": "No \"link-in-text-block\" violations",
+    "actual": "2 element(s), e.g. .timeline-item:nth-child(1) > .timeline-content > a[href$=\"Administrator\"]",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        18
+      ],
+      "screenshots": [
+        "shots/018.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/pos-settings/POS%20Settings",
+    "reported_at_step": 18,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-008.json"
+  },
+  {
+    "id": "F-009",
+    "title": "Accessibility: Certain ARIA roles must contain particular children (on 8 pages)",
+    "severity": "major",
+    "category": "accessibility",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/selling/customer-group",
+      "Also seen on: /desk/customer/Test%20Customer, /desk/item/Test%20Item, /desk/stock/warehouse, /desk/stock/item-group, /desk/accounts/account"
+    ],
+    "expected": "No \"aria-required-children\" violations",
+    "actual": "1 element(s), e.g. .tree",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        19
+      ],
+      "screenshots": [
+        "shots/019.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/customer-group",
+    "reported_at_step": 19,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-009.json"
+  },
+  {
+    "id": "F-010",
+    "title": "Accessibility: Certain ARIA roles must be contained by particular parents (on 8 pages)",
+    "severity": "major",
+    "category": "accessibility",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/selling/customer-group",
+      "Also seen on: /desk/customer/Test%20Customer, /desk/item/Test%20Item, /desk/stock/warehouse, /desk/stock/item-group, /desk/accounts/account"
+    ],
+    "expected": "No \"aria-required-parent\" violations",
+    "actual": "4 element(s), e.g. span[data-label=\"Commercial\"]",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        19
+      ],
+      "screenshots": [
+        "shots/019.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/customer-group",
+    "reported_at_step": 19,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-010.json"
+  },
+  {
+    "id": "F-011",
+    "title": "Accessibility: <li> elements must be contained in a <ul> or <ol> (on 8 pages)",
+    "severity": "minor",
+    "category": "accessibility",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/selling/customer-group",
+      "Also seen on: /desk/customer/Test%20Customer, /desk/item/Test%20Item, /desk/stock/warehouse, /desk/stock/item-group, /desk/accounts/account"
+    ],
+    "expected": "No \"listitem\" violations",
+    "actual": "4 element(s), e.g. .tree-node:nth-child(1)",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        19
+      ],
+      "screenshots": [
+        "shots/019.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/customer-group",
+    "reported_at_step": 19,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-011.json"
+  },
+  {
+    "id": "F-012",
+    "title": "Console error: pageerror: Filter missing (on 9 pages)",
+    "severity": "major",
+    "category": "console_network",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/query-report/Customer-wise%20Item%20Price",
+      "Also seen on: /desk/stock/query-report/Stock%20Analytics, /desk/query-report/Stock%20Analytics, /desk/query-report/Itemwise%20Recommended%20Reorder%20Level, /desk/query-report/Serial%20No%20Ledger, /desk/query-report/Item%20Where%20Used"
+    ],
+    "expected": "No console errors",
+    "actual": "pageerror: Filter missing",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        34
+      ],
+      "screenshots": [
+        "shots/034.png"
+      ],
+      "console_errors": [
+        "pageerror: Filter missing"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/query-report/Customer-wise%20Item%20Price",
+    "reported_at_step": 34,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-012.json"
+  },
+  {
+    "id": "F-013",
+    "title": "Slow page: /desk/item/Test%20Item took 5.4 s",
+    "severity": "minor",
+    "category": "performance",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/item/Test%20Item"
+    ],
+    "expected": "Loads within 3 s",
+    "actual": "5441 ms",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        49
+      ],
+      "screenshots": [
+        "shots/049.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/item/Test%20Item",
+    "reported_at_step": 49,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-013.json"
+  },
+  {
+    "id": "F-014",
+    "title": "Console error: pageerror: undefined (on 2 pages)",
+    "severity": "major",
+    "category": "console_network",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/user/Administrator",
+      "Also seen on: /desk/query-report/Landed%20Cost%20Report"
+    ],
+    "expected": "No console errors",
+    "actual": "pageerror: undefined",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        52
+      ],
+      "screenshots": [
+        "shots/052.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 403 (FORBIDDEN)",
+        "pageerror: undefined"
+      ],
+      "failed_requests": [
+        "GET http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=User&name=Administrator&_=1796331404523 -> 403"
+      ]
+    },
+    "url": "/desk/user/Administrator",
+    "reported_at_step": 52,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-014.json"
+  },
+  {
+    "id": "F-015",
+    "title": "Failed request: GET /api/method/frappe.desk.form.load.getdoc",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as user1@test.com",
+      "Open /desk/user/Administrator"
+    ],
+    "expected": "Requests succeed",
+    "actual": "GET http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=User&name=Administrator&_=1796331404523 -> 403",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        52
+      ],
+      "screenshots": [
+        "shots/052.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 403 (FORBIDDEN)",
+        "pageerror: undefined"
+      ],
+      "failed_requests": [
+        "GET http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=User&name=Administrator&_=1796331404523 -> 403"
+      ]
+    },
+    "url": "/desk/user/Administrator",
+    "reported_at_step": 52,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-015.json"
+  },
+  {
+    "id": "F-016",
+    "title": "Slow page: /desk/stock took 3.8 s",
+    "severity": "minor",
+    "category": "performance",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Log in as user3@test.com",
+      "Open /desk/stock"
+    ],
+    "expected": "Loads within 3 s",
+    "actual": "3841 ms",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        69
+      ],
+      "screenshots": [
+        "shots/069.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/stock",
+    "reported_at_step": 69,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-016.json"
+  },
+  {
+    "id": "F-017",
+    "title": "Console error: Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n     (on 13 pages)",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Log in as user3@test.com",
+      "Open /desk/query-report/Reserved%20Stock",
+      "Also seen on: /desk/query-report/Serial%20No%20and%20Batch%20Traceability, /desk/query-report/Landed%20Cost%20Report, /desk/query-report/Item%20Price%20Stock, /desk/accounts/accounting, /desk/accounts/dashboard-view/Accounts"
+    ],
+    "expected": "No console errors",
+    "actual": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        106
+      ],
+      "screenshots": [
+        "shots/106.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 417 (EXPECTATION FAILED)",
+        "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+      ],
+      "failed_requests": [
+        "GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Reserved%20Stock&filters=%7B%22company%22%3A%22Test%20co%22%2C%22from_date%22%3A%222026-11-03%22%2C%22to_date%22%3A%222026-12-03%22%2C%22voucher_type%22%3A%22Sales%20Order%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22company%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Company%22%7D%2C%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%2C%7B%22fieldname%22%3A%22warehouse%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Warehouse%22%7D%2C%7B%22fieldname%22%3A%22stock_reservation_entry%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Stock%20Reservation%20Entry%22%7D%2C%7B%22fieldname%22%3A%22voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22from_voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22project%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Project%22%7D%5D&_=1796331532207 -> 417"
+      ]
+    },
+    "url": "/desk/query-report/Reserved%20Stock",
+    "reported_at_step": 106,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-017.json"
+  },
+  {
+    "id": "F-018",
+    "title": "Failed request: GET /api/method/frappe.desk.query_report.run",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Log in as user3@test.com",
+      "Open /desk/query-report/Reserved%20Stock"
+    ],
+    "expected": "Requests succeed",
+    "actual": "GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Reserved%20Stock&filters=%7B%22company%22%3A%22Test%20co%22%2C%22from_date%22%3A%222026-11-03%22%2C%22to_date%22%3A%222026-12-03%22%2C%22voucher_type%22%3A%22Sales%20Order%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22company%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Company%22%7D%2C%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%2C%7B%22fieldname%22%3A%22warehouse%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Warehouse%22%7D%2C%7B%22fieldname%22%3A%22stock_reservation_entry%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Stock%20Reservation%20Entry%22%7D%2C%7B%22fieldname%22%3A%22voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22from_voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22project%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Project%22%7D%5D&_=1796331532207 -> 417",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        106
+      ],
+      "screenshots": [
+        "shots/106.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 417 (EXPECTATION FAILED)",
+        "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+      ],
+      "failed_requests": [
+        "GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Reserved%20Stock&filters=%7B%22company%22%3A%22Test%20co%22%2C%22from_date%22%3A%222026-11-03%22%2C%22to_date%22%3A%222026-12-03%22%2C%22voucher_type%22%3A%22Sales%20Order%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22company%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Company%22%7D%2C%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%2C%7B%22fieldname%22%3A%22warehouse%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Warehouse%22%7D%2C%7B%22fieldname%22%3A%22stock_reservation_entry%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Stock%20Reservation%20Entry%22%7D%2C%7B%22fieldname%22%3A%22voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22from_voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22project%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Project%22%7D%5D&_=1796331532207 -> 417"
+      ]
+    },
+    "url": "/desk/query-report/Reserved%20Stock",
+    "reported_at_step": 106,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-018.json"
+  },
+  {
+    "id": "F-019",
+    "title": "Failed request: GET /api/method/frappe.desk.query_report.run",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Log in as user3@test.com",
+      "Open /desk/query-report/Serial%20No%20and%20Batch%20Traceability"
+    ],
+    "expected": "Requests succeed",
+    "actual": "GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Serial%20No%20and%20Batch%20Traceability&filters=%7B%22batches%22%3A%5B%5D%2C%22serial_nos%22%3A%5B%5D%2C%22traceability_direction%22%3A%22Backward%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796331541504 -> 417",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        110
+      ],
+      "screenshots": [
+        "shots/110.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 417 (EXPECTATION FAILED)",
+        "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+      ],
+      "failed_requests": [
+        "GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Serial%20No%20and%20Batch%20Traceability&filters=%7B%22batches%22%3A%5B%5D%2C%22serial_nos%22%3A%5B%5D%2C%22traceability_direction%22%3A%22Backward%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796331541504 -> 417"
+      ]
+    },
+    "url": "/desk/query-report/Serial%20No%20and%20Batch%20Traceability",
+    "reported_at_step": 110,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-019.json"
+  },
+  {
+    "id": "F-020",
+    "title": "Failed request: POST /api/method/frappe.desk.query_report.get_script -> 403",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Log in as user3@test.com",
+      "Open /desk/query-report/Landed%20Cost%20Report"
+    ],
+    "expected": "Requests succeed",
+    "actual": "POST http://localhost:8080/api/method/frappe.desk.query_report.get_script -> 403",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        126
+      ],
+      "screenshots": [
+        "shots/126.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 403 (FORBIDDEN)",
+        "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+        "pageerror: undefined"
+      ],
+      "failed_requests": [
+        "POST http://localhost:8080/api/method/frappe.desk.query_report.get_script -> 403"
+      ]
+    },
+    "url": "/desk/query-report/Landed%20Cost%20Report",
+    "reported_at_step": 126,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-020.json"
+  },
+  {
+    "id": "F-021",
+    "title": "Failed request: GET /api/method/frappe.desk.query_report.run",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Log in as user3@test.com",
+      "Open /desk/query-report/Item%20Price%20Stock"
+    ],
+    "expected": "Requests succeed",
+    "actual": "GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Item%20Price%20Stock&filters=%7B%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796331586950 -> 403",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        129
+      ],
+      "screenshots": [
+        "shots/129.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 403 (FORBIDDEN)",
+        "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+      ],
+      "failed_requests": [
+        "GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Item%20Price%20Stock&filters=%7B%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796331586950 -> 403"
+      ]
+    },
+    "url": "/desk/query-report/Item%20Price%20Stock",
+    "reported_at_step": 129,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-021.json"
+  },
+  {
+    "id": "F-022",
+    "title": "Failed request: GET /api/method/frappe.desk.reportview.get_list (on 9 pages)",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "accounts",
+      "user": "user2@test.com"
+    },
+    "steps": [
+      "Log in as user2@test.com",
+      "Open /desk/accounts/accounting",
+      "Also seen on: /desk/accounts/dashboard-view/Accounts, /desk/accounts/query-report/Profit%20and%20Loss%20Statement, /desk/accounts/query-report/Balance%20Sheet, /desk/accounts/query-report/Cash%20Flow, /desk/setup/home"
+    ],
+    "expected": "Requests succeed",
+    "actual": "GET http://localhost:8080/api/method/frappe.desk.reportview.get_list?fields=%5B%22document_type%22%5D&filters=%7B%22disabled%22%3A0%7D&doctype=Accounting%20Dimension&limit=20&_=1796331601107 -> 403",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        135
+      ],
+      "screenshots": [
+        "shots/135.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 403 (FORBIDDEN)",
+        "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+      ],
+      "failed_requests": [
+        "GET http://localhost:8080/api/method/frappe.desk.reportview.get_list?fields=%5B%22document_type%22%5D&filters=%7B%22disabled%22%3A0%7D&doctype=Accounting%20Dimension&limit=20&_=1796331601107 -> 403"
+      ]
+    },
+    "url": "/desk/accounts/accounting",
+    "reported_at_step": 135,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-022.json"
+  },
+  {
+    "id": "F-023",
+    "title": "Failed request: GET /api/method/frappe.translate.get_boot_translations",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "accounts",
+      "user": "user2@test.com"
+    },
+    "steps": [
+      "Log in as user2@test.com",
+      "Open /banking"
+    ],
+    "expected": "Requests succeed",
+    "actual": "GET http://localhost:8080/api/method/frappe.translate.get_boot_translations?v=undefined&lang=en -> 417",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        157
+      ],
+      "screenshots": [
+        "shots/157.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 417 (EXPECTATION FAILED)",
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
+      "failed_requests": [
+        "GET http://localhost:8080/api/method/frappe.translate.get_boot_translations?v=undefined&lang=en -> 417",
+        "GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8zjUG_ -> net::ERR_CONNECTION_REFUSED"
+      ]
+    },
+    "url": "/banking",
+    "reported_at_step": 157,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-023.json"
+  },
+  {
+    "id": "F-024",
+    "title": "Failed request: GET /socket.io/",
+    "severity": "minor",
+    "category": "console_network",
+    "account": {
+      "role": "accounts",
+      "user": "user2@test.com"
+    },
+    "steps": [
+      "Log in as user2@test.com",
+      "Open /banking"
+    ],
+    "expected": "Requests succeed",
+    "actual": "GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8zjUG_ -> net::ERR_CONNECTION_REFUSED",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        157
+      ],
+      "screenshots": [
+        "shots/157.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 417 (EXPECTATION FAILED)",
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
+      "failed_requests": [
+        "GET http://localhost:8080/api/method/frappe.translate.get_boot_translations?v=undefined&lang=en -> 417",
+        "GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8zjUG_ -> net::ERR_CONNECTION_REFUSED"
+      ]
+    },
+    "url": "/banking",
+    "reported_at_step": 157,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-024.json"
+  },
+  {
+    "id": "F-025",
+    "title": "Accessibility: Links must have discernible text",
+    "severity": "minor",
+    "category": "accessibility",
+    "account": {
+      "role": "accounts",
+      "user": "user2@test.com"
+    },
+    "steps": [
+      "Log in as user2@test.com",
+      "Open /banking"
+    ],
+    "expected": "No \"link-name\" violations",
+    "actual": "1 element(s), e.g. li[data-slot=\"breadcrumb-item\"]:nth-child(1) > a[href$=\"desk\"]",
+    "confidence": 0.6,
+    "evidence": {
+      "trace_steps": [
+        157
+      ],
+      "screenshots": [
+        "shots/157.png"
+      ],
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 417 (EXPECTATION FAILED)",
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
+      "failed_requests": [
+        "GET http://localhost:8080/api/method/frappe.translate.get_boot_translations?v=undefined&lang=en -> 417",
+        "GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8zjUG_ -> net::ERR_CONNECTION_REFUSED"
+      ]
+    },
+    "url": "/banking",
+    "reported_at_step": 157,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/crawler_1/replays/F-025.json"
+  }
+]

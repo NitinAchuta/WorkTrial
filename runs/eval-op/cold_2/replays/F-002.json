@@ -1,0 +1,169 @@
+{
+  "finding_id": "F-002",
+  "role": "pm",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/budgets/1"
+    },
+    {
+      "type": "navigate",
+      "path": "/users"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/budgets/1"
+    },
+    {
+      "type": "navigate",
+      "path": "/users"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    }
+  ],
+  "check": {
+    "kind": "text_absent",
+    "text": "-165.00 €"
+  },
+  "unreplayable_steps": [],
+  "expect_title": "Task: Set up staging server (#38) | Website Relaunch | OpenProject",
+  "full_steps": [
+    {
+      "type": "login",
+      "role": "dev"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Close",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/projects"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/budgets"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/settings/general"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/settings/wiki"
+    },
+    {
+      "type": "login",
+      "role": "pm"
+    },
+    {
+      "type": "navigate",
+      "path": "/budgets/1"
+    },
+    {
+      "type": "navigate",
+      "path": "/users"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    }
+  ]
+}

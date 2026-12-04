@@ -1,0 +1,271 @@
+{
+  "label": "B01",
+  "who": "stock",
+  "console": [
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=omXsbj5Gd9nCHxLsAACf' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=Z3bO21wriTs_HCkJAACg' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    }
+  ],
+  "pageerrors": [],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/login",
+      "status": 200,
+      "ms": 94,
+      "at": "2026-12-03T07:17:04.897Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 29,
+      "at": "2026-12-03T07:17:05.481Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282225202",
+      "status": 200,
+      "ms": 10,
+      "at": "2026-12-03T07:17:05.481Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.desk_page.getpage",
+      "status": 200,
+      "ms": 33,
+      "at": "2026-12-03T07:17:05.504Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282225203",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T07:17:05.512Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/app/payment-entry/new",
+      "status": 301,
+      "ms": 8,
+      "at": "2026-12-03T07:17:06.849Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 7,
+      "at": "2026-12-03T07:17:06.990Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Payment%20Entry&with_parent=1&_=1796282226892",
+      "status": 200,
+      "ms": 28,
+      "at": "2026-12-03T07:17:07.011Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=Payment%20Entry&name=new&_=1796282226893",
+      "status": 200,
+      "ms": 154,
+      "at": "2026-12-03T07:17:07.185Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282226894",
+      "status": 200,
+      "ms": 185,
+      "at": "2026-12-03T07:17:07.216Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch",
+      "status": 200,
+      "ms": 20,
+      "at": "2026-12-03T07:17:07.235Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=Customer&doctype=DocType&ignore_user_permissions=0&reference_doctype=Payment%20Entry&page_length=10&link_fieldname=party_type&filters=%7B%22name%22%3A%5B%22in%22%2C%5B%22Customer%22%2C%22Employee%22%2C%22Shareholder%22%2C%22S",
+      "status": 200,
+      "ms": 21,
+      "at": "2026-12-03T07:17:07.236Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions_for_user",
+      "status": 200,
+      "ms": 26,
+      "at": "2026-12-03T07:17:07.241Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.get_value?doctype=Company&fieldname=default_letter_head&filters=Test%20co&_=1796282226895",
+      "status": 200,
+      "ms": 16,
+      "at": "2026-12-03T07:17:07.250Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Cost%20Center&with_parent=1&_=1796282226896",
+      "status": 200,
+      "ms": 14,
+      "at": "2026-12-03T07:17:07.254Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=UI%20PE%20Cust%2055JOW&doctype=Customer&ignore_user_permissions=0&reference_doctype=Payment%20Entry&page_length=10&link_fieldname=party&query=erpnext.controllers.queries.party_query&filters=%7B%22disabled%22%3A0%2C%22company%",
+      "status": 200,
+      "ms": 14,
+      "at": "2026-12-03T07:17:09.852Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.doctype.payment_entry.payment_entry.get_party_details",
+      "status": 200,
+      "ms": 42,
+      "at": "2026-12-03T07:17:09.880Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch",
+      "status": 200,
+      "ms": 8,
+      "at": "2026-12-03T07:17:09.886Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=USD&doctype=Currency&ignore_user_permissions=0&reference_doctype=Payment%20Entry&page_length=10&link_fieldname=paid_from_account_currency&docname=USD&fields_to_fetch=%5B%5D",
+      "status": 200,
+      "ms": 7,
+      "at": "2026-12-03T07:17:09.886Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.setup.utils.get_exchange_rate",
+      "status": 200,
+      "ms": 8,
+      "at": "2026-12-03T07:17:09.887Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.setup.utils.get_exchange_rate",
+      "status": 200,
+      "ms": 11,
+      "at": "2026-12-03T07:17:09.890Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.setup.utils.get_exchange_rate",
+      "status": 200,
+      "ms": 11,
+      "at": "2026-12-03T07:17:09.890Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.doctype.sales_invoice.sales_invoice.get_bank_cash_account",
+      "status": 200,
+      "ms": 16,
+      "at": "2026-12-03T07:17:11.920Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=Cash&doctype=Mode%20of%20Payment&ignore_user_permissions=0&reference_doctype=Payment%20Entry&page_length=10&link_fieldname=mode_of_payment&docname=Cash&fields_to_fetch=%5B%5D",
+      "status": 200,
+      "ms": 26,
+      "at": "2026-12-03T07:17:11.929Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch",
+      "status": 200,
+      "ms": 15,
+      "at": "2026-12-03T07:17:11.934Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.doctype.payment_entry.payment_entry.get_account_details",
+      "status": 200,
+      "ms": 22,
+      "at": "2026-12-03T07:17:11.941Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.client.get_value",
+      "status": 200,
+      "ms": 22,
+      "at": "2026-12-03T07:17:11.941Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.setup.utils.get_exchange_rate",
+      "status": 200,
+      "ms": 12,
+      "at": "2026-12-03T07:17:11.952Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=USD&doctype=Currency&ignore_user_permissions=0&reference_doctype=Payment%20Entry&page_length=10&link_fieldname=paid_to_account_currency&docname=USD&fields_to_fetch=%5B%5D",
+      "status": 200,
+      "ms": 43,
+      "at": "2026-12-03T07:17:11.983Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.setup.utils.get_exchange_rate",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T07:17:11.991Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/run_doc_method",
+      "status": 200,
+      "ms": 44,
+      "at": "2026-12-03T07:17:12.026Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/run_doc_method",
+      "status": 200,
+      "ms": 79,
+      "at": "2026-12-03T07:17:12.061Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.save.savedocs",
+      "status": 200,
+      "ms": 214,
+      "at": "2026-12-03T07:17:13.871Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.save.savedocs",
+      "status": 200,
+      "ms": 161,
+      "at": "2026-12-03T07:17:17.148Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.doctype.unreconcile_payment.unreconcile_payment.doc_has_references",
+      "status": 200,
+      "ms": 14,
+      "at": "2026-12-03T07:17:17.161Z"
+    }
+  ],
+  "landing": "http://localhost:8080/desk"
+}

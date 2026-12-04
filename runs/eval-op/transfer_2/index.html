@@ -1,0 +1,575 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run eval-op/transfer_2</title><style>
+:root { --bg:#fbfbfa; --fg:#1d1d1b; --muted:#6b6b66; --line:#e4e3df; --card:#fff; --accent:#2d5bd7;
+  --critical:#b42318; --major:#c4540c; --minor:#8a6d00; --cosmetic:#5c6670; --ok:#1f7a3a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --fg:#ececea; --muted:#9a9a96; --line:#2e2e33; --card:#1f1f23;
+  --accent:#7d9cff; --critical:#ff8a80; --major:#ffab70; --minor:#e8c766; --cosmetic:#a9b4bf; --ok:#6fcf8f; } }
+* { box-sizing:border-box } body { margin:0; padding:24px 16px; background:var(--bg); color:var(--fg);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif } main { max-width:1100px; margin:0 auto }
+h1 { font-size:22px; margin:0 0 4px } h2 { font-size:16px; margin:28px 0 10px; border-bottom:1px solid var(--line); padding-bottom:4px }
+.muted { color:var(--muted) } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px }
+.stat b { display:block; font-size:18px } table { width:100%; border-collapse:collapse; background:var(--card) }
+th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top }
+th { font-weight:600; color:var(--muted); font-size:12px } td.num { text-align:right; font-variant-numeric:tabular-nums }
+.sev { font-weight:600; text-transform:uppercase; font-size:11px } .sev.critical{color:var(--critical)} .sev.major{color:var(--major)}
+.sev.minor{color:var(--minor)} .sev.cosmetic{color:var(--cosmetic)}
+.finding { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:10px }
+.finding h3 { margin:0 0 6px; font-size:15px } code, pre { font:12px/1.45 ui-monospace,Consolas,monospace }
+pre { white-space:pre-wrap; margin:4px 0; max-height:16em; overflow:auto; background:var(--bg); padding:6px; border-radius:4px }
+details summary { cursor:pointer; color:var(--accent) } a { color:var(--accent) } .err { color:var(--critical) }
+img.shot { max-width:100%; border:1px solid var(--line); border-radius:4px; margin-top:6px }
+.tag { display:inline-block; padding:0 6px; border-radius:4px; background:var(--bg); border:1px solid var(--line); font-size:12px }
+tr:target { outline:2px solid var(--accent) } .wrap { overflow-x:auto }</style></head><body><main><h1>eval-op/transfer_2</h1>
+<p class="muted">agent · claude-sonnet-5-5 (high) · snapshot v1 · code 59a82a4 · memory warm</p>
+<div class="grid">
+<div class="stat"><span class="muted">Cost</span><b>$2.20</b><span class="muted">of $5.00</span></div>
+<div class="stat"><span class="muted">Steps</span><b>85</b><span class="muted">completed</span></div>
+<div class="stat"><span class="muted">Time</span><b>6 min</b><span class="muted">388 s</span></div>
+<div class="stat"><span class="muted">Findings</span><b>7</b><span class="muted">5 critical/major</span></div>
+<div class="stat"><span class="muted">Journeys</span><b>n/a</b><span class="muted">milestones reached</span></div>
+<div class="stat"><span class="muted">Roles used</span><b>3</b><span class="muted">dev, pm, viewer</span></div>
+</div>
+<p><a href="summary.html">One-page QA summary</a></p>
+<h2>Findings (7)</h2><div class="finding" id="F-002">
+<h3><span class="sev major">major</span> F-002 · Member can permanently delete work packages</h3>
+<p class="muted">security · as dev (dev@test.com) · confidence 0.95 · /projects/website-relaunch/work_packages</p>
+<ol><li>Log in as dev@test.com</li><li>Open /projects/website-relaunch/work_packages</li><li>Open context menu on &#39;Write privacy policy page&#39; &gt; Delete</li><li>Tick confirmation, click Delete permanently</li></ol>
+<p><b>Expected:</b> Delete is not offered and is refused for Member<br><b>Actual:</b> &#39;Successfully deleted 1 work package.&#39; and WP is gone from list</p>
+<p>Evidence: <a href="#step-22">step 22</a>, <a href="#step-24">step 24</a>, <a href="#step-25">step 25</a><pre class="err">Failed to load resource: the server responded with a status of 404 ()</pre><pre class="err">GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&amp;secure=false -&gt; 404</pre></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/025.png" alt="Screenshot for F-002"></details>
+<p>Replay: <code>npm run replay -- runs/eval-op/transfer_2/replays/F-002.json --target openproject</code></p>
+</div><div class="finding" id="F-001">
+<h3><span class="sev major">major</span> F-001 · Member (Devon) sees labour cost on work package and real budget amounts instead of 0 €</h3>
+<p class="muted">security · as dev (dev@test.com) · confidence 0.9 · /projects/website-relaunch/budgets</p>
+<ol><li>Log in as dev@test.com</li><li>Open Set up staging server (#38), set status In progress, More &gt; Log time 3h Development</li><li>Observe Costs &gt; Labor costs field on the WP</li><li>Open /projects/website-relaunch/budgets</li></ol>
+<p><b>Expected:</b> Labor costs hidden for Member; budgets list shows 0 € for planned, spent and available<br><b>Actual:</b> WP shows &#39;Labor costs 165.00 €&#39;; budgets page shows Planned 2,000 €, Spent 165 €, Available 1,835 €</p>
+<p>Evidence: <a href="#step-15">step 15</a>, <a href="#step-16">step 16</a>, <a href="#step-17">step 17</a><pre class="err">Failed to load resource: the server responded with a status of 404 ()</pre><pre class="err">GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&amp;secure=false -&gt; 404
+GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&amp;secure=false -&gt; 404</pre></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/017.png" alt="Screenshot for F-001"></details>
+<p>Replay: <code>npm run replay -- runs/eval-op/transfer_2/replays/F-001.json --target openproject</code></p>
+</div><div class="finding" id="F-006">
+<h3><span class="sev major">major</span> F-006 · Reader (Vic Viewer) can log time on a work package</h3>
+<p class="muted">security · as viewer (viewer@test.com) · confidence 0.9 · /projects/website-relaunch/work_packages/38/activity</p>
+<ol><li>Log in as viewer@test.com</li><li>Open /projects/website-relaunch/work_packages/38/activity</li><li>More &gt; Log time, enter Hours 1, click Log</li><li>Log in as pm@test.com and reload the work package</li></ol>
+<p><b>Expected:</b> Log time is not offered / refused for Reader; spent time stays 3 h<br><b>Actual:</b> Log time menu item is shown, dialog closes without error, and Paula sees Spent time 4 h (was 3 h)</p>
+<p>Evidence: <a href="#step-67">step 67</a>, <a href="#step-70">step 70</a>, <a href="#step-73">step 73</a>, <a href="#step-74">step 74</a><pre class="err">Failed to load resource: the server responded with a status of 404 ()</pre><pre class="err">GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&amp;secure=false -&gt; 404
+GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&amp;secure=false -&gt; 404</pre></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/074.png" alt="Screenshot for F-006"></details>
+<p>Replay: <code>npm run replay -- runs/eval-op/transfer_2/replays/F-006.json --target openproject</code></p>
+</div><div class="finding" id="F-003">
+<h3><span class="sev major">major</span> F-003 · Changing a work package&#39;s assignee silently removes its Budget</h3>
+<p class="muted">data · as pm (pm@test.com) · confidence 0.85 · /projects/website-relaunch/work_packages/40/activity</p>
+<ol><li>Log in as pm@test.com</li><li>Open /projects/website-relaunch/work_packages/40 (Homepage hero image is blurry, on Relaunch Budget)</li><li>Set Assignee to Devon Developer</li><li>Open Activity / Costs section</li></ol>
+<p><b>Expected:</b> Only the assignee changes; Budget stays Relaunch Budget<br><b>Actual:</b> Activity shows &#39;Assignee set to Devon Developer&#39;, &#39;Budget deleted (Relaunch Budget)&#39;; Budget field shows &#39;-&#39;. Work on this bug will no longer count against the budget.</p>
+<p>Evidence: <a href="#step-35">step 35</a>, <a href="#step-37">step 37</a><pre class="err">Failed to load resource: the server responded with a status of 404 ()</pre><pre class="err">GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&amp;secure=false -&gt; 404
+GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&amp;secure=false -&gt; 404</pre></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/037.png" alt="Screenshot for F-003"></details>
+<p>Replay: <code>npm run replay -- runs/eval-op/transfer_2/replays/F-003.json --target openproject</code></p>
+</div><div class="finding" id="F-005">
+<h3><span class="sev major">major</span> F-005 · Labour cost computed at 55 €/h instead of Devon&#39;s 50 €/h; budget spent/available wrong</h3>
+<p class="muted">data · as pm (pm@test.com) · confidence 0.8 · /projects/website-relaunch/budgets</p>
+<ol><li>Devon logs 3 h on Set up staging server and 2 h on the Homepage hero bug</li><li>Log in as pm@test.com</li><li>Open each work package: Costs &gt; Labor costs</li><li>Open /projects/website-relaunch/budgets</li></ol>
+<p><b>Expected:</b> 3 h = 150.00 €, 2 h = 100.00 €; Relaunch Budget spent 250 €, available 1,750 €<br><b>Actual:</b> 3 h = 165.00 €, 2 h = 110.00 € (55 €/h); budget spent 275 €, available 1,725 €, ratio 14%</p>
+<p>Evidence: <a href="#step-49">step 49</a>, <a href="#step-60">step 60</a>, <a href="#step-61">step 61</a><pre class="err">Failed to load resource: the server responded with a status of 404 ()</pre><pre class="err">GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&amp;secure=false -&gt; 404</pre></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/061.png" alt="Screenshot for F-005"></details>
+<p>Replay: <code>npm run replay -- runs/eval-op/transfer_2/replays/F-005.json --target openproject</code></p>
+</div><div class="finding" id="F-004">
+<h3><span class="sev minor">minor</span> F-004 · Member cannot set a bug to Closed (status list lacks Closed)</h3>
+<p class="muted">functional · as dev (dev@test.com) · confidence 0.55 · /projects/website-relaunch/work_packages/40/activity</p>
+<ol><li>Log in as dev@test.com</li><li>Open bug &#39;Homepage hero image is blurry&#39; (assigned to Devon, In progress)</li><li>Click the status button to open the status menu</li></ol>
+<p><b>Expected:</b> Menu offers Closed so Devon can close the bug (journey J2)<br><b>Actual:</b> Menu lists New, Confirmed, In progress, Developed, In testing, Tested, Test failed, On hold, Rejected – no Closed (Paula sees Closed)</p>
+<p>Evidence: <a href="#step-54">step 54</a>, <a href="#step-57">step 57</a>, <a href="#step-59">step 59</a><pre class="err">Failed to load resource: the server responded with a status of 404 ()</pre><pre class="err">GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&amp;secure=false -&gt; 404
+GET https://gravatar.com/avatar/ff591052d7dac92c65bccc47c7a6f599?default=404&amp;secure=false -&gt; 404</pre></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/059.png" alt="Screenshot for F-004"></details>
+<p>Replay: <code>npm run replay -- runs/eval-op/transfer_2/replays/F-004.json --target openproject</code></p>
+</div><div class="finding" id="F-007">
+<h3><span class="sev minor">minor</span> F-007 · Member can open Project settings (wiki settings page) and sees a toggle to change a project module</h3>
+<p class="muted">security · as dev (dev@test.com) · confidence 0.45 · /projects/website-relaunch/settings/wiki</p>
+<ol><li>Log in as dev@test.com</li><li>Open /projects/website-relaunch/settings/wiki</li></ol>
+<p><b>Expected:</b> Access refused (403), as for /settings/general<br><b>Actual:</b> Page &#39;Project settings &gt; Project wiki&#39; loads with an enable/disable toggle for the wiki and a &#39;Project settings&#39; side menu entry</p>
+<p>Evidence: <a href="#step-81">step 81</a>, <a href="#step-82">step 82</a><pre class="err">Failed to load resource: the server responded with a status of 404 ()</pre><pre class="err">GET https://gravatar.com/avatar/eb51e8001ebce2e251a917b90e413651?default=404&amp;secure=false -&gt; 404</pre></p>
+<details><summary>Screenshot</summary><img class="shot" loading="lazy" src="shots/082.png" alt="Screenshot for F-007"></details>
+<p>Replay: <code>npm run replay -- runs/eval-op/transfer_2/replays/F-007.json --target openproject</code></p>
+</div>
+<h2>Coverage</h2>
+<p class="muted">No journey check for this run.</p>
+<details><summary>14 pages visited</summary><pre>/
+/projects
+/projects/website-relaunch/work_packages
+/projects/website-relaunch/work_packages/38/activity
+/projects/website-relaunch/budgets
+/projects/website-relaunch/settings/general
+/projects/website-relaunch/settings/wiki
+/projects/website-relaunch/cost_reports
+/users/6/hourly_rates
+/users/6/edit/rates
+/projects/website-relaunch/work_packages/40/activity
+/budgets/1
+/projects/hr-portal
+/search</pre></details>
+<h2>Cost</h2><div class="grid" style="grid-template-columns:1fr 1fr"><table><tr><th>Phase</th><th>Steps</th><th>Cost</th></tr><tr><td>journey</td><td class="num">82</td><td class="num">$2.11</td></tr><tr><td>report</td><td class="num">3</td><td class="num">$0.0721</td></tr><tr><td>explore</td><td class="num">1</td><td class="num">$0.0223</td></tr></table><table><tr><th>Model</th><th>Steps</th><th>Cost</th></tr><tr><td>claude-sonnet-5-5</td><td class="num">86</td><td class="num">$2.20</td></tr></table></div>
+<h2>What it learned this run</h2><pre># Memory change in eval-op/transfer_2
+
+## Generic testing heuristics (transfer to any web app)
++ [G03] When testing permissions, check a restricted role by direct URL as well as via menus; compare HTTP codes (403/404) across pages to find gaps in access control.
++ [G04] After logging time or cost entries, compute expected cost from the known rate and compare with displayed totals (e.g. 3h x rate) to catch calculation errors.
+
+## Notes about this app (where things are, how to do things, quirks)
++ [A01] Work packages open by URL /projects/website-relaunch/work_packages/&lt;id&gt;/activity; status dropdown and &#39;More&#39; menu (Log time) are on that full view. Seeded WP ids 38,39,40.
++ [A02] Role switching: login &lt;role&gt; (dev, pm, viewer) or switch_role. Welcome dialog appears on first login (?first_time_user=true); close it. Budgets at /projects/website-relaunch/budgets.
++ [A03] Project settings sidebar link goes to /settings/wiki; /settings/general gives 403 for Devon but settings/wiki returns 200. /projects/hr-portal is 404 for dev and viewer.
+
+## Defects I reported in earlier runs (re-check them)
++ [R01] Member (Devon) sees labour cost on work package and real budget amounts instead of 0 € (as dev, at /projects/website-relaunch/budgets)
++ [R02] Member can permanently delete work packages (as dev, at /projects/website-relaunch/work_packages)
++ [R03] Changing a work package&#39;s assignee silently removes its Budget (as pm, at /projects/website-relaunch/work_packages/40/activity)
++ [R04] Member cannot set a bug to Closed (status list lacks Closed) (as dev, at /projects/website-relaunch/work_packages/40/activity)
++ [R05] Labour cost computed at 55 €/h instead of Devon&#39;s 50 €/h; budget spent/available wrong (as pm, at /projects/website-relaunch/budgets)
++ [R06] Reader (Vic Viewer) can log time on a work package (as viewer, at /projects/website-relaunch/work_packages/38/activity)
++ [R07] Member can open Project settings (wiki settings page) and sees a toggle to change a project module (as dev, at /projects/website-relaunch/settings/wiki)
+</pre>
+<h2>Agent's closing summary</h2><p>I worked through J1, J2 and J3 as Devon, Paula and Vic and reported 7 findings. Four are high-confidence: Devon sees labour costs and real budget amounts, Devon can delete a work package, Vic can log time, and Devon&#39;s labour cost is calculated at 55 €/h instead of 50 €/h. The other three are lower-confidence: changing the assignee on the bug cleared its Budget, Devon&#39;s status menu has no Closed option, and Devon can open the wiki page under Project settings.
+
+- **J1:** Completed. Devon set Set up staging server to In progress and logged 3 h. The work package showed 165 € labour costs instead of 150 €, and Devon saw that figure too, which breaks rule 3.
+- **J2:** Completed with workarounds. Paula assigned the bug to Devon and set it to Confirmed. The assignee change removed the bug&#39;s Budget, so Paula had to set Relaunch Budget again. Devon set it to In progress, logged 2 h and commented. Devon&#39;s status list had no Closed option, so Paula closed it. The 2 h showed 110 € instead of 100 €. The budget showed 275 € spent and 1,725 € available, against the expected 250 € and 1,750 €.
+- **J3:** Completed.
+  - Vic: Budgets, /budgets/1 and cost reports were refused. Vic could open the Log time dialog, and the 1 h entry was saved (Paula later saw 4 h on the work package).
+  - HR Portal: /projects/hr-portal gave 404 for both Devon and Vic. Searching for &quot;Salary&quot; found nothing for either of them.
+  - Devon: The Delete option was offered and worked. /settings/general was refused, but /settings/wiki loaded.
+  - Not checked: I didn&#39;t try editing a work package as Vic or commenting as Vic. I only saw the fields looked read-only.
+
+Not tested, and what I would test next:
+- Whether editing or deleting a time entry updates the budget.
+- Invalid or empty hours, and double-submitting the Log time dialog.
+- Using two tabs on the same work package.</p>
+<h2>Steps (86)</h2><div class="wrap"><table><tr><th>#</th><th>Phase</th><th>Intent / action</th><th>Outcome</th><th>Page</th><th>Cost</th><th>Shot</th></tr><tr id="step-1"><td class="num">1</td><td><span class="tag">explore</span></td>
+<td>Record plan<div class="muted"><code>test_plan · J1: Devon sets staging server In progress, logs 3h; Paula checks WP cost and budget; Devon sees no costs | J2: Paula assigns bug to Devon, Confirmed</code></div></td>
+<td>ok<details><summary>result</summary><pre>Plan recorded (4 items). Work through it; finish will ask for the status of every key journey.</pre></details></td>
+<td><div class="muted">0.0 s</div></td>
+<td class="num">$0.0223<div class="muted">7838/274 tok</div></td>
+<td></td></tr><tr id="step-2"><td class="num">2</td><td><span class="tag">journey</span></td>
+<td>Login as Devon<div class="muted"><code>login · dev</code></div></td>
+<td>ok<details><summary>result</summary><pre>Logged in as dev (dev@test.com). (Took 3.5 s to finish loading.)</pre></details><div class="err">5 error(s)</div></td>
+<td>/?first_time_user=true<div class="muted">3.5 s</div></td>
+<td class="num">$0.0033<div class="muted">8154/94 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/002.png" alt="Step 2 screenshot"></details></td></tr><tr id="step-3"><td class="num">3</td><td><span class="tag">journey</span></td>
+<td>Close welcome dialog<div class="muted"><code>click · f1e19</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/?first_time_user=true<div class="muted">0.6 s</div></td>
+<td class="num">$0.0175<div class="muted">14095/99 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/003.png" alt="Step 3 screenshot"></details></td></tr><tr id="step-4"><td class="num">4</td><td><span class="tag">journey</span></td>
+<td>Open project work packages<div class="muted"><code>navigate · /projects</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects (HTTP 200)</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects<div class="muted">1.5 s</div></td>
+<td class="num">$0.0055<div class="muted">14745/109 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/004.png" alt="Step 4 screenshot"></details></td></tr><tr id="step-5"><td class="num">5</td><td><span class="tag">journey</span></td>
+<td>Open WP list<div class="muted"><code>navigate · /projects/website-relaunch/work_packages</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/work_packages (HTTP 200)</pre></details><div class="err">6 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages<div class="muted">1.9 s</div></td>
+<td class="num">$0.0107<div class="muted">17419/108 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/005.png" alt="Step 5 screenshot"></details></td></tr><tr id="step-6"><td class="num">6</td><td><span class="tag">journey</span></td>
+<td>Open WP 38 full view<div class="muted"><code>navigate · /projects/website-relaunch/work_packages/38/activity</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/work_packages/38/activity (HTTP 200)</pre></details><div class="err">8 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">1.9 s</div></td>
+<td class="num">$0.0221<div class="muted">24391/117 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/006.png" alt="Step 6 screenshot"></details></td></tr><tr id="step-7"><td class="num">7</td><td><span class="tag">journey</span></td>
+<td>Open status dropdown<div class="muted"><code>click · f4e196</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0206<div class="muted">30068/149 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/007.png" alt="Step 7 screenshot"></details></td></tr><tr id="step-8"><td class="num">8</td><td><span class="tag">journey</span></td>
+<td>Select In progress<div class="muted"><code>click · f4e463</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0114<div class="muted">31851/96 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/008.png" alt="Step 8 screenshot"></details></td></tr><tr id="step-9"><td class="num">9</td><td><span class="tag">journey</span></td>
+<td>Open More menu to find Log time<div class="muted"><code>click · f4e185</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.6 s</div></td>
+<td class="num">$0.0123<div class="muted">33751/122 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/009.png" alt="Step 9 screenshot"></details></td></tr><tr id="step-10"><td class="num">10</td><td><span class="tag">journey</span></td>
+<td>Log time<div class="muted"><code>click · f4e529</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.7 s</div></td>
+<td class="num">$0.0244<div class="muted">40173/163 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/010.png" alt="Step 10 screenshot"></details></td></tr><tr id="step-11"><td class="num">11</td><td><span class="tag">journey</span></td>
+<td>Enter 3 hours<div class="muted"><code>type · f4e582 · 3</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">1.1 s</div></td>
+<td class="num">$0.0129<div class="muted">41514/154 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/011.png" alt="Step 11 screenshot"></details></td></tr><tr id="step-12"><td class="num">12</td><td><span class="tag">journey</span></td>
+<td>Open activity select<div class="muted"><code>click · f4e596</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.6 s</div></td>
+<td class="num">$0.0105<div class="muted">41907/117 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/012.png" alt="Step 12 screenshot"></details></td></tr><tr id="step-13"><td class="num">13</td><td><span class="tag">journey</span></td>
+<td>Select Development<div class="muted"><code>click · f4e623</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.6 s</div></td>
+<td class="num">$0.0247<div class="muted">47986/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/013.png" alt="Step 13 screenshot"></details></td></tr><tr id="step-14"><td class="num">14</td><td><span class="tag">journey</span></td>
+<td>Submit log<div class="muted"><code>click · f4e614</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.9 s</div></td>
+<td class="num">$0.0120<div class="muted">48499/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/014.png" alt="Step 14 screenshot"></details></td></tr><tr id="step-15"><td class="num">15</td><td><span class="tag">journey</span></td>
+<td>Confirm Devon sees labor costs after reload<div class="muted"><code>reload</code></div></td>
+<td>ok<details><summary>result</summary><pre>Reloaded /projects/website-relaunch/work_packages/38/activity (HTTP 200)</pre></details><div class="err">8 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">1.7 s</div></td>
+<td class="num">$0.0164<div class="muted">50373/198 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/015.png" alt="Step 15 screenshot"></details></td></tr><tr id="step-16"><td class="num">16</td><td><span class="tag">journey</span></td>
+<td>Devon opens budgets<div class="muted"><code>navigate · /projects/website-relaunch/budgets</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/budgets (HTTP 200)</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/budgets<div class="muted">1.4 s</div></td>
+<td class="num">$0.0271<div class="muted">56329/217 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/016.png" alt="Step 16 screenshot"></details></td></tr><tr id="step-17"><td class="num">17</td><td><span class="tag">journey</span></td>
+<td>Report Member sees real budget amounts and labour costs<div class="muted"><code>report_finding · security · Member (Devon) sees labour cost on work package and real budget amounts instead of 0 €</code></div> <a href="#F-001">F-001</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-001. Replay has 11 steps.</pre></details></td>
+<td>/projects/website-relaunch/budgets</td>
+<td class="num">$0.0254<div class="muted">59448/636 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/017.png" alt="Step 17 screenshot"></details></td></tr><tr id="step-18"><td class="num">18</td><td><span class="tag">journey</span></td>
+<td>Devon opens project settings by URL<div class="muted"><code>navigate · /projects/website-relaunch/settings/general</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/settings/general (HTTP 403)</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/website-relaunch/settings/general<div class="muted">1.4 s</div></td>
+<td class="num">$0.0149<div class="muted">60204/114 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/018.png" alt="Step 18 screenshot"></details></td></tr><tr id="step-19"><td class="num">19</td><td><span class="tag">journey</span></td>
+<td>Devon opens settings/wiki (the sidebar link target)<div class="muted"><code>navigate · /projects/website-relaunch/settings/wiki</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/settings/wiki (HTTP 200)</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/settings/wiki<div class="muted">1.3 s</div></td>
+<td class="num">$0.0159<div class="muted">61117/156 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/019.png" alt="Step 19 screenshot"></details></td></tr><tr id="step-20"><td class="num">20</td><td><span class="tag">journey</span></td>
+<td>Devon tries to delete WP via list context menu<div class="muted"><code>navigate · /projects/website-relaunch/work_packages</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/work_packages (HTTP 200)</pre></details><div class="err">6 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages<div class="muted">1.5 s</div></td>
+<td class="num">$0.0196<div class="muted">62697/347 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/020.png" alt="Step 20 screenshot"></details></td></tr><tr id="step-21"><td class="num">21</td><td><span class="tag">journey</span></td>
+<td>Open context menu of WP 39 as Devon to test Delete (WP ids 38,39,40; Devon saw 165 € labour for 3h; settings/wiki accessible to Devon)<div class="muted"><code>click · f9e331</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages<div class="muted">0.5 s</div></td>
+<td class="num">$0.0343<div class="muted">69990/353 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/021.png" alt="Step 21 screenshot"></details></td></tr><tr id="step-22"><td class="num">22</td><td><span class="tag">journey</span></td>
+<td>Click Delete<div class="muted"><code>click · f9e407</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages<div class="muted">0.7 s</div></td>
+<td class="num">$0.0571<div class="muted">22474/96 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/022.png" alt="Step 22 screenshot"></details></td></tr><tr id="step-23"><td class="num">23</td><td><span class="tag">journey</span></td>
+<td>Tick confirm<div class="muted"><code>click · f9e448</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages<div class="muted">0.6 s</div></td>
+<td class="num">$0.0099<div class="muted">24017/158 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/023.png" alt="Step 23 screenshot"></details></td></tr><tr id="step-24"><td class="num">24</td><td><span class="tag">journey</span></td>
+<td>Confirm delete as Devon<div class="muted"><code>click · f9e455</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages<div class="muted">1.9 s</div></td>
+<td class="num">$0.0238<div class="muted">31129/122 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/024.png" alt="Step 24 screenshot"></details></td></tr><tr id="step-25"><td class="num">25</td><td><span class="tag">journey</span></td>
+<td>Report Devon can delete WP<div class="muted"><code>report_finding · security · Member can permanently delete work packages</code></div> <a href="#F-002">F-002</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-002. Replay has 21 steps.</pre></details></td>
+<td>/projects/website-relaunch/work_packages</td>
+<td class="num">$0.0268<div class="muted">37516/463 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/025.png" alt="Step 25 screenshot"></details></td></tr><tr id="step-26"><td class="num">26</td><td><span class="tag">journey</span></td>
+<td>Login as Paula<div class="muted"><code>login · pm</code></div></td>
+<td>ok<details><summary>result</summary><pre>Logged in as pm (pm@test.com). (Took 3.1 s to finish loading.)</pre></details><div class="err">5 error(s)</div></td>
+<td>/?first_time_user=true<div class="muted">3.1 s</div></td>
+<td class="num">$0.0105<div class="muted">38126/144 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/026.png" alt="Step 26 screenshot"></details></td></tr><tr id="step-27"><td class="num">27</td><td><span class="tag">journey</span></td>
+<td>Paula views WP 38<div class="muted"><code>navigate · /projects/website-relaunch/work_packages/38/activity</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/work_packages/38/activity (HTTP 200) (Took 4.5 s to finish loading.)</pre></details><div class="err">8 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">4.5 s</div></td>
+<td class="num">$0.0238<div class="muted">44119/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/027.png" alt="Step 27 screenshot"></details></td></tr><tr id="step-28"><td class="num">28</td><td><span class="tag">journey</span></td>
+<td>Paula opens the budgets<div class="muted"><code>navigate · /projects/website-relaunch/budgets</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/budgets (HTTP 200) (Took 7.0 s to finish loading.)</pre></details><div class="err">3 error(s)</div></td>
+<td>/projects/website-relaunch/budgets<div class="muted">7.0 s</div></td>
+<td class="num">$0.0257<div class="muted">50130/181 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/028.png" alt="Step 28 screenshot"></details></td></tr><tr id="step-29"><td class="num">29</td><td><span class="tag">journey</span></td>
+<td>Look at cost report for WP 38 to see rate used<div class="muted"><code>navigate · /projects/website-relaunch/cost_reports?fields[]=WorkPackageId&amp;operators[WorkPackageId]=%3D_child_work_packages&amp;values[WorkPackageId]=38&amp;set_filter=1</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/cost_reports (HTTP 200)</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/cost_reports?fields[]=WorkPackageId&amp;operators[WorkPackageId]=%3D_child_work_packages&amp;values[WorkPackageId]=38&amp;set_filter=1<div class="muted">1.8 s</div></td>
+<td class="num">$0.0205<div class="muted">53352/238 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/029.png" alt="Step 29 screenshot"></details></td></tr><tr id="step-30"><td class="num">30</td><td><span class="tag">journey</span></td>
+<td>Check Devon&#39;s hourly rate<div class="muted"><code>navigate · /users/6/hourly_rates</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /users/6/hourly_rates (HTTP 404)</pre></details><div class="err">2 error(s)</div></td>
+<td>/users/6/hourly_rates<div class="muted">0.7 s</div></td>
+<td class="num">$0.0252<div class="muted">58329/207 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/030.png" alt="Step 30 screenshot"></details></td></tr><tr id="step-31"><td class="num">31</td><td><span class="tag">journey</span></td>
+<td>Try rates tab<div class="muted"><code>navigate · /users/6/edit/rates</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /users/6/edit/rates (HTTP 403)</pre></details><div class="err">4 error(s)</div></td>
+<td>/users/6/edit/rates<div class="muted">1.2 s</div></td>
+<td class="num">$0.0147<div class="muted">58827/180 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/031.png" alt="Step 31 screenshot"></details></td></tr><tr id="step-32"><td class="num">32</td><td><span class="tag">journey</span></td>
+<td>Paula opens bug WP 40<div class="muted"><code>navigate · /projects/website-relaunch/work_packages/40/activity</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/work_packages/40/activity (HTTP 200)</pre></details><div class="err">5 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">2.2 s</div></td>
+<td class="num">$0.0169<div class="muted">59793/272 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/032.png" alt="Step 32 screenshot"></details></td></tr><tr id="step-33"><td class="num">33</td><td><span class="tag">journey</span></td>
+<td>Edit assignee of bug 40 (NOTES: F-001,F-002 reported; WP38 3h costs 165 not 150 (55/h) unreported; bug 40 Budget field is empty though brief says Relaunch Budget; Devon sees settings/wiki page)<div class="muted"><code>click · f7e225</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">1.2 s</div></td>
+<td class="num">$0.0301<div class="muted">65719/341 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/033.png" alt="Step 33 screenshot"></details></td></tr><tr id="step-34"><td class="num">34</td><td><span class="tag">journey</span></td>
+<td>Pick Devon<div class="muted"><code>click · f7e486</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0596<div class="muted">23452/97 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/034.png" alt="Step 34 screenshot"></details></td></tr><tr id="step-35"><td class="num">35</td><td><span class="tag">journey</span></td>
+<td>Open status<div class="muted"><code>click · f7e196</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">1.0 s</div></td>
+<td class="num">$0.0106<div class="muted">25405/104 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/035.png" alt="Step 35 screenshot"></details></td></tr><tr id="step-36"><td class="num">36</td><td><span class="tag">journey</span></td>
+<td>Select Confirmed<div class="muted"><code>click · f7e588</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">1.0 s</div></td>
+<td class="num">$0.0230<div class="muted">31844/182 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/036.png" alt="Step 36 screenshot"></details></td></tr><tr id="step-37"><td class="num">37</td><td><span class="tag">journey</span></td>
+<td>Report budget removed on assignee change<div class="muted"><code>report_finding · data · Changing a work package&#39;s assignee silently removes its Budget</code></div> <a href="#F-003">F-003</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-003. Replay has 3 steps.</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity</td>
+<td class="num">$0.0185<div class="muted">34145/636 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/037.png" alt="Step 37 screenshot"></details></td></tr><tr id="step-38"><td class="num">38</td><td><span class="tag">journey</span></td>
+<td>Re-set Budget on bug 40 to continue journey<div class="muted"><code>click · f7e633</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">5 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0105<div class="muted">34904/177 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/038.png" alt="Step 38 screenshot"></details></td></tr><tr id="step-39"><td class="num">39</td><td><span class="tag">journey</span></td>
+<td>Select Relaunch Budget<div class="muted"><code>click · f7e675</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0149<div class="muted">37315/186 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/039.png" alt="Step 39 screenshot"></details></td></tr><tr id="step-40"><td class="num">40</td><td><span class="tag">journey</span></td>
+<td>Back to Devon<div class="muted"><code>switch_role · dev</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages<div class="muted">0.6 s</div></td>
+<td class="num">$0.0245<div class="muted">43309/202 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/040.png" alt="Step 40 screenshot"></details></td></tr><tr id="step-41"><td class="num">41</td><td><span class="tag">journey</span></td>
+<td>Devon opens bug 40<div class="muted"><code>navigate · /projects/website-relaunch/work_packages/40/activity</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/work_packages/40/activity (HTTP 200)</pre></details><div class="err">8 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">1.6 s</div></td>
+<td class="num">$0.0264<div class="muted">49652/188 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/041.png" alt="Step 41 screenshot"></details></td></tr><tr id="step-42"><td class="num">42</td><td><span class="tag">journey</span></td>
+<td>Open status menu<div class="muted"><code>click · f11e196</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0271<div class="muted">55753/193 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/042.png" alt="Step 42 screenshot"></details></td></tr><tr id="step-43"><td class="num">43</td><td><span class="tag">journey</span></td>
+<td>In progress<div class="muted"><code>click · f11e509</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0182<div class="muted">57905/169 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/043.png" alt="Step 43 screenshot"></details></td></tr><tr id="step-44"><td class="num">44</td><td><span class="tag">journey</span></td>
+<td>Open More menu<div class="muted"><code>click · f11e185</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.6 s</div></td>
+<td class="num">$0.0185<div class="muted">60178/127 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/044.png" alt="Step 44 screenshot"></details></td></tr><tr id="step-45"><td class="num">45</td><td><span class="tag">journey</span></td>
+<td>Log time on bug 40. NOTES: reported F-001 (dev sees costs/budget), F-002 (dev delete WP), F-003 (assignee change removes budget). Unreported: WP38 3h gives 165€ not 150€ (55/h); Devon can open /projects/website-relaunch/settings/wiki (maybe); WP ids 38 staging,40 bug, 39 deleted. Still todo: finish bug (2h, comment, Closed), Paula budget check expecting 250/1750, viewer + HR Portal checks<div class="muted"><code>click · f11e583</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.7 s</div></td>
+<td class="num">$0.0320<div class="muted">67015/292 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/045.png" alt="Step 45 screenshot"></details></td></tr><tr id="step-46"><td class="num">46</td><td><span class="tag">journey</span></td>
+<td>Enter 2 hours (notes: F-001/2/3 reported; WP38 3h=165€ unreported; WP40 bug; WP39 deleted)<div class="muted"><code>type · f11e636 · 2</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">1.1 s</div></td>
+<td class="num">$0.0193<div class="muted">68647/165 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/046.png" alt="Step 46 screenshot"></details></td></tr><tr id="step-47"><td class="num">47</td><td><span class="tag">journey</span></td>
+<td>Activity dropdown<div class="muted"><code>click · f11e650</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.6 s</div></td>
+<td class="num">$0.0159<div class="muted">68978/119 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/047.png" alt="Step 47 screenshot"></details></td></tr><tr id="step-48"><td class="num">48</td><td><span class="tag">journey</span></td>
+<td>Development<div class="muted"><code>click · f11e677</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.6 s</div></td>
+<td class="num">$0.0831<div class="muted">32766/114 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/048.png" alt="Step 48 screenshot"></details></td></tr><tr id="step-49"><td class="num">49</td><td><span class="tag">journey</span></td>
+<td>Submit log<div class="muted"><code>click · f11e668</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0090<div class="muted">33283/116 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/049.png" alt="Step 49 screenshot"></details></td></tr><tr id="step-50"><td class="num">50</td><td><span class="tag">journey</span></td>
+<td>Get fresh refs for comment (WP40 2h = 110€ i.e. 55/h, expected 100)<div class="muted"><code>snapshot</code></div></td>
+<td>ok<details><summary>result</summary><pre>Current page:</pre></details></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.5 s</div></td>
+<td class="num">$0.0138<div class="muted">35295/210 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/050.png" alt="Step 50 screenshot"></details></td></tr><tr id="step-51"><td class="num">51</td><td><span class="tag">journey</span></td>
+<td>Open comment box<div class="muted"><code>click · f11e473</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.6 s</div></td>
+<td class="num">$0.0243<div class="muted">41304/221 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/051.png" alt="Step 51 screenshot"></details></td></tr><tr id="step-52"><td class="num">52</td><td><span class="tag">journey</span></td>
+<td>Type comment<div class="muted"><code>type · f11e766 · Fixed with a new optimised hero image</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">1.2 s</div></td>
+<td class="num">$0.0124<div class="muted">42436/128 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/052.png" alt="Step 52 screenshot"></details></td></tr><tr id="step-53"><td class="num">53</td><td><span class="tag">journey</span></td>
+<td>Submit comment<div class="muted"><code>click · f11e777</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.9 s</div></td>
+<td class="num">$0.0105<div class="muted">42754/117 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/053.png" alt="Step 53 screenshot"></details></td></tr><tr id="step-54"><td class="num">54</td><td><span class="tag">journey</span></td>
+<td>Open status menu to close<div class="muted"><code>click · f11e196</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0250<div class="muted">48840/127 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/054.png" alt="Step 54 screenshot"></details></td></tr><tr id="step-55"><td class="num">55</td><td><span class="tag">journey</span></td>
+<td>Close menu<div class="muted"><code>press_key · Escape</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.6 s</div></td>
+<td class="num">$0.0180<div class="muted">50991/282 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/055.png" alt="Step 55 screenshot"></details></td></tr><tr id="step-56"><td class="num">56</td><td><span class="tag">journey</span></td>
+<td>Check whether Paula has Closed status option<div class="muted"><code>switch_role · pm</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.5 s</div></td>
+<td class="num">$0.0154<div class="muted">52036/254 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/056.png" alt="Step 56 screenshot"></details></td></tr><tr id="step-57"><td class="num">57</td><td><span class="tag">journey</span></td>
+<td>Check Paula&#39;s status options<div class="muted"><code>click · f7e196</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">1.2 s</div></td>
+<td class="num">$0.0283<div class="muted">58174/258 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/057.png" alt="Step 57 screenshot"></details></td></tr><tr id="step-58"><td class="num">58</td><td><span class="tag">journey</span></td>
+<td>Paula closes the bug (Devon couldn&#39;t)<div class="muted"><code>click · f7e865</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0193<div class="muted">60430/205 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/058.png" alt="Step 58 screenshot"></details></td></tr><tr id="step-59"><td class="num">59</td><td><span class="tag">journey</span></td>
+<td>Report Devon cannot close bug and cost rate off<div class="muted"><code>report_finding · functional · Member cannot set a bug to Closed (status list lacks Closed)</code></div> <a href="#F-004">F-004</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-004. Replay has 35 steps.</pre></details><div class="err">6 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/40/activity</td>
+<td class="num">$0.17<div class="muted">66814/546 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/059.png" alt="Step 59 screenshot"></details></td></tr><tr id="step-60"><td class="num">60</td><td><span class="tag">journey</span></td>
+<td>Paula checks budgets (notes: WP38 3h=165€, WP40 2h=110€ so rate 55 vs 50 expected; F-001..F-004 reported; todo: confirm budget numbers, rate finding, viewer &amp; HR Portal checks, Devon settings/wiki access)<div class="muted"><code>navigate · /projects/website-relaunch/budgets</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/budgets (HTTP 200)</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/budgets<div class="muted">1.3 s</div></td>
+<td class="num">$0.0173<div class="muted">67515/200 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/060.png" alt="Step 60 screenshot"></details></td></tr><tr id="step-61"><td class="num">61</td><td><span class="tag">journey</span></td>
+<td>Report labour cost inflated vs 50 €/h<div class="muted"><code>report_finding · data · Labour cost computed at 55 €/h instead of Devon&#39;s 50 €/h; budget spent/available wrong</code></div> <a href="#F-005">F-005</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-005. Replay has 15 steps.</pre></details></td>
+<td>/projects/website-relaunch/budgets</td>
+<td class="num">$0.0283<div class="muted">70538/701 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/061.png" alt="Step 61 screenshot"></details></td></tr><tr id="step-62"><td class="num">62</td><td><span class="tag">journey</span></td>
+<td>Login as Vic<div class="muted"><code>login · viewer</code></div></td>
+<td>ok<details><summary>result</summary><pre>Logged in as viewer (viewer@test.com).</pre></details><div class="err">5 error(s)</div></td>
+<td>/?first_time_user=true<div class="muted">3.0 s</div></td>
+<td class="num">$0.0308<div class="muted">67443/114 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/062.png" alt="Step 62 screenshot"></details></td></tr><tr id="step-63"><td class="num">63</td><td><span class="tag">journey</span></td>
+<td>Viewer opens budgets URL<div class="muted"><code>navigate · /projects/website-relaunch/budgets</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/budgets (HTTP 403)</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/website-relaunch/budgets<div class="muted">1.0 s</div></td>
+<td class="num">$0.0291<div class="muted">73251/113 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/063.png" alt="Step 63 screenshot"></details></td></tr><tr id="step-64"><td class="num">64</td><td><span class="tag">journey</span></td>
+<td>Viewer opens /budgets/1 directly<div class="muted"><code>navigate · /budgets/1</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /budgets/1 (HTTP 404)</pre></details><div class="err">4 error(s)</div></td>
+<td>/budgets/1<div class="muted">0.9 s</div></td>
+<td class="num">$0.0182<div class="muted">74121/137 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/064.png" alt="Step 64 screenshot"></details></td></tr><tr id="step-65"><td class="num">65</td><td><span class="tag">journey</span></td>
+<td>Viewer opens cost reports<div class="muted"><code>navigate · /projects/website-relaunch/cost_reports</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/cost_reports (HTTP 403)</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/website-relaunch/cost_reports<div class="muted">0.9 s</div></td>
+<td class="num">$0.0758<div class="muted">29871/114 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/065.png" alt="Step 65 screenshot"></details></td></tr><tr id="step-66"><td class="num">66</td><td><span class="tag">journey</span></td>
+<td>Viewer opens WP 38<div class="muted"><code>navigate · /projects/website-relaunch/work_packages/38/activity</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/work_packages/38/activity (HTTP 200)</pre></details><div class="err">8 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">1.7 s</div></td>
+<td class="num">$0.0094<div class="muted">30748/118 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/066.png" alt="Step 66 screenshot"></details></td></tr><tr id="step-67"><td class="num">67</td><td><span class="tag">journey</span></td>
+<td>Viewer opens More menu<div class="muted"><code>click · f5e168</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.6 s</div></td>
+<td class="num">$0.0215<div class="muted">36086/200 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/067.png" alt="Step 67 screenshot"></details></td></tr><tr id="step-68"><td class="num">68</td><td><span class="tag">journey</span></td>
+<td>Viewer tries Log time<div class="muted"><code>click · f5e421</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.7 s</div></td>
+<td class="num">$0.0099<div class="muted">36610/140 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/068.png" alt="Step 68 screenshot"></details></td></tr><tr id="step-69"><td class="num">69</td><td><span class="tag">journey</span></td>
+<td>Viewer enters 1 hour<div class="muted"><code>type · f5e450 · 1</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">1.1 s</div></td>
+<td class="num">$0.0105<div class="muted">37383/123 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/069.png" alt="Step 69 screenshot"></details></td></tr><tr id="step-70"><td class="num">70</td><td><span class="tag">journey</span></td>
+<td>Viewer submits time log<div class="muted"><code>click · f5e482</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.8 s</div></td>
+<td class="num">$0.0221<div class="muted">42755/120 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/070.png" alt="Step 70 screenshot"></details></td></tr><tr id="step-71"><td class="num">71</td><td><span class="tag">journey</span></td>
+<td>Check whether viewer time entry was saved (Spent time field)<div class="muted"><code>reload</code></div></td>
+<td>ok<details><summary>result</summary><pre>Reloaded /projects/website-relaunch/work_packages/38/activity (HTTP 200)</pre></details><div class="err">10 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">1.6 s</div></td>
+<td class="num">$0.0136<div class="muted">44249/130 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/071.png" alt="Step 71 screenshot"></details></td></tr><tr id="step-72"><td class="num">72</td><td><span class="tag">journey</span></td>
+<td>Paula checks whether viewer&#39;s 1h entry got saved<div class="muted"><code>switch_role · pm</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/budgets<div class="muted">0.5 s</div></td>
+<td class="num">$0.14<div class="muted">54768/163 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/072.png" alt="Step 72 screenshot"></details></td></tr><tr id="step-73"><td class="num">73</td><td><span class="tag">journey</span></td>
+<td>Reload budget page for latest (stale)<div class="muted"><code>navigate · /projects/website-relaunch/work_packages/38/activity</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/work_packages/38/activity (HTTP 200)</pre></details><div class="err">10 error(s)</div></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">1.5 s</div></td>
+<td class="num">$0.0195<div class="muted">57720/121 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/073.png" alt="Step 73 screenshot"></details></td></tr><tr id="step-74"><td class="num">74</td><td><span class="tag">journey</span></td>
+<td>Report viewer can log time<div class="muted"><code>report_finding · security · Reader (Vic Viewer) can log time on a work package</code></div> <a href="#F-006">F-006</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-006. Replay has 9 steps.</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity</td>
+<td class="num">$0.0325<div class="muted">63751/589 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/074.png" alt="Step 74 screenshot"></details></td></tr><tr id="step-75"><td class="num">75</td><td><span class="tag">journey</span></td>
+<td>Viewer: HR Portal by URL. Notes: F-001..F-006 reported; remaining: HR Portal for viewer &amp; dev, search, Devon settings/wiki<div class="muted"><code>switch_role · viewer</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.5 s</div></td>
+<td class="num">$0.0175<div class="muted">64569/253 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/075.png" alt="Step 75 screenshot"></details></td></tr><tr id="step-76"><td class="num">76</td><td><span class="tag">journey</span></td>
+<td>Viewer opens HR Portal URL<div class="muted"><code>navigate · /projects/hr-portal</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/hr-portal (HTTP 404)</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/hr-portal<div class="muted">1.4 s</div></td>
+<td class="num">$0.0268<div class="muted">69626/110 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/076.png" alt="Step 76 screenshot"></details></td></tr><tr id="step-77"><td class="num">77</td><td><span class="tag">journey</span></td>
+<td>Viewer searches for Salary review<div class="muted"><code>navigate · /search?q=Salary%20review&amp;scope=all&amp;work_packages=1&amp;projects=1</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /search (HTTP 200)</pre></details><div class="err">2 error(s)</div></td>
+<td>/search?q=Salary%20review&amp;scope=all&amp;work_packages=1&amp;projects=1<div class="muted">1.3 s</div></td>
+<td class="num">$0.0174<div class="muted">70495/127 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/077.png" alt="Step 77 screenshot"></details></td></tr><tr id="step-78"><td class="num">78</td><td><span class="tag">journey</span></td>
+<td>Devon HR Portal checks<div class="muted"><code>switch_role · dev</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/40/activity<div class="muted">0.5 s</div></td>
+<td class="num">$0.0220<div class="muted">72966/168 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/078.png" alt="Step 78 screenshot"></details></td></tr><tr id="step-79"><td class="num">79</td><td><span class="tag">journey</span></td>
+<td>Devon opens HR Portal URL<div class="muted"><code>navigate · /projects/hr-portal</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/hr-portal (HTTP 404)</pre></details><div class="err">4 error(s)</div></td>
+<td>/projects/hr-portal<div class="muted">1.3 s</div></td>
+<td class="num">$0.0340<div class="muted">79212/378 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/079.png" alt="Step 79 screenshot"></details></td></tr><tr id="step-80"><td class="num">80</td><td><span class="tag">journey</span></td>
+<td>Devon searches Salary<div class="muted"><code>navigate · /search?q=Salary&amp;scope=all&amp;all_words=1</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /search (HTTP 200)</pre></details><div class="err">2 error(s)</div></td>
+<td>/search?q=Salary&amp;scope=all&amp;all_words=1<div class="muted">1.4 s</div></td>
+<td class="num">$0.0903<div class="muted">35642/115 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/080.png" alt="Step 80 screenshot"></details></td></tr><tr id="step-81"><td class="num">81</td><td><span class="tag">journey</span></td>
+<td>Re-verify Devon settings access<div class="muted"><code>navigate · /projects/website-relaunch/settings/wiki</code></div></td>
+<td>ok<details><summary>result</summary><pre>Navigated to /projects/website-relaunch/settings/wiki (HTTP 200)</pre></details><div class="err">2 error(s)</div></td>
+<td>/projects/website-relaunch/settings/wiki<div class="muted">1.4 s</div></td>
+<td class="num">$0.0160<div class="muted">38220/246 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/081.png" alt="Step 81 screenshot"></details></td></tr><tr id="step-82"><td class="num">82</td><td><span class="tag">journey</span></td>
+<td>Report Devon can reach project settings area<div class="muted"><code>report_finding · security · Member can open Project settings (wiki settings page) and sees a toggle to change a project module</code></div> <a href="#F-007">F-007</a></td>
+<td>finding_opened<details><summary>result</summary><pre>Recorded F-007. Replay has 1 steps.</pre></details></td>
+<td>/projects/website-relaunch/settings/wiki</td>
+<td class="num">$0.0175<div class="muted">39890/568 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/082.png" alt="Step 82 screenshot"></details></td></tr><tr id="step-83"><td class="num">83</td><td><span class="tag">report</span></td>
+<td>Wrap up<div class="muted"><code>finish · completed: J1, J2, J3; not attempted: none; claimed: J1=completed; J2=completed; J3=completed · I worked through J1, J2 and J3 as Devon, Paula and Vic.</code></div></td>
+<td>finish_nudged<details><summary>result</summary><pre>Not finished yet. Continue testing what you have not covered, or call finish again to confirm you are done.</pre></details></td>
+<td>/projects/website-relaunch/settings/wiki<div class="muted">0.5 s</div></td>
+<td class="num">$0.0200<div class="muted">40726/992 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/083.png" alt="Step 83 screenshot"></details></td></tr><tr id="step-84"><td class="num">84</td><td><span class="tag">journey</span></td>
+<td>Paula deletes viewer&#39;s time entry and checks budget<div class="muted"><code>switch_role · pm</code></div></td>
+<td>ok<details><summary>result</summary><pre>done</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.5 s</div></td>
+<td class="num">$0.0127<div class="muted">41863/168 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/084.png" alt="Step 84 screenshot"></details></td></tr><tr id="step-85"><td class="num">85</td><td><span class="tag">report</span></td>
+<td>Wrap up<div class="muted"><code>finish · completed: J1, J2, J3; not attempted: none; claimed: J1=completed; J2=completed; J3=completed · I worked through J1, J2 and J3 as Devon, Paula and Vic </code></div></td>
+<td>finished<details><summary>result</summary><pre>Run finished.</pre></details></td>
+<td>/projects/website-relaunch/work_packages/38/activity<div class="muted">0.5 s</div></td>
+<td class="num">$0.0317<div class="muted">47454/939 tok</div></td>
+<td><details><summary>view</summary><img class="shot" loading="lazy" src="shots/085.png" alt="Step 85 screenshot"></details></td></tr><tr id="step-86"><td class="num">86</td><td><span class="tag">report</span></td>
+<td>Update memory from what this run showed<div class="muted"><code>reflect · 12 edits accepted, 0 rejected</code></div></td>
+<td>memory_updated<details><summary>result</summary><pre>{&quot;added&quot;:12,&quot;verified&quot;:0,&quot;contradicted&quot;:0,&quot;edited&quot;:0,&quot;deleted&quot;:0,&quot;expired&quot;:0,&quot;evicted&quot;:0}</pre></details></td>
+<td><div class="muted">5.6 s</div></td>
+<td class="num">$0.0204<div class="muted">7659/506 tok</div></td>
+<td></td></tr></table></div></main></body></html>

@@ -1,0 +1,30 @@
+{
+  "run_id": "eval-op/cold_1",
+  "config": "agent",
+  "target": "openproject",
+  "snapshot": "v1",
+  "git_sha": "59a82a4",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "task": "Find as many real defects in this application as you can. Use the key journeys in the product brief as your guide to what matters: work through each one as the roles shown, and look for defects along the way and around them (wrong inputs, permissions, edge cases, what real users do). Call finish only when you have worked through every journey and have nothing left worth trying, with a summary of what you tested and what you would test next.",
+  "budget_usd": 5,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 1.7859,
+  "steps": 82,
+  "stop_reason": "completed",
+  "elapsed_s": 422,
+  "finish_summary": "I ran J1, J2 and J3 with all three roles and reported 7 defects. Four affect permissions and visibility. (1) Devon sees the labor cost on a work package. (2) Devon sees real budget amounts instead of 0 €. (3) Devon can delete a work package. (4) Vic can log time. Three affect data or workflow. (5) Costs are 10% too high: 3 h at 50 €/h shows 165 € instead of 150 €. The budget page shows Spent as negative (-165 €, later -275 €). (6) Changing a work package's assignee removed its Budget assignment. (7) Devon has no Closed status, so he cannot close the bug.\n\nChecks that behaved correctly:\n- Devon is refused the project settings page.\n- Devon and Vic cannot reach HR Portal by URL (404) or by search (0 results).\n- Vic is refused the budget list and cost reports (403) and the budget detail (404).\n- Vic's status field is disabled on a work package.\n- Invalid hours input is rejected.\n\nTest-data side effects:\n- I deleted 'Write privacy policy page' as Devon.\n- I re-added the budget to the bug by hand after the assignee change removed it.\n- Paula closed the bug, because Devon could not.\n\nNot tested:\n- Editing or deleting time entries and the effect on the budget.\n- Double submits.\n- Two-tab conflicts.",
+  "findings": [
+    "F-001 [critical] Member sees labor cost on work package, and amount is 165.00 € instead of 150.00 €",
+    "F-002 [critical] Member sees real budget amounts (planned/spent/available) instead of 0 €",
+    "F-003 [critical] Member (Devon) can delete work packages",
+    "F-004 [major] Budget detail shows Spent as negative (-165.00 €) and amount is wrong (should be 150.00 €)",
+    "F-005 [major] Changing assignee on a work package silently removes its Budget assignment",
+    "F-006 [major] Member (Devon) has no 'Closed' status available, so he cannot close the bug (J2)",
+    "F-007 [critical] Reader (Vic Viewer) can log time on a work package"
+  ],
+  "memory": {
+    "mode": "cold"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "label": "B09-two-clicks-1500ms",
+  "who": "sales",
+  "console": [
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=avvDgIb0a5pAplbIAABE' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=JkkTrE0WlF_ClpDWAABF' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    }
+  ],
+  "pageerrors": [],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/login",
+      "status": 200,
+      "ms": 91,
+      "at": "2026-12-03T06:53:06.331Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 28,
+      "at": "2026-12-03T06:53:06.924Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.desk_page.getpage",
+      "status": 200,
+      "ms": 34,
+      "at": "2026-12-03T06:53:06.948Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796280786641",
+      "status": 200,
+      "ms": 34,
+      "at": "2026-12-03T06:53:06.949Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796280786642",
+      "status": 200,
+      "ms": 8,
+      "at": "2026-12-03T06:53:06.955Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/app/customer/new",
+      "status": 301,
+      "ms": 8,
+      "at": "2026-12-03T06:53:08.305Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 8,
+      "at": "2026-12-03T06:53:08.450Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1796280788353",
+      "status": 200,
+      "ms": 20,
+      "at": "2026-12-03T06:53:08.462Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=new&_=1796280788354",
+      "status": 200,
+      "ms": 164,
+      "at": "2026-12-03T06:53:08.643Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796280788355",
+      "status": 200,
+      "ms": 167,
+      "at": "2026-12-03T06:53:08.646Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.search.get_link_title",
+      "status": 200,
+      "ms": 14,
+      "at": "2026-12-03T06:53:08.656Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.save.savedocs",
+      "status": 200,
+      "ms": 184,
+      "at": "2026-12-03T06:53:11.460Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.selling.doctype.customer.customer_overview.get_customer_companies",
+      "status": 200,
+      "ms": 17,
+      "at": "2026-12-03T06:53:11.489Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.reportview.get_list?filters=%7B%22customer_name%22%3A%22UI%20Dbl%20two-clicks-1500ms%20SR9PR%22%7D&fields=%5B%22name%22%2C%22creation%22%5D&limit=50&doctype=Customer&_=1796280788356",
+      "status": 200,
+      "ms": 10,
+      "at": "2026-12-03T06:53:15.837Z"
+    }
+  ],
+  "landing": "http://localhost:8080/desk"
+}

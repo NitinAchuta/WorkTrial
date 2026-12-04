@@ -1,0 +1,32 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval-v2/cold_2",
+  "snapshot": "v2",
+  "verdicts": {
+    "F-001": {
+      "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of \"Permanently Submit\"",
+      "verdict": "seeded:B13",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Stock User can create and save a Payment Entry (Create menu and typed URL)",
+      "verdict": "seeded:B01",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended to 1 of 3 units",
+      "verdict": "seeded:B06",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Accounts User can create and save a Material Request",
+      "verdict": "seeded:B17",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Sales User can create and save a Sales Invoice (explicitly forbidden)",
+      "verdict": "seeded:B02",
+      "note": ""
+    }
+  }
+}

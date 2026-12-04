@@ -1,0 +1,239 @@
+{
+  "label": "J1-stock",
+  "who": "stock",
+  "console": [
+    {
+      "type": "warning",
+      "text": "WebSocket connection to 'ws://localhost:8080/socket.io/?EIO=4&transport=websocket&sid=_wsk-avpPNWpoXObAACX' failed: WebSocket is closed before the connection is established."
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    },
+    {
+      "type": "error",
+      "text": "Error connecting to socket.io: Invalid origin"
+    }
+  ],
+  "pageerrors": [],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/login",
+      "status": 200,
+      "ms": 95,
+      "at": "2026-12-03T07:16:01.502Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 28,
+      "at": "2026-12-03T07:16:02.077Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282161807",
+      "status": 200,
+      "ms": 7,
+      "at": "2026-12-03T07:16:02.077Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.desk_page.getpage",
+      "status": 200,
+      "ms": 35,
+      "at": "2026-12-03T07:16:02.102Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282161808",
+      "status": 200,
+      "ms": 10,
+      "at": "2026-12-03T07:16:02.109Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/app/sales-order/SAL-ORD-2026-00007",
+      "status": 301,
+      "ms": 9,
+      "at": "2026-12-03T07:16:03.629Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values",
+      "status": 200,
+      "ms": 9,
+      "at": "2026-12-03T07:16:03.777Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Sales%20Order&with_parent=1&_=1796282163674",
+      "status": 200,
+      "ms": 41,
+      "at": "2026-12-03T07:16:03.809Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1796282163676",
+      "status": 200,
+      "ms": 1,
+      "at": "2026-12-03T07:16:03.831Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=Sales%20Order&name=SAL-ORD-2026-00007&_=1796282163675",
+      "status": 200,
+      "ms": 233,
+      "at": "2026-12-03T07:16:04.063Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions_for_user",
+      "status": 200,
+      "ms": 8,
+      "at": "2026-12-03T07:16:04.070Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts",
+      "status": 200,
+      "ms": 13,
+      "at": "2026-12-03T07:16:04.075Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.controllers.taxes_and_totals.get_rounding_tax_settings",
+      "status": 200,
+      "ms": 13,
+      "at": "2026-12-03T07:16:04.075Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing",
+      "status": 200,
+      "ms": 87,
+      "at": "2026-12-03T07:16:04.149Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions_for_user",
+      "status": 200,
+      "ms": 12,
+      "at": "2026-12-03T07:16:04.161Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Cost%20Center&with_parent=1&_=1796282163677",
+      "status": 200,
+      "ms": 16,
+      "at": "2026-12-03T07:16:04.176Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.model.mapper.make_mapped_doc",
+      "status": 200,
+      "ms": 53,
+      "at": "2026-12-03T07:16:07.528Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.load.getdoctype?doctype=Delivery%20Note&with_parent=1&_=1796282163678",
+      "status": 200,
+      "ms": 98,
+      "at": "2026-12-03T07:16:07.625Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions_for_user",
+      "status": 200,
+      "ms": 10,
+      "at": "2026-12-03T07:16:07.824Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts",
+      "status": 200,
+      "ms": 15,
+      "at": "2026-12-03T07:16:07.830Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.controllers.taxes_and_totals.get_rounding_tax_settings",
+      "status": 200,
+      "ms": 16,
+      "at": "2026-12-03T07:16:07.831Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing",
+      "status": 200,
+      "ms": 24,
+      "at": "2026-12-03T07:16:07.839Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions_for_user",
+      "status": 200,
+      "ms": 57,
+      "at": "2026-12-03T07:16:07.895Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.setup.doctype.company.company.get_default_company_address",
+      "status": 200,
+      "ms": 14,
+      "at": "2026-12-03T07:16:07.909Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.stock.get_item_details.get_item_tax_info",
+      "status": 200,
+      "ms": 76,
+      "at": "2026-12-03T07:16:07.971Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.controllers.accounts_controller.get_default_taxes_and_charges",
+      "status": 200,
+      "ms": 11,
+      "at": "2026-12-03T07:16:07.983Z"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:8080/api/method/frappe.client.validate_link_and_fetch?txt=Finished%20Goods%20-%20TC&doctype=Warehouse&ignore_user_permissions=0&reference_doctype=Delivery%20Note&page_length=10&link_fieldname=set_warehouse&filters=%5B%5B%22Warehouse%22%2C%22company%22%2C%22in%22%2C%5B%22%22%2C%22Tes",
+      "status": 200,
+      "ms": 13,
+      "at": "2026-12-03T07:16:10.518Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/erpnext.stock.get_item_details.get_bin_details",
+      "status": 200,
+      "ms": 19,
+      "at": "2026-12-03T07:16:10.524Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.desk.form.save.savedocs",
+      "status": 200,
+      "ms": 293,
+      "at": "2026-12-03T07:16:12.465Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.client.delete",
+      "status": 200,
+      "ms": 143,
+      "at": "2026-12-03T07:16:15.252Z"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:8080/api/method/frappe.client.insert",
+      "status": 200,
+      "ms": 30,
+      "at": "2026-12-03T07:16:15.284Z"
+    }
+  ],
+  "landing": "http://localhost:8080/desk"
+}

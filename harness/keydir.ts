@@ -10,8 +10,11 @@ export function keyDir(path: string | undefined): string {
   const dir = resolve(path);
   const rel = relative(REPO_ROOT, dir);
   // Inside the repo = a relative path that doesn't climb out (on another drive, `relative` returns an absolute path).
-  if (rel === "" || (!rel.startsWith("..") && !isAbsolute(rel)))
-    throw new Error(`Refusing ${dir}: the answer key and triage files must live outside the repo (${REPO_ROOT}).`);
+  // The one exception is eval/ground-truth/, where the keys are shipped after the evaluation so the numbers can be
+  // reproduced. The agent's image excludes it (.dockerignore), and the agent only ever reads the product brief.
+  const shipped = rel.split(/[\\/]/).slice(0, 2).join("/") === "eval/ground-truth";
+  if (!shipped && (rel === "" || (!rel.startsWith("..") && !isAbsolute(rel))))
+    throw new Error(`Refusing ${dir}: the answer key and triage files must live outside the repo (${REPO_ROOT}) or in eval/ground-truth/.`);
   return dir;
 }
 

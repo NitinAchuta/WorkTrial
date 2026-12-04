@@ -1,0 +1,50 @@
+[
+  {
+    "mode": "single",
+    "count": 1,
+    "rows": [
+      "UI Fix single 53IU0"
+    ],
+    "pageerrors": [],
+    "msgs": []
+  },
+  {
+    "mode": "dblclick",
+    "count": 2,
+    "rows": [
+      "UI Fix dblclick 53IU0 - 1",
+      "UI Fix dblclick 53IU0"
+    ],
+    "pageerrors": [],
+    "msgs": []
+  },
+  {
+    "mode": "human-120ms",
+    "count": 2,
+    "rows": [
+      "UI Fix human-120ms 53IU0 - 1",
+      "UI Fix human-120ms 53IU0"
+    ],
+    "pageerrors": [],
+    "msgs": []
+  },
+  {
+    "mode": "two-clicks-300ms",
+    "count": 2,
+    "rows": [
+      "UI Fix two-clicks-300ms 53IU0 - 1",
+      "UI Fix two-clicks-300ms 53IU0"
+    ],
+    "pageerrors": [],
+    "msgs": []
+  },
+  {
+    "mode": "two-clicks-1500ms",
+    "count": 1,
+    "rows": [
+      "UI Fix two-clicks-1500ms 53IU0"
+    ],
+    "pageerrors": [],
+    "msgs": []
+  }
+]

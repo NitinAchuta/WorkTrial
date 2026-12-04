@@ -1,0 +1,88 @@
+{
+  "finding_id": "F-004",
+  "role": "stock",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/payment-entry/new"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Create",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delivery Note",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "link",
+        "name": "Stores - TC",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "combobox",
+        "name": "Warehouse",
+        "nth": 0
+      },
+      "text": "Finished Goods - TC",
+      "press_enter": false
+    },
+    {
+      "type": "press_key",
+      "key": "Control+s"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Yes",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/query-report/Stock%20Ledger"
+    },
+    {
+      "type": "navigate",
+      "path": "/desk/payment-entry/new"
+    }
+  ],
+  "check": {
+    "kind": "text_visible",
+    "text": "Not permitted"
+  },
+  "unreplayable_steps": []
+}

@@ -1,0 +1,42 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval-op/transfer_2",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Member (Devon) sees labour cost on work package and real budget amounts instead of 0 €",
+      "verdict": "seeded:P03",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Member can permanently delete work packages",
+      "verdict": "seeded:P02",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Changing a work package's assignee silently removes its Budget",
+      "verdict": "seeded:P06",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Member cannot set a bug to Closed (status list lacks Closed)",
+      "verdict": "seeded:P05",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Labour cost computed at 55 €/h instead of Devon's 50 €/h; budget spent/available wrong",
+      "verdict": "seeded:P04",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Reader (Vic Viewer) can log time on a work package",
+      "verdict": "seeded:P01",
+      "note": ""
+    },
+    "F-007": {
+      "title": "Member can open Project settings (wiki settings page) and sees a toggle to change a project module",
+      "verdict": "valid-unseeded",
+      "note": ""
+    }
+  }
+}

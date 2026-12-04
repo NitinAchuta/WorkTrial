@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-007",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/selling/sales-order"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/selling/sales-order"
+    }
+  ],
+  "check": {
+    "kind": "no_console_error",
+    "contains": "Cannot read properties of undefined (reading 'get_value')"
+  },
+  "unreplayable_steps": []
+}

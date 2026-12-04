@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-023",
+  "role": "accounts",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/banking"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/banking"
+    }
+  ],
+  "check": {
+    "kind": "no_failed_request",
+    "contains": "/api/method/frappe.translate.get_boot_translations"
+  },
+  "unreplayable_steps": []
+}

@@ -1,0 +1,16 @@
+{
+  "onloadSrc": "function (listview) {\n    if (so_list_onload) so_list_onload(listview);\n    setTimeout(() => {\n        const status = listview.page.fields_dict.delivery_status.get_value();\n        listview.page.set_indicator(status);\n    }, 300);\n}",
+  "indicator": "",
+  "pageIndicator": "",
+  "ds": "",
+  "afterFilter": {
+    "url": "http://localhost:8080/desk/selling/sales-order?customer=Test+Customer&delivery_status=Not+Delivered",
+    "rows": 1
+  },
+  "afterReload": {
+    "pageIndicator": "Not Delivered",
+    "rows": 1
+  },
+  "pageerrors": [],
+  "console": []
+}

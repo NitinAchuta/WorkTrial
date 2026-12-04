@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-008",
+  "role": "sales",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/selling/pos-settings/POS%20Settings"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/desk/selling/pos-settings/POS%20Settings"
+    }
+  ],
+  "check": {
+    "kind": "no_axe_violation",
+    "rule": "link-in-text-block"
+  },
+  "unreplayable_steps": []
+}

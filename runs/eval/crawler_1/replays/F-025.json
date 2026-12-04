@@ -1,0 +1,21 @@
+{
+  "finding_id": "F-025",
+  "role": "accounts",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/banking"
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/banking"
+    }
+  ],
+  "check": {
+    "kind": "no_axe_violation",
+    "rule": "link-name"
+  },
+  "unreplayable_steps": []
+}

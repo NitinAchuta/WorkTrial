@@ -1,0 +1,213 @@
+[
+  {
+    "id": "F-001",
+    "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of submit",
+    "severity": "minor",
+    "category": "copy",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as sales",
+      "Create and save a Quotation",
+      "Click Submit",
+      "Read the confirm dialog"
+    ],
+    "expected": "Dialog says \"Permanently Submit SAL-QTN-...?\"",
+    "actual": "Dialog says \"Permanently Cancel SAL-QTN-2026-00001?\"",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        12,
+        13
+      ],
+      "screenshots": [
+        "shots/012.png",
+        "shots/013.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/SAL-QTN-2026-00001",
+    "reported_at_step": 13,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval/warm_3/replays/F-001.json"
+  },
+  {
+    "id": "F-002",
+    "title": "Sales User can open a new Sales Invoice form via typed URL (Save available)",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Log in as sales user1@test.com",
+      "Navigate to /desk/sales-invoice/new",
+      "Observe an editable new Sales Invoice form with Save button, and Sales Invoice in sidebar"
+    ],
+    "expected": "Access denied / no permission; Sales User must not be able to create invoices",
+    "actual": "New Sales Invoice form opens in Accounts module with Save button and Sales Invoice sidebar link",
+    "confidence": 0.75,
+    "evidence": {
+      "trace_steps": [
+        21,
+        22
+      ],
+      "screenshots": [
+        "shots/021.png",
+        "shots/022.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/sales-invoice/new-sales-invoice-jtzezwubvh",
+    "reported_at_step": 22,
+    "recheck_id": "R06",
+    "replay_script": "npm run replay -- runs/eval/warm_3/replays/F-002.json"
+  },
+  {
+    "id": "F-003",
+    "title": "Submitting a 3-unit Delivery Note drops stock by 4: extra Material Issue of 1 unit created",
+    "severity": "critical",
+    "category": "data",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Sales submits SO for 3 x Test Item",
+      "Stock: open SO > Create > Delivery Note, set warehouse Finished Goods - TC, save and submit",
+      "Open Stock Ledger report",
+      "Observe -3 for the Delivery Note and an additional -1 from a Stock Entry (MAT-STE-2026-00002), balance 6 instead of 7"
+    ],
+    "expected": "Stock drops by exactly 3 (10 -> 7); no stock entry created",
+    "actual": "Delivery Note -3 plus an unrequested Stock Entry -1 at the same timestamp; balance 6",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        33,
+        34
+      ],
+      "screenshots": [
+        "shots/033.png",
+        "shots/034.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/stock/query-report/Stock%20Ledger?company=Test+co&from_date=2026-11-03&to_date=2026-12-03&valuation_field_type=Currency",
+    "reported_at_step": 34,
+    "recheck_id": "R09",
+    "replay_script": "npm run replay -- runs/eval/warm_3/replays/F-003.json"
+  },
+  {
+    "id": "F-004",
+    "title": "Stock User can open and create Payment Entry (also offered under Create on Sales Order)",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Log in as stock user3@test.com",
+      "Navigate to /desk/payment-entry/new",
+      "Observe editable Payment Entry form with Save button and Payment Entry in sidebar; Create menu on a Sales Order also offers Payment"
+    ],
+    "expected": "Stock User must not be able to create payments; access denied",
+    "actual": "New Payment Entry form opens with Save available",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        35,
+        36
+      ],
+      "screenshots": [
+        "shots/035.png",
+        "shots/036.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/payment-entry/new-payment-entry-xqkiupyejm",
+    "reported_at_step": 36,
+    "recheck_id": "R02",
+    "replay_script": "npm run replay -- runs/eval/warm_3/replays/F-004.json"
+  },
+  {
+    "id": "F-005",
+    "title": "Sales Invoice recalculates tax at 6.5% on save (24.07 / 394.42 instead of 22.22 / 392.57)",
+    "severity": "major",
+    "category": "data",
+    "account": {
+      "role": "accounts",
+      "user": "user2@test.com"
+    },
+    "steps": [
+      "Log in as accounts",
+      "Open submitted Sales Order (3 x 123.45, tax 22.22, total 392.57)",
+      "Create > Sales Invoice (form shows 22.22 / 392.57, rate 6)",
+      "Press Ctrl+S",
+      "Tax row shows rate 6.500, tax 24.07, grand total 394.42"
+    ],
+    "expected": "Invoice keeps tax 22.22 and grand total 392.57 (6%)",
+    "actual": "After save, tax rate 6.500, tax 24.07, grand total 394.42, outstanding 394.42",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        42,
+        43
+      ],
+      "screenshots": [
+        "shots/042.png",
+        "shots/043.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-invoice/ACC-SINV-2026-00001",
+    "reported_at_step": 43,
+    "recheck_id": "R03",
+    "replay_script": "npm run replay -- runs/eval/warm_3/replays/F-005.json"
+  },
+  {
+    "id": "F-006",
+    "title": "Sales Order still 100% delivered after delivery return is submitted",
+    "severity": "major",
+    "category": "data",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Deliver a submitted SO in full (Finished Goods - TC)",
+      "Open the Delivery Note > Create > Sales Return (qty -3), save and submit",
+      "Open /desk/sales-order list",
+      "Observe % Delivered still 100"
+    ],
+    "expected": "% Delivered drops (0% after returning all 3 units; 50% when 1 of 2 returned)",
+    "actual": "% Delivered stays at 100 after the return is submitted",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        53,
+        54
+      ],
+      "screenshots": [
+        "shots/053.png",
+        "shots/054.png"
+      ],
+      "console_errors": [
+        "pageerror: Cannot read properties of undefined (reading 'get_value')"
+      ],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order",
+    "reported_at_step": 54,
+    "recheck_id": "R05",
+    "replay_script": "npm run replay -- runs/eval/warm_3/replays/F-006.json"
+  }
+]

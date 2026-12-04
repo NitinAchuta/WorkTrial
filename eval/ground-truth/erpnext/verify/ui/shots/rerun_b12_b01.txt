@@ -1,0 +1,86 @@
+{
+  "landing": "http://localhost:8080/desk",
+  "sidebar": [
+    "Stock -> null",
+    "Search -> null",
+    "Notification -> null",
+    "Home -> /desk/stock",
+    "Dashboard -> /desk/stock/dashboard-view/Stock",
+    "Item -> /desk/stock/item",
+    "Warehouse -> /desk/stock/warehouse",
+    "Material Request -> /desk/stock/material-request",
+    "Stock Entry -> /desk/stock/stock-entry",
+    "Purchase Receipt -> /desk/stock/purchase-receipt",
+    "Delivery Note -> /desk/stock/delivery-note",
+    "Reports -> null",
+    "Stock Ledger -> /desk/stock/query-report/Stock Ledger",
+    "Stock Balance -> /desk/stock/query-report/Stock Balance",
+    "Stock Projected Qty -> /desk/stock/query-report/Stock Projected Qty",
+    "Stock Ageing -> /desk/stock/query-report/Stock Ageing",
+    "Stock Analytics -> /desk/stock/query-report/Stock Analytics",
+    "Tools -> null",
+    "Pick List -> /desk/stock/pick-list",
+    "Packing Slip -> /desk/stock/packing-slip",
+    "Serial & Batch -> null",
+    "Serial No -> /desk/stock/serial-no",
+    "Serial and Batch Bundle -> /desk/stock/serial-and-batch-bundle",
+    "Setup -> null",
+    "Item Group -> /desk/stock/item-group",
+    "Brand -> /desk/stock/brand",
+    "Unit of Measure (UOM) -> /desk/stock/uom",
+    "Inventory Dimension -> /desk/stock/inventory-dimension",
+    "SU\n\t\t\t\n\t\t                                Stock User                         user3@test.com -> null"
+  ],
+  "stockUrl": "http://localhost:8080/desk/stock",
+  "deliveriesCount": 1,
+  "shortcuts": [
+    "Deliveries"
+  ],
+  "openedNewTab": true,
+  "afterClickUrl": "http://localhost:8080/delivery-notes",
+  "afterClickNavStatus": null,
+  "afterClickText": "Page not found\nBack to Home",
+  "B12_pageerrors": [],
+  "searchVisible": false,
+  "searchOptions": [
+    "Payment Entry List",
+    "New Payment Entry",
+    "Search for Payment Entry ↵"
+  ],
+  "B01cust": "UI PE Cust Q5VRX",
+  "B01": {
+    "url": "http://localhost:8080/desk/accounts/payment-entry/new-payment-entry-bsowuavjcy",
+    "isForm": true,
+    "fill1": [],
+    "preSaveModal": [
+      "No permission for Bank Account"
+    ],
+    "afterSave": {
+      "name": "ACC-PAY-2026-00003",
+      "docstatus": 0,
+      "primary": "Submitting...Submit",
+      "msg": "",
+      "paid_to": "11111 - Cash on Hand - TC",
+      "paid_from": "11210 - Accounts Receivable - TC"
+    },
+    "submitDialog": "Permanently Cancel ACC-PAY-2026-00003?",
+    "afterSubmit": {
+      "name": "ACC-PAY-2026-00003",
+      "docstatus": 1,
+      "status": "Submitted",
+      "paid": 1,
+      "owner": "user3@test.com",
+      "msg": ""
+    },
+    "pageerrors": [],
+    "errors": [
+      {
+        "method": "POST",
+        "url": "http://localhost:8080/api/method/frappe.client.get_value",
+        "status": 403,
+        "ms": 16,
+        "at": "2026-12-03T07:08:24.896Z"
+      }
+    ]
+  }
+}

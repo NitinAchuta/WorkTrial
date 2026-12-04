@@ -1,0 +1,118 @@
+{
+  "tag": "O8UHF",
+  "B09": [
+    {
+      "mode": "dblclick",
+      "cname": "UI Dbl dblclick O8UHF",
+      "mousedowns": [
+        {
+          "t": 3604,
+          "disabled": false,
+          "is_new": 1,
+          "customer_name": "UI Dbl dblclick O8UHF"
+        }
+      ],
+      "url": "http://localhost:8080/desk/selling/customer/UI%20Dbl%20dblclick%20O8UHF#overview_tab",
+      "formName": "UI Dbl dblclick O8UHF",
+      "count": 1,
+      "rows": [
+        {
+          "name": "UI Dbl dblclick O8UHF",
+          "creation": "2026-12-03 00:54:24.404258"
+        }
+      ],
+      "inserts": [
+        "POST /api/method/frappe.desk.form.save.savedocs 200 190ms"
+      ],
+      "pageerrors": [],
+      "alerts": []
+    },
+    {
+      "mode": "dblclick",
+      "cname": "UI Dbl dblclick O8UHF",
+      "mousedowns": [
+        {
+          "t": 3626,
+          "disabled": false,
+          "is_new": 1,
+          "customer_name": "UI Dbl dblclick O8UHF"
+        }
+      ],
+      "url": "http://localhost:8080/desk/selling/customer/UI%20Dbl%20dblclick%20O8UHF%20-%201#overview_tab",
+      "formName": "UI Dbl dblclick O8UHF - 1",
+      "count": 2,
+      "rows": [
+        {
+          "name": "UI Dbl dblclick O8UHF - 1",
+          "creation": "2026-12-03 00:54:33.686038"
+        },
+        {
+          "name": "UI Dbl dblclick O8UHF",
+          "creation": "2026-12-03 00:54:24.404258"
+        }
+      ],
+      "inserts": [
+        "POST /api/method/frappe.desk.form.save.savedocs 200 195ms"
+      ],
+      "pageerrors": [],
+      "alerts": []
+    },
+    {
+      "mode": "two-clicks-300ms",
+      "cname": "UI Dbl two-clicks-300ms O8UHF",
+      "mousedowns": [
+        {
+          "t": 3870,
+          "disabled": false,
+          "is_new": 1,
+          "customer_name": "UI Dbl two-clicks-300ms O8UHF"
+        },
+        {
+          "t": 4199,
+          "disabled": false,
+          "customer_name": "UI Dbl two-clicks-300ms O8UHF"
+        }
+      ],
+      "url": "http://localhost:8080/desk/selling/customer/UI%20Dbl%20two-clicks-300ms%20O8UHF#overview_tab",
+      "formName": "UI Dbl two-clicks-300ms O8UHF",
+      "count": 1,
+      "rows": [
+        {
+          "name": "UI Dbl two-clicks-300ms O8UHF",
+          "creation": "2026-12-03 00:54:43.286870"
+        }
+      ],
+      "inserts": [
+        "POST /api/method/frappe.desk.form.save.savedocs 200 192ms"
+      ],
+      "pageerrors": [],
+      "alerts": []
+    },
+    {
+      "mode": "single",
+      "cname": "UI Dbl single O8UHF",
+      "mousedowns": [
+        {
+          "t": 3546,
+          "disabled": false,
+          "is_new": 1,
+          "customer_name": "UI Dbl single O8UHF"
+        }
+      ],
+      "url": "http://localhost:8080/desk/selling/customer/UI%20Dbl%20single%20O8UHF#overview_tab",
+      "formName": "UI Dbl single O8UHF",
+      "count": 1,
+      "rows": [
+        {
+          "name": "UI Dbl single O8UHF",
+          "creation": "2026-12-03 00:54:52.703667"
+        }
+      ],
+      "inserts": [
+        "POST /api/method/frappe.desk.form.save.savedocs 200 180ms"
+      ],
+      "pageerrors": [],
+      "alerts": []
+    }
+  ]
+}

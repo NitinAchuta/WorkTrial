@@ -1,0 +1,213 @@
+[
+  {
+    "id": "F-001",
+    "title": "Submit confirmation dialog says \"Permanently Cancel\" instead of submit",
+    "severity": "minor",
+    "category": "copy",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as sales",
+      "Create quotation for Test Customer, 3 x Test Item at 123.45, save",
+      "Click Submit",
+      "Read dialog"
+    ],
+    "expected": "Dialog says \"Permanently Submit SAL-QTN-...?\"",
+    "actual": "Dialog says \"Permanently Cancel SAL-QTN-2026-00001?\"",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        13,
+        14
+      ],
+      "screenshots": [
+        "shots/013.png",
+        "shots/014.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation/SAL-QTN-2026-00001",
+    "reported_at_step": 14,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/warm_1/replays/F-001.json"
+  },
+  {
+    "id": "F-002",
+    "title": "Stock User can create and save a Payment Entry",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as stock user",
+      "Open submitted Sales Order",
+      "Create > Payment",
+      "Enter Cheque/Reference No, Ctrl+S"
+    ],
+    "expected": "Stock User cannot create payments (menu option absent / save refused)",
+    "actual": "Payment Entry ACC-PAY-2026-00001 saved as Draft by Stock User",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        25,
+        28,
+        29
+      ],
+      "screenshots": [
+        "shots/025.png",
+        "shots/028.png",
+        "shots/029.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/payment-entry/ACC-PAY-2026-00001",
+    "reported_at_step": 29,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/warm_1/replays/F-002.json"
+  },
+  {
+    "id": "F-003",
+    "title": "Submitting a 3-unit Delivery Note drops stock by 4: extra Material Issue of 1 unit created",
+    "severity": "critical",
+    "category": "data",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Login as stock",
+      "Open submitted SO for 3 x Test Item, Create > Delivery Note",
+      "Set warehouse Finished Goods - TC, save, submit",
+      "Open Stock Ledger report"
+    ],
+    "expected": "Single ledger entry -3 for the Delivery Note; balance 7",
+    "actual": "Ledger shows DN -3 (balance 7) plus an additional Stock Entry MAT-STE-2026-00002 with -1 (balance 6), unrequested Material Issue",
+    "confidence": 0.9,
+    "evidence": {
+      "trace_steps": [
+        39,
+        40
+      ],
+      "screenshots": [
+        "shots/039.png",
+        "shots/040.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/stock/query-report/Stock%20Ledger?company=Test+co&from_date=2026-11-03&to_date=2026-12-03&valuation_field_type=Currency",
+    "reported_at_step": 40,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/warm_1/replays/F-003.json"
+  },
+  {
+    "id": "F-004",
+    "title": "Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order cancelled and amended to 1 of 3 units",
+    "severity": "major",
+    "category": "functional",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as sales",
+      "Create and submit quotation for 3 x Test Item @123.45",
+      "Create Sales Order from it, delivery date, save, submit",
+      "Cancel the SO, Amend, set qty 1, save, submit",
+      "Open Quotation list"
+    ],
+    "expected": "Quotation status Partially Ordered (1 of 3 units ordered)",
+    "actual": "Quotation SAL-QTN-2026-00002 status is Ordered",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        84,
+        85
+      ],
+      "screenshots": [
+        "shots/084.png",
+        "shots/085.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/quotation",
+    "reported_at_step": 85,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/warm_1/replays/F-004.json"
+  },
+  {
+    "id": "F-005",
+    "title": "Sales User can open a new Sales Invoice form (Save available) and sees Accounts sidebar with Sales Invoice",
+    "severity": "major",
+    "category": "security",
+    "account": {
+      "role": "sales",
+      "user": "user1@test.com"
+    },
+    "steps": [
+      "Login as sales",
+      "Navigate to /desk/sales-invoice/new"
+    ],
+    "expected": "Access denied / no new invoice form for Sales User (cannot create invoices)",
+    "actual": "Blank New Sales Invoice form opens with Save button, Accounts sidebar with Sales Invoice link",
+    "confidence": 0.8,
+    "evidence": {
+      "trace_steps": [
+        86,
+        87
+      ],
+      "screenshots": [
+        "shots/086.png",
+        "shots/087.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/accounts/sales-invoice/new-sales-invoice-ekmxgvwkim",
+    "reported_at_step": 87,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/warm_1/replays/F-005.json"
+  },
+  {
+    "id": "F-006",
+    "title": "Sales Order still 100% / Fully Delivered after a delivery return is submitted",
+    "severity": "major",
+    "category": "data",
+    "account": {
+      "role": "stock",
+      "user": "user3@test.com"
+    },
+    "steps": [
+      "Sales creates SO for 1 x Test Item and submits",
+      "Login as stock, Create > Delivery Note from SO (warehouse Finished Goods - TC), submit",
+      "On the DN, Create > Sales Return (qty -1), save, submit",
+      "Open Sales Order report view /desk/sales-order/view/report"
+    ],
+    "expected": "Order % Delivered drops (0% after returning the only unit; for 2 of 1 returned, 50%); Delivery Status not Fully Delivered",
+    "actual": "SAL-ORD-2026-00003 still shows % Delivered 100%, Delivery Status Fully Delivered after return DN submitted",
+    "confidence": 0.85,
+    "evidence": {
+      "trace_steps": [
+        112,
+        113
+      ],
+      "screenshots": [
+        "shots/112.png",
+        "shots/113.png"
+      ],
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "url": "/desk/selling/sales-order/view/report",
+    "reported_at_step": 113,
+    "recheck_id": null,
+    "replay_script": "npm run replay -- runs/eval-v2/warm_1/replays/F-006.json"
+  }
+]

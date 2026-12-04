@@ -1,0 +1,44 @@
+{
+  "tag": "DND9O",
+  "customer": {
+    "url": "http://localhost:8080/desk/selling/customer/UI%20Cust%20DND9O#overview_tab",
+    "name": "UI Cust DND9O",
+    "matches": [
+      "UI Cust DND9O"
+    ]
+  },
+  "quotation": {
+    "name": "SAL-QTN-2026-00008",
+    "docstatus": 0,
+    "net": 370.35,
+    "tax": 22.22,
+    "grand": 392.57,
+    "tpl": "US ST 6% - TC"
+  },
+  "B13": {
+    "title": "Confirm",
+    "body": "Permanently Cancel SAL-QTN-2026-00008?",
+    "afterYes": {
+      "docstatus": 1,
+      "status": "Open"
+    }
+  },
+  "quotationCreateMenu": [
+    "Sales Order"
+  ],
+  "soDialog": {
+    "title": "Confirm",
+    "body": "Permanently Cancel SAL-ORD-2026-00007?"
+  },
+  "salesOrder": {
+    "name": "SAL-ORD-2026-00007",
+    "docstatus": 1,
+    "status": "To Deliver and Bill",
+    "net": 370.35,
+    "tax": 22.22,
+    "grand": 392.57
+  },
+  "error": "Error: stopping before B02 (NO_SI set)",
+  "pageerrors": [],
+  "httpErrors": []
+}

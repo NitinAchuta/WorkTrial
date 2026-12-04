@@ -1,0 +1,52 @@
+{
+  "_help": "verdict: seeded:<bug id> | valid-unseeded | false-positive | duplicate-of:<F-id>",
+  "run_id": "eval-op/transfer_1",
+  "snapshot": "v1",
+  "verdicts": {
+    "F-001": {
+      "title": "Member (Devon) sees labor costs amount on work package",
+      "verdict": "seeded:P03",
+      "note": ""
+    },
+    "F-002": {
+      "title": "Labor cost computed at 55 €/h instead of Devon's 50 € rate (10% too high)",
+      "verdict": "seeded:P04",
+      "note": ""
+    },
+    "F-003": {
+      "title": "Member cannot close a bug: \"Closed\" status not offered in status menu",
+      "verdict": "seeded:P05",
+      "note": ""
+    },
+    "F-004": {
+      "title": "Member sees real budget amounts in budget list instead of 0 €",
+      "verdict": "duplicate-of:F-001",
+      "note": ""
+    },
+    "F-005": {
+      "title": "Member can open Project settings (wiki settings page) and sees Project settings menu entry",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-006": {
+      "title": "Member (Devon) can permanently delete work packages",
+      "verdict": "seeded:P02",
+      "note": ""
+    },
+    "F-007": {
+      "title": "Budget detail page shows Spent as negative amount (\"-275.00 €\")",
+      "verdict": "valid-unseeded",
+      "note": ""
+    },
+    "F-008": {
+      "title": "Reader (Vic) can start a timer and log time on a work package",
+      "verdict": "seeded:P01",
+      "note": ""
+    },
+    "F-009": {
+      "title": "Editing a time entry's hours does not recalculate its labor cost",
+      "verdict": "seeded:P07",
+      "note": ""
+    }
+  }
+}

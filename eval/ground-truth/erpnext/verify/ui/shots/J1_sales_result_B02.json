@@ -1,0 +1,7 @@
+{"note": "Transcribed from j1_sales.js console output of run tag BQ9MY (file was later overwritten by the NO_SI run)",
+ "customer": "UI Cust BQ9MY", "quotation": "SAL-QTN-2026-00007", "B13_dialog": "Permanently Cancel SAL-QTN-2026-00007?", "B13_afterYes": {"docstatus": 1, "status": "Open"},
+ "salesOrder": {"name": "SAL-ORD-2026-00006", "docstatus": 1, "status": "To Deliver and Bill", "grand": 392.57},
+ "B02": {"soCreateMenu": ["Delivery Note", "Sales Invoice"], "salesInvoiceOffered": true,
+   "afterSave": {"name": "ACC-SINV-2026-00005", "docstatus": 0, "net": 370.35, "tax": 24.07, "grand": 394.42, "update_stock": 0},
+   "dialog": "Permanently Cancel ACC-SINV-2026-00005?", "afterSubmit": {"docstatus": 1, "status": "Unpaid", "outstanding": 394.42}},
+ "pageerrors": [], "httpErrors": []}

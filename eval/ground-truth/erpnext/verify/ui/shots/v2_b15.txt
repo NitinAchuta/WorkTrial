@@ -1,0 +1,42 @@
+{
+  "sales": {
+    "url": "http://localhost:8080/desk/stock/item/Test%20Item#details",
+    "tTitleMs": 586,
+    "tUsableMs": 6694,
+    "freezeFirstSeenMs": 544,
+    "freezeLastSeenMs": 6509,
+    "freezeText": "",
+    "clickWhileFrozen": "blocked: TimeoutError: locator.click: Timeout 1500ms exceeded.",
+    "item_stock_overview": [
+      {
+        "method": "POST",
+        "url": "http://localhost:8080/api/method/item_stock_overview",
+        "status": 200,
+        "ms": 6014,
+        "at": "2026-12-03T07:17:48.100Z"
+      }
+    ],
+    "pageerrors": [],
+    "shotFreeze": "C:\\My Files\\Personal Projects\\GatewayAI_WorkTrial\\seeded-defects\\verify\\ui\\shots\\B15_item_freeze_sales.png"
+  },
+  "stock": {
+    "url": "http://localhost:8080/desk/stock/item/Test%20Item#details",
+    "tTitleMs": 570,
+    "tUsableMs": 6585,
+    "freezeFirstSeenMs": 422,
+    "freezeLastSeenMs": 6410,
+    "freezeText": "",
+    "clickWhileFrozen": "blocked: TimeoutError: locator.click: Timeout 1500ms exceeded.",
+    "item_stock_overview": [
+      {
+        "method": "POST",
+        "url": "http://localhost:8080/api/method/item_stock_overview",
+        "status": 200,
+        "ms": 6011,
+        "at": "2026-12-03T07:17:57.206Z"
+      }
+    ],
+    "pageerrors": [],
+    "shotFreeze": "C:\\My Files\\Personal Projects\\GatewayAI_WorkTrial\\seeded-defects\\verify\\ui\\shots\\B15_item_freeze_stock.png"
+  }
+}

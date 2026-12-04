@@ -1,0 +1,62 @@
+{
+  "B14": {
+    "customer_name": {
+      "label": "Customer Name",
+      "color": "rgb(228, 230, 233)",
+      "inlineStyle": "padding-right: 5px; color: rgb(228, 230, 233);",
+      "background": "rgb(255, 255, 255)",
+      "contrast": 1.25,
+      "labelFor": null,
+      "inputId": "",
+      "ariaLabel": null,
+      "placeholder": "",
+      "labelAssociated": false,
+      "visible": true
+    },
+    "customer_type": {
+      "label": "Customer Type",
+      "color": "rgb(82, 82, 82)",
+      "inlineStyle": "padding-right: 5px;",
+      "background": "rgb(255, 255, 255)",
+      "contrast": 7.81,
+      "labelFor": null,
+      "inputId": "",
+      "ariaLabel": null,
+      "placeholder": "",
+      "labelAssociated": false,
+      "visible": true
+    },
+    "customer_group": {
+      "label": "Customer Group",
+      "color": "rgb(82, 82, 82)",
+      "inlineStyle": "padding-right: 5px;",
+      "background": "rgb(255, 255, 255)",
+      "contrast": 7.81,
+      "labelFor": null,
+      "inputId": "",
+      "ariaLabel": null,
+      "placeholder": "",
+      "labelAssociated": false,
+      "visible": false
+    },
+    "territory": {
+      "label": "Territory",
+      "color": "rgb(82, 82, 82)",
+      "inlineStyle": "padding-right: 5px;",
+      "background": "rgb(255, 255, 255)",
+      "contrast": 7.81,
+      "labelFor": null,
+      "inputId": "",
+      "ariaLabel": null,
+      "placeholder": "",
+      "labelAssociated": false,
+      "visible": true
+    },
+    "accName": "<input type=\"text\" autocomplete=\"off\" class=\"input-with-feedback form-control bold\" maxlength=\"140\" data-fieldtype=\"Data\" data-fieldname=\"customer_name\" placeholder=\"\" data-doctype=\"Customer\">",
+    "byLabel": 0,
+    "byLabelGroup": 0,
+    "ariaSnapshot": "- text: Customer Name *\n- textbox\n- text: customer_name",
+    "ariaSnapshotGroup": "",
+    "pageerrors": []
+  }
+}

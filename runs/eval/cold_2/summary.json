@@ -1,0 +1,29 @@
+{
+  "run_id": "eval/cold_2",
+  "config": "agent",
+  "target": "erpnext",
+  "snapshot": "v1",
+  "git_sha": "8652502",
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "task": "Find as many real defects in this application as you can. Use the key journeys in the product brief as your guide to what matters: work through each one as the roles shown, and look for defects along the way and around them (wrong inputs, permissions, edge cases, what real users do). Call finish only when you have worked through every journey and have nothing left worth trying, with a summary of what you tested and what you would test next.",
+  "budget_usd": 5,
+  "time_cap_min": 25,
+  "max_steps": 150,
+  "spent_usd": 4.1576,
+  "steps": 150,
+  "stop_reason": "max_steps",
+  "elapsed_s": 544,
+  "finish_summary": null,
+  "findings": [
+    "F-001 [major] Submit confirmation dialog says \"Permanently Cancel\" instead of \"Submit\"",
+    "F-002 [critical] Sales Invoice saved with tax rate 6.5% (tax 24.07, grand total 394.42) instead of 6% (22.22 / 392.57)",
+    "F-003 [major] Quotation shows \"Ordered\" instead of \"Partially Ordered\" after order amended from 3 to 1 unit",
+    "F-004 [critical] Submitting a Delivery Note of 3 units also creates a stray Material Issue of 1 unit (stock drops by 4, not 3)",
+    "F-005 [major] Stock User can open a new Payment Entry form (and Create > Payment is offered on Sales Order)",
+    "F-006 [major] Sales Order stays 100% Delivered after a 1-of-2 unit delivery return"
+  ],
+  "memory": {
+    "mode": "cold"
+  }
+}

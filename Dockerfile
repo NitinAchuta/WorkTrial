@@ -19,4 +19,4 @@ ENV ERP_BASE_URL=http://localhost:8080 \
     OP_CONTAINER=worktrial-openproject
 
 ENTRYPOINT ["npx", "tsx", "harness/container-entry.ts"]
-CMD ["npx", "tsx", "harness/demo.ts"]
+CMD ["demo"]

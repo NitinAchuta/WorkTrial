@@ -1,0 +1,559 @@
+{
+  "finding_id": "F-007",
+  "role": "viewer",
+  "steps": [
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "1",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "fallback_steps": [
+    {
+      "type": "navigate",
+      "path": "/budgets/1"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "1",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    }
+  ],
+  "check": {
+    "kind": "text_absent",
+    "text": "Log time"
+  },
+  "unreplayable_steps": [],
+  "expect_title": "Task: Set up staging server (#38) | Website Relaunch | OpenProject",
+  "full_steps": [
+    {
+      "type": "login",
+      "role": "dev"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Close",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/projects"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/work_packages"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "abc",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "3",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/budgets"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/settings/general"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/hr-portal"
+    },
+    {
+      "type": "navigate",
+      "path": "/search?q=Salary&scope=all&work_packages=1&projects=1"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/39/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Delete",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "checkbox",
+        "name": "I confirm that the work package and all associated data will be deleted.",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Delete permanently",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "login",
+      "role": "pm"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    },
+    {
+      "type": "navigate",
+      "path": "/projects/website-relaunch/cost_reports"
+    },
+    {
+      "type": "navigate",
+      "path": "/users/6/rates"
+    },
+    {
+      "type": "navigate",
+      "path": "/budgets/1"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/40/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "span[aria-label=\"Assignee\\ No\\ value\\:\\ Edit\"]",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "div[aria-label=\"Options\\ List\"] div",
+        "text": "DD Devon Developer",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Confirmed",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "css": "span[aria-label=\"Budget\\ No\\ value\\:\\ Edit\"]",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Relaunch Budget",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "switch_role",
+      "role": "dev"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/40/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "In progress",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "2",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "combobox",
+        "name": "Search",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "option",
+        "name": "Development",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Add a comment. Type @ to notify people.",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Add a comment. Type @ to notify people.",
+        "nth": 0
+      },
+      "text": "Replaced hero image with sharp version",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Submit comment",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "press_key",
+      "key": "Escape"
+    },
+    {
+      "type": "switch_role",
+      "role": "pm"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Edit the status of the work package",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Closed",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "navigate",
+      "path": "/budgets/1"
+    },
+    {
+      "type": "login",
+      "role": "viewer"
+    },
+    {
+      "type": "navigate",
+      "path": "/budgets/1"
+    },
+    {
+      "type": "navigate",
+      "path": "/work_packages/38/activity"
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "More",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "menuitem",
+        "name": "Log time",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "type",
+      "locator": {
+        "role": "textbox",
+        "name": "Hours",
+        "nth": 0
+      },
+      "text": "1",
+      "press_enter": false
+    },
+    {
+      "type": "click",
+      "locator": {
+        "role": "button",
+        "name": "Log",
+        "nth": 0
+      },
+      "times": 1
+    },
+    {
+      "type": "switch_role",
+      "role": "pm"
+    },
+    {
+      "type": "reload"
+    },
+    {
+      "type": "switch_role",
+      "role": "viewer"
+    }
+  ]
+}
