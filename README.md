@@ -33,7 +33,7 @@ Sonnet 5.5, $5 and 25 minutes per run in every configuration; mean [min-max]; ev
 | Scripted crawler | 15% | 55% | 99% | 0% | $0 | $0 | 7.8 min |
 
 - **ERPNext v2** (4 defects fixed, 4 new), 2 runs each: warm **46%** recall vs cold 35%, replays 75% vs 45%. Warm re-checked the fixed tax defect from memory and correctly did not report it again.
-- **OpenProject** (second app), 2 runs each: transfer (generic lessons from ERPNext only) 75% recall vs cold 69%; precision 94% vs 100%. *Replay check still running.*
+- **OpenProject** (second app, 8 seeded defects), 2 runs each: transfer (only the 2 generic lessons from ERPNext) **75%** recall vs cold 69%, replays 69% vs 50%, but at higher cost ($2.13 vs $1.73 per run). One transfer run found a defect no cold run did; the ranges overlap, so carry-over is small.
 
 ![Recall vs cost per run](eval/results/recall_vs_cost.svg) ![Learning curve](eval/results/learning_curve.svg)
 

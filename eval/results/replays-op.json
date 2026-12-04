@@ -1,0 +1,242 @@
+{
+  "eval-op/cold_1/F-001": {
+    "spec_hash": "e74fc46b647690bb",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "full replay (15 steps): DEFECT PRESENT: expected \"165.00 €\" to be absent [short replay: step 1 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-op/cold_1/F-002": {
+    "spec_hash": "3521855533867d1f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"2,000 €\" to be absent"
+    }
+  },
+  "eval-op/cold_1/F-003": {
+    "spec_hash": "340386f9c50e9d2a",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Successfully deleted 1 work package.\" to be absent"
+    }
+  },
+  "eval-op/cold_1/F-004": {
+    "spec_hash": "b753881befef3785",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"-165.00 €\" to be absent)"
+    }
+  },
+  "eval-op/cold_1/F-005": {
+    "spec_hash": "68a5be36e83e3508",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"deleted (\" to be absent)"
+    }
+  },
+  "eval-op/cold_1/F-006": {
+    "spec_hash": "d39cdfc285592b91",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "full replay (54 steps): DEFECT PRESENT: expected \"Closed\" to be shown [short replay: step 1 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-op/cold_1/F-007": {
+    "spec_hash": "9f143b59175aa466",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Log time\" to be absent)"
+    }
+  },
+  "eval-op/cold_2/F-001": {
+    "spec_hash": "b7da06c9a6bfcef1",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"150.00 €\" to be shown"
+    }
+  },
+  "eval-op/cold_2/F-002": {
+    "spec_hash": "5ceabcb9499f9aaf",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"-165.00 €\" to be absent)"
+    }
+  },
+  "eval-op/cold_2/F-003": {
+    "spec_hash": "655e47fb2291b8ec",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"2,000 €\" to be absent)"
+    }
+  },
+  "eval-op/cold_2/F-004": {
+    "spec_hash": "1355c547522fb5fa",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Budget deleted\" to be absent)"
+    }
+  },
+  "eval-op/cold_2/F-005": {
+    "spec_hash": "ef84720ba18b36a9",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Spent time 2h\" to be absent)"
+    }
+  },
+  "eval-op/cold_2/F-006": {
+    "spec_hash": "000faf8066d8bc91",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Closed\" to be shown"
+    }
+  },
+  "eval-op/cold_2/F-007": {
+    "spec_hash": "08be187c2cd0c635",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Successfully deleted 1 work package.\" to be absent"
+    }
+  },
+  "eval-op/transfer_1/F-001": {
+    "spec_hash": "52059a8df8d54d3e",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Labor costs 165.00 €\" to be absent)"
+    }
+  },
+  "eval-op/transfer_1/F-002": {
+    "spec_hash": "f987aa192308d3a3",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"150.00 €\" to be shown"
+    }
+  },
+  "eval-op/transfer_1/F-003": {
+    "spec_hash": "041adc5a910fb59e",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Closed\" to be shown"
+    }
+  },
+  "eval-op/transfer_1/F-004": {
+    "spec_hash": "6d47e00b5a94ba81",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"2,000 €\" to be absent"
+    }
+  },
+  "eval-op/transfer_1/F-005": {
+    "spec_hash": "a6b9ebf6f53ff3d4",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Enable the OpenProject wiki for this project\" to be absent"
+    }
+  },
+  "eval-op/transfer_1/F-006": {
+    "spec_hash": "aefe32b014740ed4",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Write privacy policy page\" to be shown"
+    }
+  },
+  "eval-op/transfer_1/F-007": {
+    "spec_hash": "b5364655d9227bbd",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"-275.00 €\" to be absent)"
+    }
+  },
+  "eval-op/transfer_1/F-008": {
+    "spec_hash": "84f727752e1f937a",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Start new timer\" to be absent)"
+    }
+  },
+  "eval-op/transfer_1/F-009": {
+    "spec_hash": "65442611591748b0",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "full replay (70 steps): DEFECT PRESENT: expected \"165.00 €\" to be absent [short replay: step 7 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-op/transfer_2/F-001": {
+    "spec_hash": "6a5ea24910a1e127",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"165 €\" to be absent"
+    }
+  },
+  "eval-op/transfer_2/F-002": {
+    "spec_hash": "1aa1826e61fe9839",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "full replay (22 steps): DEFECT PRESENT: expected \"Successfully deleted 1 work package.\" to be absent [short replay: step 1 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-op/transfer_2/F-003": {
+    "spec_hash": "847671620b2d52e4",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Budget deleted\" to be absent)"
+    }
+  },
+  "eval-op/transfer_2/F-004": {
+    "spec_hash": "488885fe300e5992",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Closed\" to be shown"
+    }
+  },
+  "eval-op/transfer_2/F-005": {
+    "spec_hash": "68046effb9f3bb3b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "full replay (54 steps): DEFECT PRESENT: expected \"1,750 €\" to be shown [short replay: step 7 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-op/transfer_2/F-006": {
+    "spec_hash": "590858db258b96fc",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Log time\" to be absent)"
+    }
+  },
+  "eval-op/transfer_2/F-007": {
+    "spec_hash": "93c4d0b48334705c",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Enable the OpenProject wiki for this project\" to be absent"
+    }
+  }
+}

@@ -60,7 +60,14 @@ Both warm runs re-checked the v1 tax defect from memory (re-check item R03), fou
 
 ### Second app: OpenProject (cold vs transfer, 2 runs each)
 
-*Pending: replay validation is running; triage is done.* Transfer runs start with only the generic lessons from the ERPNext warm chain (2 entries: close blocking dialogs with Escape; retry rejected dates in another format), none of its ERPNext-specific notes.
+8 seeded defects (P01-P08). Transfer runs start with only the generic lessons from the ERPNext warm chain (2 entries: close blocking dialogs with Escape; retry rejected dates in another format), none of its ERPNext-specific notes. Cold runs start empty.
+
+| Configuration | Recall | Precision | Replay reproduces | Cost per run | Cost per valid finding | Wall-clock |
+|---|---|---|---|---|---|---|
+| **Agent, transfer** | **75%** [75-75] | 94% [89-100] | **69%** [67-71] | $2.13 [2.05-2.20] | $0.29 [0.26-0.31] | 6.9 min [6.5-7.3] |
+| Agent, cold | 69% [62-75] | 100% | 50% [43-57] | **$1.73** [1.67-1.79] | **$0.25** [0.24-0.26] | 6.0 min [4.9-7.0] |
+
+Journey coverage is not counted for OpenProject (the milestone counter reads ERPNext's database); every run logged in as all three roles and finished on its own. Transfer found P07 once (transfer_1), which no cold run found; otherwise both configurations found the same five or six defects. The precision dip is one duplicate, not a false positive. With two generic lessons the carry-over is small: slightly higher recall and replay share, at a higher cost per run. No replay broke (exit 2) on OpenProject: each reproduced its defect or the defect did not show on replay.
 
 ### Where the agent wins
 
