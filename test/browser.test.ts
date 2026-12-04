@@ -21,7 +21,10 @@ before(async () => {
         <div data-fieldname="customer"><span>Customer</span><input></div>
         <div class="row"><span>Qty</span><input data-fieldname="qty" id="input-48213"></div>
         <div class="row"><span>Qty</span><input data-fieldname="qty"></div>
-        <div onclick="window.hit='more'" style="cursor:pointer">More options</div>`),
+        <div onclick="window.hit='more'" style="cursor:pointer">More options</div>
+        <div onclick="window.hit='draft'" style="cursor:pointer">
+          Save
+          <b>Draft</b></div>`),
   });
   await browser.start();
 });
@@ -65,6 +68,17 @@ test("elements without an accessible name get a stable attribute locator instead
   assert.equal(await browser.page().locator("input").nth(3).inputValue(), "7");
   await findStable(browser.page(), more!).click();
   assert.equal(await browser.page().evaluate(() => (window as any).hit), "more");
+
+  // Text spread over lines and tags is recorded collapsed and still matches the raw text.
+  const draft = (await browser.stableLocator(refOf(snap, "Save")))!;
+  assert.deepEqual(draft, { css: "div", text: "Save Draft", nth: 0 });
+  await findStable(browser.page(), draft).click();
+  assert.equal(await browser.page().evaluate(() => (window as any).hit), "draft");
+
+  // A ref that matches nothing gives up fast instead of waiting Playwright's 30 s default.
+  const t0 = Date.now();
+  assert.equal(await browser.stableLocator("e9999"), null);
+  assert.ok(Date.now() - t0 < 5_000);
   await browser.page().goto("http://localhost:8099/desk");
 });
 

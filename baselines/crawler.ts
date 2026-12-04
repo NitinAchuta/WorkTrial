@@ -6,7 +6,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { ACCOUNTS, BASE_URL, type Role } from "../agent/config.js";
+import { ACCOUNTS, BASE_URL, TARGET_NAME, type Role } from "../agent/config.js";
 import { BrowserSessions, type Observation, type StableLocator } from "../agent/browser.js";
 import { FindingStore, type Finding } from "../agent/findings.js";
 import type { ReplayAction, ReplayCheck, ReplaySpec } from "../agent/replay.js";
@@ -274,7 +274,7 @@ try {
   trace.writeJson("summary.json", {
     run_id: runId,
     config: "crawler",
-    target: "erpnext",
+    target: TARGET_NAME,
     snapshot: args.snapshot,
     model: "none",
     budget_usd: 0,

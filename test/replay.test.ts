@@ -87,4 +87,7 @@ test("a replay that ends on a different page than the defect's counts as broken,
   assert.equal(r.code, 2);
   assert.match(r.detail, /not on "SAL-QTN-2026-00001 - Quotation" where the defect was seen/);
   assert.equal((await runReplay({ ...s, expect_title: `(3) ${s.expect_title}` })).code, 1, "notification counts are ignored");
+  mode = "fixed";
+  assert.equal((await runReplay({ ...s, expect_title: "Somewhere else" })).code, 0, "the title only matters when the check fails");
+  mode = "bug";
 });

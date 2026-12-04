@@ -4,7 +4,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { execSync } from "node:child_process";
 import { parseArgs } from "node:util";
-import { BRIEF_PATH, MODEL_ID } from "./config.js";
+import { BRIEF_PATH, MODEL_ID, TARGET_NAME } from "./config.js";
 import { BrowserSessions } from "./browser.js";
 import { costUsd, tokenBreakdown } from "./pricing.js";
 import { Trace } from "./trace.js";
@@ -58,7 +58,7 @@ if (CONFIG === "naive" && args.task) throw new Error("The naive baseline always 
 if (args.memory !== "cold" && args.memory !== "warm") throw new Error(`--memory must be "cold" or "warm", got "${args.memory}"`);
 if (CONFIG === "naive" && args.memory === "warm") throw new Error("The naive baseline retains nothing; --memory warm is not allowed");
 const MEMORY_MODE = CONFIG === "naive" ? "none" : args.memory;
-const memory = MEMORY_MODE === "warm" ? new MemoryStore(args["memory-dir"]!, args.target!) : null;
+const memory = MEMORY_MODE === "warm" ? new MemoryStore(args["memory-dir"]!, TARGET_NAME) : null;
 const memoryBefore = memory ? cloneStore(memory) : null;
 
 const MODEL = args.model ?? MODEL_ID;
@@ -327,7 +327,7 @@ try {
   trace.writeJson("summary.json", {
     run_id: runId,
     config: CONFIG,
-    target: args.target,
+    target: TARGET_NAME,
     snapshot: args.snapshot,
     git_sha: GIT_SHA,
     model: MODEL,
