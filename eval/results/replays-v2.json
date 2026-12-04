@@ -1,0 +1,202 @@
+{
+  "eval-v2/cold_1/F-001": {
+    "spec_hash": "a3fa187b04b3c4c0",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Permanently Cancel\" to be absent)"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Permanently Cancel\" to be absent)"
+    }
+  },
+  "eval-v2/cold_1/F-002": {
+    "spec_hash": "53bdcd8733bc781f",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "full replay (47 steps): DEFECT PRESENT: expected \"Saved\" to be absent [short replay: step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    },
+    "clean": {
+      "code": 2,
+      "detail": "full replay (47 steps): step 44 (click) could not be replayed: locator.click: Timeout 8000ms exceeded. [short replay: step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-v2/cold_1/F-003": {
+    "spec_hash": "41f2db48ec6cc59c",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Partially Ordered\" to be shown"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Partially Ordered\" to be shown)"
+    }
+  },
+  "eval-v2/cold_1/F-004": {
+    "spec_hash": "19e94084fe84c47f",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"50\" to be shown)"
+    },
+    "clean": {
+      "code": 2,
+      "detail": "full replay (128 steps): step 44 (click) could not be replayed: locator.click: Timeout 8000ms exceeded. [short replay: step 15 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-v2/cold_2/F-001": {
+    "spec_hash": "e0146ddb494716a4",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 2,
+      "detail": "full replay (33 steps): step 14 (click) could not be replayed: locator.click: Timeout 8000ms exceeded. [short replay: step 13 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    },
+    "clean": {
+      "code": 2,
+      "detail": "full replay (33 steps): step 14 (click) could not be replayed: locator.click: Timeout 8000ms exceeded. [short replay: step 13 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-v2/cold_2/F-002": {
+    "spec_hash": "5a66ee1901e9777b",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 2,
+      "detail": "full replay (56 steps): step 14 (click) could not be replayed: locator.click: Timeout 8000ms exceeded. [short replay: step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    },
+    "clean": {
+      "code": 2,
+      "detail": "full replay (56 steps): step 14 (click) could not be replayed: locator.click: Timeout 8000ms exceeded. [short replay: step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-v2/cold_2/F-003": {
+    "spec_hash": "3351b59555497830",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 2,
+      "detail": "full replay (101 steps): step 14 (click) could not be replayed: locator.click: Timeout 8000ms exceeded. [short replay: step 13 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    },
+    "clean": {
+      "code": 2,
+      "detail": "full replay (101 steps): step 14 (click) could not be replayed: locator.click: Timeout 8000ms exceeded. [short replay: step 13 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-v2/cold_2/F-004": {
+    "spec_hash": "a4a124c1a86d5511",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Not permitted\" to be shown"
+    },
+    "clean": {
+      "code": 2,
+      "detail": "full replay (112 steps): step 14 (click) could not be replayed: locator.click: Timeout 8000ms exceeded. [short replay: step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-v2/cold_2/F-005": {
+    "spec_hash": "aa001e50b221f43e",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Not permitted\" to be shown"
+    }
+  },
+  "eval-v2/warm_1/F-001": {
+    "spec_hash": "3cfd395e6cc83d92",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Permanently Cancel\" to be absent"
+    }
+  },
+  "eval-v2/warm_1/F-002": {
+    "spec_hash": "5784c55371badc09",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "full replay (25 steps): DEFECT PRESENT: expected \"ACC-PAY-2026-00001\" to be absent [short replay: step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-v2/warm_1/F-003": {
+    "spec_hash": "4e613eb90409ca06",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "full replay (35 steps): DEFECT PRESENT: expected \"MAT-STE-2026-00002\" to be absent [short replay: step 1 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-v2/warm_1/F-004": {
+    "spec_hash": "1958b7bbbe865f6a",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Partially Ordered\" to be shown"
+    }
+  },
+  "eval-v2/warm_1/F-005": {
+    "spec_hash": "cf98d7eaf1460565",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 2,
+      "detail": "full replay (80 steps): replay ended on \"New Sales Invoice - new-sales-invoice-ipaqaopmwc\", not on \"New Sales Invoice - new-sales-invoice-ekmxgvwkim\" where the defect was seen [short replay: replay ended on \"New Sales Invoice - new-sales-invoice-nclwviteas\", not on \"New Sales Invoice - new-sales-invoice-ekmxgvwkim\" where the defect was seen]"
+    }
+  },
+  "eval-v2/warm_1/F-006": {
+    "spec_hash": "b5f9752b1b959eb1",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Fully Delivered\" to be absent"
+    }
+  },
+  "eval-v2/warm_2/F-001": {
+    "spec_hash": "3cfd395e6cc83d92",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Permanently Cancel\" to be absent"
+    }
+  },
+  "eval-v2/warm_2/F-002": {
+    "spec_hash": "e8d2228d2a165597",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "full replay (33 steps): DEFECT PRESENT: expected \"MAT-STE-2026-00002\" to be absent [short replay: step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-v2/warm_2/F-003": {
+    "spec_hash": "245414e7ab352a3d",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "full replay (58 steps): DEFECT PRESENT: expected \"Fully Delivered\" to be absent [short replay: step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded.]"
+    }
+  },
+  "eval-v2/warm_2/F-004": {
+    "spec_hash": "bd0cbf3e6d052c5a",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 2,
+      "detail": "full replay (60 steps): replay ended on \"New Payment Entry - new-payment-entry-pcbkaqqvrf\", not on \"New Payment Entry - new-payment-entry-zrrveleztr\" where the defect was seen [short replay: replay ended on \"New Payment Entry - new-payment-entry-nzhhclqzre\", not on \"New Payment Entry - new-payment-entry-zrrveleztr\" where the defect was seen]"
+    }
+  },
+  "eval-v2/warm_2/F-005": {
+    "spec_hash": "df323c017b3c1028",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 2,
+      "detail": "full replay (62 steps): replay ended on \"New Sales Invoice - new-sales-invoice-jksagakdfp\", not on \"New Sales Invoice - new-sales-invoice-oxoyxoslso\" where the defect was seen [short replay: replay ended on \"New Sales Invoice - new-sales-invoice-cwoeyrskxv\", not on \"New Sales Invoice - new-sales-invoice-oxoyxoslso\" where the defect was seen]"
+    }
+  },
+  "eval-v2/warm_2/F-006": {
+    "spec_hash": "5cb70d5a0a0ea91b",
+    "snapshot": "v2",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Partially Ordered\" to be shown"
+    }
+  }
+}
