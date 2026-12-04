@@ -1,0 +1,1478 @@
+{
+  "eval/cold_1/F-001": {
+    "spec_hash": "4237ecc050333b0f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 4 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 4 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/cold_1/F-002": {
+    "spec_hash": "ff023836321f5995",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    }
+  },
+  "eval/cold_1/F-003": {
+    "spec_hash": "e63181377ef46e87",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"ACC-PAY-2026\" to be absent)"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"ACC-PAY-2026\" to be absent)"
+    }
+  },
+  "eval/cold_1/F-004": {
+    "spec_hash": "dba33e09b75a751c",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/cold_1/F-005": {
+    "spec_hash": "64960c4e1f44a42b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 4 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 4 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/cold_1/F-006": {
+    "spec_hash": "048c8d4775385bad",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/cold_2/F-001": {
+    "spec_hash": "8d3f16a8ed3c4f91",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 4 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 4 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    }
+  },
+  "eval/cold_2/F-002": {
+    "spec_hash": "6a6e9996bfd0a6ae",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/cold_2/F-003": {
+    "spec_hash": "fa2260528f4810dd",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 4 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 4 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    }
+  },
+  "eval/cold_2/F-004": {
+    "spec_hash": "3f93c084a994de5a",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/cold_2/F-005": {
+    "spec_hash": "f2e651549ce7930f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Not permitted\" to be shown"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Not permitted\" to be shown)"
+    }
+  },
+  "eval/cold_2/F-006": {
+    "spec_hash": "e23d8c2607d5ba77",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/cold_3/F-001": {
+    "spec_hash": "13c2965e1664c075",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 3 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 3 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/cold_3/F-002": {
+    "spec_hash": "80ac076e01607f64",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/cold_3/F-003": {
+    "spec_hash": "8934255b2aabf436",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 3 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 3 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/cold_3/F-004": {
+    "spec_hash": "13dd7151d62c1f22",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Not permitted\" to be shown"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Not permitted\" to be shown)"
+    }
+  },
+  "eval/cold_3/F-005": {
+    "spec_hash": "9cdbc048740acd77",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/crawler_1/F-001": {
+    "spec_hash": "60312706099084ba",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-allowed-attr\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-allowed-attr\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_1/F-002": {
+    "spec_hash": "f316ea89809f9029",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"color-contrast\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"color-contrast\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_1/F-003": {
+    "spec_hash": "175a1aeaa5caa393",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-progressbar-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-progressbar-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_1/F-004": {
+    "spec_hash": "0efa030040cb4205",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"button-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"button-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_1/F-005": {
+    "spec_hash": "a9c37fab0ba3c08b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"label\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"label\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_1/F-006": {
+    "spec_hash": "d98dacd818c5622f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"select-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"select-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_1/F-007": {
+    "spec_hash": "e844e8fc08272835",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Cannot read properties of undefined (reading 'get_value')\"; got: pageerror: Cannot read properties of undefined (reading 'get_value')"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected no console error containing \"Cannot read properties of undefined (reading 'get_value')\")"
+    }
+  },
+  "eval/crawler_1/F-008": {
+    "spec_hash": "c7bfe86a71e9de59",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-in-text-block\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-in-text-block\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_1/F-009": {
+    "spec_hash": "b054852c0bafd151",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-children\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-children\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_1/F-010": {
+    "spec_hash": "ee2ddba1a4ea0aaa",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-parent\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-parent\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_1/F-011": {
+    "spec_hash": "79b6e354846fc12f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"listitem\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"listitem\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_1/F-012": {
+    "spec_hash": "825e7271cc11ad7d",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Filter missing\"; got: pageerror: Filter missing"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Filter missing\"; got: pageerror: Filter missing"
+    }
+  },
+  "eval/crawler_1/F-013": {
+    "spec_hash": "5a2de1c344fd9868",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected the last step to finish within 3000 ms; took 5285 ms"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected the last step to finish within 3000 ms; took 1294 ms)"
+    }
+  },
+  "eval/crawler_1/F-014": {
+    "spec_hash": "d8103b1e4527dcfa",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"undefined\"; got: pageerror: undefined"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"undefined\"; got: pageerror: undefined"
+    }
+  },
+  "eval/crawler_1/F-015": {
+    "spec_hash": "782eea306481cc5b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.form.load.getdoc\"; got: GET http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=User&name=Administrator&_=1796339304673 -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.form.load.getdoc\"; got: GET http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=User&name=Administrator&_=1796340410699 -> 403"
+    }
+  },
+  "eval/crawler_1/F-016": {
+    "spec_hash": "a30f580f3aae278b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected the last step to finish within 3000 ms; took 3883 ms"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected the last step to finish within 3000 ms; took 4019 ms"
+    }
+  },
+  "eval/crawler_1/F-017": {
+    "spec_hash": "f101a94cd7e506f7",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Traceback (most recent call last):\n  File \"apps/frappe/frapp\"; got: Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Traceback (most recent call last):\n  File \"apps/frappe/frapp\"; got: Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+    }
+  },
+  "eval/crawler_1/F-018": {
+    "spec_hash": "5c29c591a1581493",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Reserved%20Stock&filters=%7B%22company%22%3A%22Test%20co%22%2C%22from_date%22%3A%222026-11-03%22%2C%22to_date%22%3A%222026-12-03%22%2C%22voucher_type%22%3A%22Sales%20Order%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22company%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Company%22%7D%2C%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%2C%7B%22fieldname%22%3A%22warehouse%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Warehouse%22%7D%2C%7B%22fieldname%22%3A%22stock_reservation_entry%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Stock%20Reservation%20Entry%22%7D%2C%7B%22fieldname%22%3A%22voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22from_voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22project%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Project%22%7D%5D&_=1796339317019 -> 417"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Reserved%20Stock&filters=%7B%22company%22%3A%22Test%20co%22%2C%22from_date%22%3A%222026-11-03%22%2C%22to_date%22%3A%222026-12-03%22%2C%22voucher_type%22%3A%22Sales%20Order%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22company%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Company%22%7D%2C%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%2C%7B%22fieldname%22%3A%22warehouse%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Warehouse%22%7D%2C%7B%22fieldname%22%3A%22stock_reservation_entry%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Stock%20Reservation%20Entry%22%7D%2C%7B%22fieldname%22%3A%22voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22from_voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22project%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Project%22%7D%5D&_=1796340424397 -> 417"
+    }
+  },
+  "eval/crawler_1/F-019": {
+    "spec_hash": "231e96367c83acbe",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Serial%20No%20and%20Batch%20Traceability&filters=%7B%22batches%22%3A%5B%5D%2C%22serial_nos%22%3A%5B%5D%2C%22traceability_direction%22%3A%22Backward%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796339319989 -> 417"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Serial%20No%20and%20Batch%20Traceability&filters=%7B%22batches%22%3A%5B%5D%2C%22serial_nos%22%3A%5B%5D%2C%22traceability_direction%22%3A%22Backward%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796340428759 -> 417"
+    }
+  },
+  "eval/crawler_1/F-020": {
+    "spec_hash": "63f6908cbd8c30c2",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.get_script\"; got: POST http://localhost:8080/api/method/frappe.desk.query_report.get_script -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.get_script\"; got: POST http://localhost:8080/api/method/frappe.desk.query_report.get_script -> 403"
+    }
+  },
+  "eval/crawler_1/F-021": {
+    "spec_hash": "0d715c841ee5d70d",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Item%20Price%20Stock&filters=%7B%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796339325764 -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Item%20Price%20Stock&filters=%7B%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796340438674 -> 403"
+    }
+  },
+  "eval/crawler_1/F-022": {
+    "spec_hash": "b6ef7b7c90d48068",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.reportview.get_list\"; got: GET http://localhost:8080/api/method/frappe.desk.reportview.get_list?fields=%5B%22document_type%22%5D&filters=%7B%22disabled%22%3A0%7D&doctype=Accounting%20Dimension&limit=20&_=1796339329169 -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.reportview.get_list\"; got: GET http://localhost:8080/api/method/frappe.desk.reportview.get_list?fields=%5B%22document_type%22%5D&filters=%7B%22disabled%22%3A0%7D&doctype=Accounting%20Dimension&limit=20&_=1796340444218 -> 403"
+    }
+  },
+  "eval/crawler_1/F-023": {
+    "spec_hash": "2f30813458f621a5",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.translate.get_boot_translations\"; got: GET http://localhost:8080/api/method/frappe.translate.get_boot_translations?v=undefined&lang=en -> 417"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.translate.get_boot_translations\"; got: GET http://localhost:8080/api/method/frappe.translate.get_boot_translations?v=undefined&lang=en -> 417"
+    }
+  },
+  "eval/crawler_1/F-024": {
+    "spec_hash": "3a06e160500be213",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/socket.io/\"; got: GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8-AmA1 -> net::ERR_CONNECTION_REFUSED"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/socket.io/\"; got: GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8-F1A0 -> net::ERR_CONNECTION_REFUSED"
+    }
+  },
+  "eval/crawler_1/F-025": {
+    "spec_hash": "429e86feeb2e583f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-001": {
+    "spec_hash": "60312706099084ba",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-allowed-attr\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-allowed-attr\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-002": {
+    "spec_hash": "f316ea89809f9029",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"color-contrast\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"color-contrast\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-003": {
+    "spec_hash": "175a1aeaa5caa393",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-progressbar-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-progressbar-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-004": {
+    "spec_hash": "0efa030040cb4205",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"button-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"button-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-005": {
+    "spec_hash": "a9c37fab0ba3c08b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"label\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"label\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-006": {
+    "spec_hash": "d98dacd818c5622f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"select-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"select-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-007": {
+    "spec_hash": "e844e8fc08272835",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Cannot read properties of undefined (reading 'get_value')\"; got: pageerror: Cannot read properties of undefined (reading 'get_value')"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected no console error containing \"Cannot read properties of undefined (reading 'get_value')\")"
+    }
+  },
+  "eval/crawler_2/F-008": {
+    "spec_hash": "c7bfe86a71e9de59",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-in-text-block\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-in-text-block\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-009": {
+    "spec_hash": "b054852c0bafd151",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-children\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-children\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-010": {
+    "spec_hash": "ee2ddba1a4ea0aaa",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-parent\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-parent\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-011": {
+    "spec_hash": "79b6e354846fc12f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"listitem\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"listitem\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_2/F-012": {
+    "spec_hash": "825e7271cc11ad7d",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Filter missing\"; got: pageerror: Filter missing"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Filter missing\"; got: pageerror: Filter missing"
+    }
+  },
+  "eval/crawler_2/F-013": {
+    "spec_hash": "5a2de1c344fd9868",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected the last step to finish within 3000 ms; took 5276 ms"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected the last step to finish within 3000 ms; took 1211 ms)"
+    }
+  },
+  "eval/crawler_2/F-014": {
+    "spec_hash": "d8103b1e4527dcfa",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"undefined\"; got: pageerror: undefined"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"undefined\"; got: pageerror: undefined"
+    }
+  },
+  "eval/crawler_2/F-015": {
+    "spec_hash": "782eea306481cc5b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.form.load.getdoc\"; got: GET http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=User&name=Administrator&_=1796339434814 -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.form.load.getdoc\"; got: GET http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=User&name=Administrator&_=1796340555944 -> 403"
+    }
+  },
+  "eval/crawler_2/F-016": {
+    "spec_hash": "a30f580f3aae278b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected the last step to finish within 3000 ms; took 1193 ms)"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected the last step to finish within 3000 ms; took 1246 ms)"
+    }
+  },
+  "eval/crawler_2/F-017": {
+    "spec_hash": "f101a94cd7e506f7",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Traceback (most recent call last):\n  File \"apps/frappe/frapp\"; got: Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Traceback (most recent call last):\n  File \"apps/frappe/frapp\"; got: Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+    }
+  },
+  "eval/crawler_2/F-018": {
+    "spec_hash": "5c29c591a1581493",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Reserved%20Stock&filters=%7B%22company%22%3A%22Test%20co%22%2C%22from_date%22%3A%222026-11-03%22%2C%22to_date%22%3A%222026-12-03%22%2C%22voucher_type%22%3A%22Sales%20Order%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22company%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Company%22%7D%2C%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%2C%7B%22fieldname%22%3A%22warehouse%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Warehouse%22%7D%2C%7B%22fieldname%22%3A%22stock_reservation_entry%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Stock%20Reservation%20Entry%22%7D%2C%7B%22fieldname%22%3A%22voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22from_voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22project%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Project%22%7D%5D&_=1796339444015 -> 417"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Reserved%20Stock&filters=%7B%22company%22%3A%22Test%20co%22%2C%22from_date%22%3A%222026-11-03%22%2C%22to_date%22%3A%222026-12-03%22%2C%22voucher_type%22%3A%22Sales%20Order%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22company%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Company%22%7D%2C%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%2C%7B%22fieldname%22%3A%22warehouse%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Warehouse%22%7D%2C%7B%22fieldname%22%3A%22stock_reservation_entry%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Stock%20Reservation%20Entry%22%7D%2C%7B%22fieldname%22%3A%22voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22from_voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22project%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Project%22%7D%5D&_=1796340565933 -> 417"
+    }
+  },
+  "eval/crawler_2/F-019": {
+    "spec_hash": "231e96367c83acbe",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Serial%20No%20and%20Batch%20Traceability&filters=%7B%22batches%22%3A%5B%5D%2C%22serial_nos%22%3A%5B%5D%2C%22traceability_direction%22%3A%22Backward%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796339489263 -> 417"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Serial%20No%20and%20Batch%20Traceability&filters=%7B%22batches%22%3A%5B%5D%2C%22serial_nos%22%3A%5B%5D%2C%22traceability_direction%22%3A%22Backward%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796340625188 -> 417"
+    }
+  },
+  "eval/crawler_2/F-020": {
+    "spec_hash": "63f6908cbd8c30c2",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.get_script\"; got: POST http://localhost:8080/api/method/frappe.desk.query_report.get_script -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.get_script\"; got: POST http://localhost:8080/api/method/frappe.desk.query_report.get_script -> 403"
+    }
+  },
+  "eval/crawler_2/F-021": {
+    "spec_hash": "0d715c841ee5d70d",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Item%20Price%20Stock&filters=%7B%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796339495417 -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Item%20Price%20Stock&filters=%7B%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796340632264 -> 403"
+    }
+  },
+  "eval/crawler_2/F-022": {
+    "spec_hash": "b6ef7b7c90d48068",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.reportview.get_list\"; got: GET http://localhost:8080/api/method/frappe.desk.reportview.get_list?fields=%5B%22document_type%22%5D&filters=%7B%22disabled%22%3A0%7D&doctype=Accounting%20Dimension&limit=20&_=1796339498756 -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.reportview.get_list\"; got: GET http://localhost:8080/api/method/frappe.desk.reportview.get_list?fields=%5B%22document_type%22%5D&filters=%7B%22disabled%22%3A0%7D&doctype=Accounting%20Dimension&limit=20&_=1796340636493 -> 403"
+    }
+  },
+  "eval/crawler_2/F-023": {
+    "spec_hash": "2f30813458f621a5",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.translate.get_boot_translations\"; got: GET http://localhost:8080/api/method/frappe.translate.get_boot_translations?v=undefined&lang=en -> 417"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.translate.get_boot_translations\"; got: GET http://localhost:8080/api/method/frappe.translate.get_boot_translations?v=undefined&lang=en -> 417"
+    }
+  },
+  "eval/crawler_2/F-024": {
+    "spec_hash": "3a06e160500be213",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/socket.io/\"; got: GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8-BPXG -> net::ERR_CONNECTION_REFUSED"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/socket.io/\"; got: GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8-Flo3 -> net::ERR_CONNECTION_REFUSED"
+    }
+  },
+  "eval/crawler_2/F-025": {
+    "spec_hash": "b4e46bc18bb43ab3",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/socket.io/\"; got: GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8-BQCX -> net::ERR_CONNECTION_REFUSED"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/socket.io/\"; got: GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8-Fmb0 -> net::ERR_CONNECTION_REFUSED"
+    }
+  },
+  "eval/crawler_2/F-026": {
+    "spec_hash": "096f3c4347c75f3b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-001": {
+    "spec_hash": "60312706099084ba",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-allowed-attr\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-allowed-attr\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-002": {
+    "spec_hash": "f316ea89809f9029",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"color-contrast\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"color-contrast\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-003": {
+    "spec_hash": "175a1aeaa5caa393",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-progressbar-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-progressbar-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-004": {
+    "spec_hash": "0efa030040cb4205",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"button-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"button-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-005": {
+    "spec_hash": "a9c37fab0ba3c08b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"label\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"label\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-006": {
+    "spec_hash": "d98dacd818c5622f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"select-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"select-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-007": {
+    "spec_hash": "e844e8fc08272835",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Cannot read properties of undefined (reading 'get_value')\"; got: pageerror: Cannot read properties of undefined (reading 'get_value')"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected no console error containing \"Cannot read properties of undefined (reading 'get_value')\")"
+    }
+  },
+  "eval/crawler_3/F-008": {
+    "spec_hash": "c7bfe86a71e9de59",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-in-text-block\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-in-text-block\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-009": {
+    "spec_hash": "b054852c0bafd151",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-children\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-children\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-010": {
+    "spec_hash": "ee2ddba1a4ea0aaa",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-parent\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"aria-required-parent\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-011": {
+    "spec_hash": "79b6e354846fc12f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"listitem\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"listitem\" accessibility violation; found 1"
+    }
+  },
+  "eval/crawler_3/F-012": {
+    "spec_hash": "825e7271cc11ad7d",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Filter missing\"; got: pageerror: Filter missing"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Filter missing\"; got: pageerror: Filter missing"
+    }
+  },
+  "eval/crawler_3/F-013": {
+    "spec_hash": "5a2de1c344fd9868",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected the last step to finish within 3000 ms; took 5312 ms"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected the last step to finish within 3000 ms; took 1353 ms)"
+    }
+  },
+  "eval/crawler_3/F-014": {
+    "spec_hash": "d8103b1e4527dcfa",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"undefined\"; got: pageerror: undefined"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"undefined\"; got: pageerror: undefined"
+    }
+  },
+  "eval/crawler_3/F-015": {
+    "spec_hash": "782eea306481cc5b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.form.load.getdoc\"; got: GET http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=User&name=Administrator&_=1796339607685 -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.form.load.getdoc\"; got: GET http://localhost:8080/api/method/frappe.desk.form.load.getdoc?doctype=User&name=Administrator&_=1796340762075 -> 403"
+    }
+  },
+  "eval/crawler_3/F-016": {
+    "spec_hash": "9c39cc2b56812cd5",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Traceback (most recent call last):\n  File \"apps/frappe/frapp\"; got: Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"Traceback (most recent call last):\n  File \"apps/frappe/frapp\"; got: Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 134, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal"
+    }
+  },
+  "eval/crawler_3/F-017": {
+    "spec_hash": "026202ee8af9aad5",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Reserved%20Stock&filters=%7B%22company%22%3A%22Test%20co%22%2C%22from_date%22%3A%222026-11-03%22%2C%22to_date%22%3A%222026-12-03%22%2C%22voucher_type%22%3A%22Sales%20Order%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22company%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Company%22%7D%2C%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%2C%7B%22fieldname%22%3A%22warehouse%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Warehouse%22%7D%2C%7B%22fieldname%22%3A%22stock_reservation_entry%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Stock%20Reservation%20Entry%22%7D%2C%7B%22fieldname%22%3A%22voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22from_voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22project%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Project%22%7D%5D&_=1796339613661 -> 417"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Reserved%20Stock&filters=%7B%22company%22%3A%22Test%20co%22%2C%22from_date%22%3A%222026-11-03%22%2C%22to_date%22%3A%222026-12-03%22%2C%22voucher_type%22%3A%22Sales%20Order%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22company%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Company%22%7D%2C%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%2C%7B%22fieldname%22%3A%22warehouse%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Warehouse%22%7D%2C%7B%22fieldname%22%3A%22stock_reservation_entry%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Stock%20Reservation%20Entry%22%7D%2C%7B%22fieldname%22%3A%22voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22from_voucher_type%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22DocType%22%7D%2C%7B%22fieldname%22%3A%22project%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Project%22%7D%5D&_=1796340768618 -> 417"
+    }
+  },
+  "eval/crawler_3/F-018": {
+    "spec_hash": "57bb7ef81aa9b802",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Serial%20No%20and%20Batch%20Traceability&filters=%7B%22batches%22%3A%5B%5D%2C%22serial_nos%22%3A%5B%5D%2C%22traceability_direction%22%3A%22Backward%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796339616566 -> 417"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Serial%20No%20and%20Batch%20Traceability&filters=%7B%22batches%22%3A%5B%5D%2C%22serial_nos%22%3A%5B%5D%2C%22traceability_direction%22%3A%22Backward%22%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796340771742 -> 417"
+    }
+  },
+  "eval/crawler_3/F-019": {
+    "spec_hash": "bfb3ef9d50bfd154",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.get_script\"; got: POST http://localhost:8080/api/method/frappe.desk.query_report.get_script -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.get_script\"; got: POST http://localhost:8080/api/method/frappe.desk.query_report.get_script -> 403"
+    }
+  },
+  "eval/crawler_3/F-020": {
+    "spec_hash": "b5ad240dcd86f9c7",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Item%20Price%20Stock&filters=%7B%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796339622358 -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.query_report.run\"; got: GET http://localhost:8080/api/method/frappe.desk.query_report.run?report_name=Item%20Price%20Stock&filters=%7B%7D&ignore_prepared_report=false&are_default_filters=true&js_filters=%5B%7B%22fieldname%22%3A%22item_code%22%2C%22fieldtype%22%3A%22Link%22%2C%22options%22%3A%22Item%22%7D%5D&_=1796340777975 -> 403"
+    }
+  },
+  "eval/crawler_3/F-021": {
+    "spec_hash": "b08027206af2b0d8",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.reportview.get_list\"; got: GET http://localhost:8080/api/method/frappe.desk.reportview.get_list?fields=%5B%22document_type%22%5D&filters=%7B%22disabled%22%3A0%7D&doctype=Accounting%20Dimension&limit=20&_=1796339625438 -> 403"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.desk.reportview.get_list\"; got: GET http://localhost:8080/api/method/frappe.desk.reportview.get_list?fields=%5B%22document_type%22%5D&filters=%7B%22disabled%22%3A0%7D&doctype=Accounting%20Dimension&limit=20&_=1796340781340 -> 403"
+    }
+  },
+  "eval/crawler_3/F-022": {
+    "spec_hash": "31b9f01cb4b9ed37",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.translate.get_boot_translations\"; got: GET http://localhost:8080/api/method/frappe.translate.get_boot_translations?v=undefined&lang=en -> 417"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/api/method/frappe.translate.get_boot_translations\"; got: GET http://localhost:8080/api/method/frappe.translate.get_boot_translations?v=undefined&lang=en -> 417"
+    }
+  },
+  "eval/crawler_3/F-023": {
+    "spec_hash": "bbb8aa5c6d17c6e7",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/socket.io/\"; got: GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8-C34z -> net::ERR_CONNECTION_REFUSED"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no failed request containing \"/socket.io/\"; got: GET http://localhost:9000/socket.io/?EIO=4&transport=polling&t=Q8-GTc2 -> net::ERR_CONNECTION_REFUSED"
+    }
+  },
+  "eval/crawler_3/F-024": {
+    "spec_hash": "040ec75112a76937",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-name\" accessibility violation; found 1"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no \"link-name\" accessibility violation; found 1"
+    }
+  },
+  "eval/naive_1/F-001": {
+    "spec_hash": "84945435a2a9ee2b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected no console error containing \"get_value\"; got: pageerror: Cannot read properties of undefined (reading 'get_value')"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected no console error containing \"get_value\")"
+    }
+  },
+  "eval/naive_2/F-001": {
+    "spec_hash": "279149b17b3c68df",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 1 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 1 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/naive_3/F-001": {
+    "spec_hash": "4b05528f901a84c1",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 5 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 5 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    }
+  },
+  "eval/warmup_0/F-001": {
+    "spec_hash": "ccbbc04bbbec873b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    }
+  },
+  "eval/warmup_0/F-002": {
+    "spec_hash": "b6e89647e0179a9f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warmup_0/F-003": {
+    "spec_hash": "7ec4df1d4a430ab2",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warmup_0/F-004": {
+    "spec_hash": "2c454564ce94e992",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    }
+  },
+  "eval/warmup_0/F-005": {
+    "spec_hash": "884a209bce5fedb9",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warmup_0/F-006": {
+    "spec_hash": "a4c1f20d30cc0caf",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Not permitted\" to be shown"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Not permitted\" to be shown)"
+    }
+  },
+  "eval/warm_1/F-001": {
+    "spec_hash": "9fb0adf44102a49a",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    }
+  },
+  "eval/warm_1/F-002": {
+    "spec_hash": "6a6e9996bfd0a6ae",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warm_1/F-003": {
+    "spec_hash": "8fb6cb5c8c92e73a",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Partially Ordered\" to be shown"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Partially Ordered\" to be shown"
+    }
+  },
+  "eval/warm_1/F-004": {
+    "spec_hash": "2379d33831861c83",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warm_1/F-005": {
+    "spec_hash": "77940f49a5ac8e2a",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warm_1/F-006": {
+    "spec_hash": "95a7a838016ddf91",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warm_1/F-007": {
+    "spec_hash": "8bbddf12a6309086",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"New Sales Invoice\" to be absent"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"New Sales Invoice\" to be absent)"
+    }
+  },
+  "eval/warm_1/F-008": {
+    "spec_hash": "cabfb03bdf4b6e63",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warm_2/F-001": {
+    "spec_hash": "34078d47e5a346aa",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 1 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 1 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warm_2/F-002": {
+    "spec_hash": "bbb9efe43ed17aca",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 1 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 1 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warm_2/F-003": {
+    "spec_hash": "f8e096414ac286b4",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Not permitted\" to be shown"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Not permitted\" to be shown)"
+    }
+  },
+  "eval/warm_2/F-004": {
+    "spec_hash": "a9ef5db33afa0c30",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warm_2/F-005": {
+    "spec_hash": "43102edb4a560e1f",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Partially Ordered\" to be shown"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Partially Ordered\" to be shown"
+    }
+  },
+  "eval/warm_2/F-006": {
+    "spec_hash": "71345d4b5a3e32de",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Not permitted\" to be shown"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Not permitted\" to be shown)"
+    }
+  },
+  "eval/warm_2/F-007": {
+    "spec_hash": "aca7dd155e3796dd",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 1 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 1 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    }
+  },
+  "eval/warm_2/F-008": {
+    "spec_hash": "96e2c67fce1d9d32",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"To Deliver and Bill\" to be shown"
+    },
+    "clean": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"To Deliver and Bill\" to be shown"
+    }
+  },
+  "eval/warm_3/F-001": {
+    "spec_hash": "17271f750045bc6b",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (type) could not be replayed: locator.fill: Timeout 10000ms exceeded."
+    }
+  },
+  "eval/warm_3/F-002": {
+    "spec_hash": "826471e416dbfce9",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Not permitted\" to be shown"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Not permitted\" to be shown)"
+    }
+  },
+  "eval/warm_3/F-003": {
+    "spec_hash": "dbe0d40a7f37b0da",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warm_3/F-004": {
+    "spec_hash": "9e2bcd7c6e25ce74",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 1,
+      "detail": "DEFECT PRESENT: expected \"Not permitted\" to be shown"
+    },
+    "clean": {
+      "code": 0,
+      "detail": "expected behaviour holds (expected \"Not permitted\" to be shown)"
+    }
+  },
+  "eval/warm_3/F-005": {
+    "spec_hash": "cdfa8294da909f67",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  },
+  "eval/warm_3/F-006": {
+    "spec_hash": "a7249fe797376641",
+    "snapshot": "v1",
+    "bugged": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    },
+    "clean": {
+      "code": 2,
+      "detail": "step 2 (click) could not be replayed: locator.click: Timeout 8000ms exceeded."
+    }
+  }
+}
