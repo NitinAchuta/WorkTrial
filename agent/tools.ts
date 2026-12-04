@@ -393,7 +393,7 @@ export function buildTools(
           fallback_steps: fallback,
           check: i.check,
           unreplayable_steps: unreplayable,
-          expect_title: browser.activeRole ? await browser.page().title().catch(() => null) : null,
+          expect_title: await browser.titleOf(i.role),
         };
         findings.attachReplay(finding, spec);
 

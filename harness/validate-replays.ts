@@ -1,6 +1,7 @@
 // Runs every finding's replay on the snapshot its run used (and optionally on "clean"), caching results in eval/replays.json.
 //   npm run validate-replays -- [--runs runs/eval] [--clean-check] [--force]
-import { spawnSync } from "node:child_process";
+import { TARGET_NAME } from "../agent/config.js";
+import { resetTarget } from "./reset-target.js";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -39,9 +40,9 @@ for (const runDir of findRuns(values.runs!)) {
   }
 }
 
+// Resets the app this process validates (--target); replays of another app's runs fail fast in runReplay.
 const reset = (snapshot: string) => {
-  const r = spawnSync("npx", ["tsx", "harness/reset.ts", "--snapshot", snapshot], { stdio: "inherit", shell: process.platform === "win32" });
-  if (r.status !== 0) throw new Error(`Reset to ${snapshot} failed`);
+  if (resetTarget(TARGET_NAME, snapshot) !== 0) throw new Error(`Reset of ${TARGET_NAME} to ${snapshot} failed`);
 };
 
 async function pass(label: "bugged" | "clean", snapshotOf: (j: Job) => string, needed: (j: Job) => boolean) {

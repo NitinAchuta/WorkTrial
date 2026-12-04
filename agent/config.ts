@@ -38,7 +38,8 @@ const TARGETS: Record<string, () => Target> = {
 
 // Read from the command line at import time, so every entry point (agent, crawler, replay) agrees on the target.
 const argv = process.argv;
-const fromArgv = argv.find((a) => a.startsWith("--target="))?.split("=")[1] ?? (argv.includes("--target") ? argv[argv.indexOf("--target") + 1] : undefined);
+// The last --target wins, as with parseArgs.
+const fromArgv = argv.flatMap((a, i) => (a.startsWith("--target=") ? [a.slice(9)] : a === "--target" && argv[i + 1] ? [argv[i + 1]] : [])).at(-1);
 export const TARGET_NAME = fromArgv ?? process.env.AGENT_TARGET ?? "erpnext";
 if (!TARGETS[TARGET_NAME]) throw new Error(`Unknown target "${TARGET_NAME}". Known: ${Object.keys(TARGETS).join(", ")}`);
 const target = TARGETS[TARGET_NAME]();

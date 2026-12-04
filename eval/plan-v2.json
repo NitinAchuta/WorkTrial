@@ -1,0 +1,8 @@
+{
+  "runs": [
+    {"id": "eval-v2/cold_1", "config": "agent", "snapshot": "v2", "args": ["--memory", "cold"]},
+    {"id": "eval-v2/warm_1", "config": "agent", "snapshot": "v2", "args": ["--memory", "warm"]},
+    {"id": "eval-v2/cold_2", "config": "agent", "snapshot": "v2", "args": ["--memory", "cold"]},
+    {"id": "eval-v2/warm_2", "config": "agent", "snapshot": "v2", "args": ["--memory", "warm"]}
+  ]
+}

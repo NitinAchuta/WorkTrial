@@ -2,13 +2,13 @@
 //   npm run eval -- --plan eval/plan.json [--dry-run]
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { countMilestones, coverage } from "./journeys.js";
+import { resetTarget } from "./reset-target.js";
 
 // target defaults to erpnext. Journey milestones are counted from ERPNext's database, so only for that target.
 type PlannedRun = { id: string; config: "agent" | "naive" | "crawler"; snapshot: string; target?: "erpnext" | "openproject"; args?: string[] };
-const OPENPROJECT_DIR = resolve(process.env.OPENPROJECT_DIR ?? "../../OpenProject");
 type RunState = { status: "pending" | "running" | "done" | "failed"; attempts: number; exit_code?: number | null; finished_at?: string };
 
 const { values } = parseArgs({ options: { plan: { type: "string", default: "eval/plan.json" }, "dry-run": { type: "boolean", default: false } } });
@@ -38,12 +38,9 @@ for (const run of todo) {
   console.log(`\n=== ${run.id} (${run.config}, ${run.snapshot}) attempt ${state[run.id].attempts}`);
 
   const target = run.target ?? "erpnext";
-  const reset =
-    target === "erpnext"
-      ? sh("npx", ["tsx", "harness/reset.ts", "--snapshot", run.snapshot])
-      : spawnSync("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "snapshot.ps1", "-Restore", run.snapshot], { stdio: "inherit", cwd: OPENPROJECT_DIR });
-  if (reset.status !== 0) {
-    state[run.id] = { ...state[run.id], status: "failed", exit_code: reset.status };
+  const status = resetTarget(target, run.snapshot);
+  if (status !== 0) {
+    state[run.id] = { ...state[run.id], status: "failed", exit_code: status };
     save();
     throw new Error(`Reset to ${run.snapshot} failed; stopping so later runs don't start from the wrong state.`);
   }

@@ -5,8 +5,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
+import type { Page } from "playwright";
 import { BrowserSessions, findStable, type StableLocator } from "./browser.js";
-import type { Role } from "./config.js";
+import { ACCOUNTS, TARGET_NAME, type Role } from "./config.js";
 import { clickTimes } from "./tools.js";
 
 export type ReplayAction =
@@ -44,6 +45,7 @@ export type ReplaySpec = {
 export type ReplayResult = { code: 0 | 1 | 2; detail: string };
 
 export async function runReplay(spec: ReplaySpec, { fallback = false, headed = false } = {}): Promise<ReplayResult> {
+  if (!ACCOUNTS[spec.role]) return { code: 2, detail: `role "${spec.role}" is not an account of target ${TARGET_NAME}; run with the matching --target` };
   const steps = fallback ? spec.fallback_steps : spec.steps;
   const browser = new BrowserSessions();
   const scratch = mkdtempSync(join(tmpdir(), "replay-"));
@@ -73,11 +75,20 @@ export async function runReplay(spec: ReplaySpec, { fallback = false, headed = f
       failedRequests.push(...o.failed_requests);
     }
 
-    const check = spec.check;
-    const page = browser.page();
-    const title = await page.title();
-    if (spec.expect_title && normTitle(title) !== normTitle(spec.expect_title))
+    const result = await evaluateCheck(spec.check, browser.page(), consoleErrors, failedRequests, lastStepMs);
+    // A failed check only proves the defect if the replay reached the page where it was seen; a record made during
+    // the run that no longer exists after a reset also fails the check, for the wrong reason.
+    const title = await browser.page().title();
+    if (result.code === 1 && spec.expect_title && normTitle(title) !== normTitle(spec.expect_title))
       return { code: 2, detail: `replay ended on "${title}", not on "${spec.expect_title}" where the defect was seen` };
+    return result;
+  } finally {
+    await browser.close();
+  }
+}
+
+async function evaluateCheck(check: ReplayCheck, page: Page, consoleErrors: string[], failedRequests: string[], lastStepMs: number): Promise<ReplayResult> {
+  {
     switch (check.kind) {
       case "text_visible":
       case "text_absent": {
@@ -101,8 +112,6 @@ export async function runReplay(spec: ReplaySpec, { fallback = false, headed = f
         return verdict(found === 0, `expected no "${check.rule}" accessibility violation; found ${found}`);
       }
     }
-  } finally {
-    await browser.close();
   }
 }
 

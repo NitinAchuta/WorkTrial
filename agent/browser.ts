@@ -33,7 +33,8 @@ export function findStable(page: Page, l: StableLocator) {
   if ("css" in l) {
     const base = page.locator(l.css).filter({ visible: true });
     // Exact text: a plain hasText would also match every ancestor that contains it.
-    const exact = l.text && new RegExp(`^\\s*${l.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`);
+    // The page side collapsed whitespace; Playwright matches raw text, so any run of whitespace may stand for a space.
+    const exact = l.text && new RegExp(`^\\s*${l.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")}\\s*$`);
     return (exact ? base.filter({ hasText: exact }) : base).nth(l.nth);
   }
   return page.getByRole(l.role as Parameters<Page["getByRole"]>[0], { name: l.name, exact: true }).nth(l.nth);
@@ -136,6 +137,12 @@ export class BrowserSessions {
     await page.waitForURL((u) => !u.pathname.startsWith("/login"), { timeout: 45_000 });
     await this.settle();
     return `Logged in as ${role} (${user}).`;
+  }
+
+  // Title of a role's current tab (null without a session), e.g. to record where a defect was seen.
+  async titleOf(role: Role): Promise<string | null> {
+    const s = this.sessions.get(role);
+    return s ? s.pages[s.tab].title().catch(() => null) : null;
   }
 
   switchTo(role: Role) {
@@ -274,7 +281,8 @@ export class BrowserSessions {
     if (named || !this.active) return named; // no session yet: the action itself will report why it failed
     // tsx wraps named functions in a __name() helper that doesn't exist in the page; give the page a no-op one.
     await this.page().evaluate("globalThis.__name ??= (f) => f").catch(() => {});
-    return this.locator(ref).evaluate(cssLocatorFor, ATTRIBUTE_PREFERENCE).catch(() => null);
+    // A stale or invented ref matches nothing; don't wait Playwright's default 30 s for it (the action reports the error).
+    return this.locator(ref).evaluate(cssLocatorFor, ATTRIBUTE_PREFERENCE, { timeout: 1_000 }).catch(() => null);
   }
 
   describe(ref: string): StableLocator | null {
@@ -319,7 +327,8 @@ const ATTRIBUTE_PREFERENCE = ["data-testid", "data-test", "data-test-id", "id", 
 // Runs in the page. Builds a selector from the element's (or its nearest ancestor's) most stable attribute, like
 // Playwright's codegen does, then counts its position among visible matches. Generated-looking values are skipped.
 function cssLocatorFor(el: Element, prefer: string[]): { css: string; text?: string; nth: number } | null {
-  const generated = (v: string) => !v || v.length > 60 || /\d{4,}|[0-9a-f]{8,}|^[0-9]/i.test(v) || /\s{2,}/.test(v);
+  // Counters and hashes differ between sessions (e.g. awesomplete_list_49), so values with digit runs are skipped.
+  const generated = (v: string) => !v || v.length > 60 || /\d{2,}|[_-]\d+$|[0-9a-f]{8,}|^[0-9]/i.test(v) || /\s{2,}/.test(v);
   const anchorOf = (e: Element): string | null => {
     const names = [...prefer, ...e.getAttributeNames().filter((n) => n.startsWith("data-") && !prefer.includes(n))];
     for (const n of names) {
@@ -332,19 +341,21 @@ function cssLocatorFor(el: Element, prefer: string[]): { css: string; text?: str
   };
   const tag = el.tagName.toLowerCase();
   let css: string | null = null;
+  let own = false; // anchored on the element itself, not an ancestor
   let e: Element | null = el;
   for (let depth = 0; e && depth < 5 && !css; depth++, e = e.parentElement) {
     const a = anchorOf(e);
-    if (a) css = e === el ? a : `${a} ${tag}`;
+    if (a) [css, own] = [e === el ? a : `${a} ${tag}`, e === el];
   }
+  // Without an anchor on the element itself, its own short text says which one it is (e.g. an autocomplete option).
   const short = (el.textContent ?? "").replace(/\s+/g, " ").trim();
-  const text = !css && short && short.length <= 50 ? short : undefined;
+  const text = !own && short && short.length <= 50 ? short : undefined;
   css ??= tag;
   if (css === tag && !text) return null; // nothing stable to go on
   // Playwright's definition of visible: a non-empty box and not visibility:hidden.
   const visible = (x: Element) => {
     const r = x.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && getComputedStyle(x).visibility !== "hidden";
+    return r.width > 0 && r.height > 0 && getComputedStyle(x).visibility === "visible" && ((x as HTMLElement).checkVisibility?.() ?? true);
   };
   const matches = [...document.querySelectorAll(css)].filter(visible).filter((x) => !text || (x.textContent ?? "").replace(/\s+/g, " ").trim() === text);
   const nth = matches.indexOf(el);
